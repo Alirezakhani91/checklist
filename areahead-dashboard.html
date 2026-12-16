@@ -990,6 +990,13 @@ button{cursor:pointer}
 .question-card.conditional-followup{border-right:4px solid #d10020;background:linear-gradient(180deg,#fff8f9,#fff);padding-right:14px}.conditional-note{margin:8px 38px 0 0;padding:8px 10px;border-radius:11px;background:#fff0f2;color:#a91630;font-size:.64rem;line-height:1.8}.question-card.equipment-fault-yes{border-color:#efc4cc;background:#fff8f9}.question-card.equipment-fault-yes .question-no{background:#fff0f2;color:#b0001d;border-color:#edc8cf}@media(max-width:820px){.conditional-note{margin:8px 0 0}.question-card.conditional-followup{padding-right:10px}}
 </style>
 </style>
+
+<link rel="prefetch" href="visit-history.html" as="document">
+<link rel="prefetch" href="areahead-route.html" as="document">
+
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="dns-prefetch" href="//script.google.com">
 </head>
 
 <body>
@@ -1160,9 +1167,17 @@ button{cursor:pointer}
 
 <div class="toast-wrap" id="toastWrap"></div>
 
-<script src="app-config.js"></script>
-<script src="auth-client.js"></script>
+<script src="dm-boot.js?v=2026.12.16-ZW-PROD-01"></script>
+<script>
+(function(){
+  var b=new URLSearchParams(location.search).get('dmv')||localStorage.getItem('dmzc2:build')||'2026.12.16-ZW-PROD-01';
+  var q='?v='+encodeURIComponent(b);
+  document.write('<script src="app-config.js'+q+'"><\/script>');
+  document.write('<script src="auth-client.js'+q+'"><\/script>');
+})();
+</script>
 
+<script src="dm-passport.js?v=2026.12.16-ZW-PROD-01"></script>
 <script id="dm-firstpaint-script">
 (function(){
   function install(){
@@ -1194,8 +1209,15 @@ button{cursor:pointer}
 })();
 </script>
 
-<script src="dm-loading.js"></script>
-<script src="dm-instant.js"></script>
+<script>
+(function(){
+  var b=new URLSearchParams(location.search).get('dmv')||localStorage.getItem('dmzc2:build')||'2026.12.16-ZW-PROD-01';
+  var q='?v='+encodeURIComponent(b);
+  document.write('<script src="dm-loading.js'+q+'"><\/script>');
+  document.write('<script src="dm-instant.js'+q+'"><\/script>');
+})();
+</script>
+<script src="dm-snapshot.js?v=2026.12.16-ZW-PROD-01"></script>
 <script>
 const state={
   user:null,
@@ -1228,7 +1250,7 @@ function toast(msg,type=''){const w=document.getElementById('toastWrap'),el=docu
 function setLoading(on,text){DMLoading.set(!!on,text||'', 'loading');}
 function storeByCode(code){return state.stores.find(s=>s.storeCode===code)||null;}
 
-function applyAreaHeadBootstrap(res){
+function applyAreaHeadBootstrap(res, meta={}){
   if(!res||!res.success)return false;
   state.data=res;
   state.route=res.route||{items:[]};
@@ -1237,14 +1259,41 @@ function applyAreaHeadBootstrap(res){
   if(res.user)state.user=res.user;
   renderAll();
   schedulePendingPoll();
+
+  if(meta.persist!==false){
+    try{ window.DMSnapshotV4?.write?.(res, state.user?.userId); }catch(_){}
+  }
+
+  window.DMZeroCacheV2?.markReady?.(
+    meta.source==='snapshot' ? 'areahead-snapshot-ready' : 'areahead-bootstrap-ready'
+  );
   return true;
+}
+
+function hydrateAreaHeadSnapshot(){
+  try{
+    const hit=window.DMSnapshotV4?.read?.(state.user?.userId);
+    if(hit?.data?.success){
+      window.__dmZwSnapshot = hit;
+      applyAreaHeadBootstrap(hit.data,{source:'snapshot',persist:false});
+      setLoading(false);
+      const mins=Math.max(0,Math.floor((hit.ageMs||0)/60000));
+      window.DMSnapshotV4?.status?.(
+        hit.dirty ? '⚡ نمایش فوری • همگام‌سازی تغییرات…' :
+        (mins<1?'⚡ نمایش فوری':'⚡ نمایش فوری • '+mins+' دقیقه قبل'),
+        false
+      );
+      return true;
+    }
+  }catch(_){}
+  return false;
 }
 
 function hydrateAreaHeadInstant(){
   try{
     const hit=window.DMInstant?.peek?.('areaHeadBootstrap',{},6*60*60*1000);
     if(hit?.data?.success){
-      applyAreaHeadBootstrap(hit.data);
+      applyAreaHeadBootstrap(hit.data,{source:'instant'});
       setLoading(false);
       return true;
     }
@@ -1252,15 +1301,107 @@ function hydrateAreaHeadInstant(){
   return false;
 }
 
+function paintUser_(u){
+  if(!u)return;
+  state.user=u;
+  document.getElementById('sideName').textContent=u.fullName||'رئیس ناحیه';
+  document.getElementById('sideAvatar').textContent=initials(u.fullName);
+  document.getElementById('mobileAvatar').textContent=initials(u.fullName);
+  document.getElementById('sideRegion').textContent=u.regionalManagerName||'پنل بازدید';
+  document.getElementById('topUserText').textContent=(u.fullName||'رئیس ناحیه')+' · '+(u.regionalManagerName||'');
+}
+
+async function validateSessionBackground_(){
+  try{
+    const auth=await DMAuth.validateSession('AREA_HEAD');
+    if(!auth?.ok){
+      window.DMPassportV4?.clear?.();
+      DMAuth.clearAuth();
+      location.replace('index.html');
+      return false;
+    }
+    paintUser_(auth.user);
+    window.DMPassportV4?.mark?.(auth);
+    return true;
+  }catch(e){
+    console.warn('[ZeroWait V4 validate background]',e);
+    return false;
+  }
+}
+
+async function syncVisitStateFast_(){
+  try{
+    const r=await DMAuth.apiPost('areaHeadVisitState',{},15000);
+    if(!r?.success||!state.data)return;
+    const before=String(state.data?.openVisit?.visitId||'')+'|'+String(state.data?.openVisit?.visitStatus||'');
+    const after=String(r?.openVisit?.visitId||'')+'|'+String(r?.openVisit?.visitStatus||'');
+    if(before!==after){
+      state.data.openVisit=r.openVisit||null;
+      renderActive();
+      schedulePendingPoll();
+      // A real operational state change deserves a fresh background bootstrap.
+      setTimeout(()=>loadData(true,true),50);
+    }
+  }catch(e){
+    console.warn('[ZeroWait V4 visit heartbeat]',e);
+  }
+}
+
+function scheduleTruthSync_(){
+  const hit=window.__dmZwSnapshot;
+  const age=Number(hit?.ageMs||Infinity);
+  const dirty=!!hit?.dirty;
+
+  // Lightweight operational truth first.
+  setTimeout(syncVisitStateFast_,250);
+
+  // Full truth sync is never blocking.
+  const run=()=>loadData(true,dirty);
+  const delay =
+    dirty ? 250 :
+    age < 60*1000 ? 12000 :
+    age < 5*60*1000 ? 3500 :
+    500;
+
+  if('requestIdleCallback' in window){
+    setTimeout(()=>requestIdleCallback(run,{timeout:2500}),delay);
+  }else{
+    setTimeout(run,delay);
+  }
+}
+
 async function init(){
+  const localUser=window.DMAuth?.getUser?.()||null;
+  const passport=window.DMPassportV4?.read?.('AREA_HEAD');
+
+  // ZERO-WAIT path: local identity + same-day snapshot => paint before any network call.
+  if(localUser && String(localUser.role||'')==='AREA_HEAD'){
+    paintUser_(localUser);
+    window.DMSnapshotV4?.installWriteInvalidation?.();
+
+    const instant=hydrateAreaHeadSnapshot() || hydrateAreaHeadInstant();
+    if(instant){
+      // Network can no longer block first paint.
+      setLoading(false);
+      scheduleTruthSync_();
+
+      // Passport valid: validation is deliberately deferred.
+      setTimeout(validateSessionBackground_, passport ? 1800 : 80);
+      return;
+    }
+  }
+
+  // First device/day: use conventional safe path once.
   const auth=await DMAuth.validateSession('AREA_HEAD');
-  if(!auth.ok){DMAuth.clearAuth();location.replace('index.html');return;}
-  state.user=auth.user;
-  document.getElementById('sideName').textContent=state.user.fullName||'رئیس ناحیه';
-  document.getElementById('sideAvatar').textContent=initials(state.user.fullName);
-  document.getElementById('mobileAvatar').textContent=initials(state.user.fullName);
-  document.getElementById('sideRegion').textContent=state.user.regionalManagerName||'پنل بازدید';
-  document.getElementById('topUserText').textContent=(state.user.fullName||'رئیس ناحیه')+' · '+(state.user.regionalManagerName||'');
+  if(!auth.ok){
+    window.DMPassportV4?.clear?.();
+    DMAuth.clearAuth();
+    location.replace('index.html');
+    return;
+  }
+  paintUser_(auth.user);
+  window.DMPassportV4?.mark?.(auth);
+  window.DMSnapshotV4?.installWriteInvalidation?.();
 
   const instant=hydrateAreaHeadInstant();
   await loadData(instant,false);
@@ -1268,17 +1409,32 @@ async function init(){
 
 async function loadData(silent=false,forceFresh=false){
   let loadingTimer=null;
+
   if(!silent){
-    // Avoid flashing a full-screen loader for fast cache hits.
-    loadingTimer=setTimeout(()=>setLoading(true,'در حال دریافت برنامه امروز...'),180);
+    loadingTimer=setTimeout(()=>setLoading(true,'در حال دریافت برنامه امروز...'),220);
   }
+
   try{
     const params=forceFresh?{forceFresh:'true'}:{};
+    const started=performance.now();
     const res=await DMAuth.apiPost('areaHeadBootstrap',params,40000);
     if(!res.success)throw new Error(res.message||'دریافت برنامه ناموفق بود.');
-    applyAreaHeadBootstrap(res);
-  }catch(e){toast(e.message||'خطا در دریافت اطلاعات','error');}
-  finally{
+
+    applyAreaHeadBootstrap(res,{source:'network'});
+    const ms=Math.round(performance.now()-started);
+
+    if(silent){
+      window.DMSnapshotV4?.status?.(`✓ اطلاعات تازه شد • ${ms}ms`,true);
+    }
+  }catch(e){
+    // If a valid snapshot is already on screen, don't replace the experience with a blocking failure.
+    if(state.data){
+      window.DMSnapshotV4?.status?.('نسخه ذخیره‌شده نمایش داده می‌شود',false);
+      console.warn('[Snapshot V3 background refresh]',e);
+    }else{
+      toast(e.message||'خطا در دریافت اطلاعات','error');
+    }
+  } finally{
     if(loadingTimer)clearTimeout(loadingTimer);
     if(!silent)setLoading(false);
   }
@@ -2163,6 +2319,20 @@ async function reloadData(){await loadData(false,true);}
 DMInstant.on('areaHeadBootstrap',(res)=>{
   applyAreaHeadBootstrap(res);
 });
+
+window.DMZeroCacheV2?.installSmartRefreshButton?.();
+
+// Production Zero-Wait: cache/SW housekeeping never blocks authentication or first paint.
+(function scheduleZeroWaitHousekeeping(){
+  const run=()=>Promise.resolve(window.DMZeroCacheV2?.prepareForApp?.()).catch(()=>{});
+  if('requestIdleCallback' in window) {
+    setTimeout(()=>requestIdleCallback(run,{timeout:2500}),4500);
+  } else {
+    setTimeout(run,6000);
+  }
+})();
+
+window.DMSnapshotV4?.installWriteInvalidation?.();
 
 init().catch(e=>{setLoading(false);toast(e.message||'خطای غیرمنتظره','error');});
 </script>
