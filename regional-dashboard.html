@@ -245,6 +245,9 @@ button,input,select{font:inherit} button{cursor:pointer}.hidden{display:none!imp
 @media(max-width:430px){.health-meta-grid{grid-template-columns:repeat(2,1fr)}.health-tools{grid-template-columns:1fr}.health-tools input{grid-column:1}.health-kpi strong{font-size:1.15rem}}
 </style>
 
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="dns-prefetch" href="//script.google.com">
 </head>
 <body>
 <div class="loading-screen" id="loadingScreen"><div class="loader-card"><div class="spinner"></div><strong>در حال دریافت اطلاعات منطقه...</strong></div></div>
@@ -666,6 +669,9 @@ button,input,select{font:inherit} button{cursor:pointer}.hidden{display:none!imp
 <div class="toast-wrap" id="toastWrap"></div>
 <script src="app-config.js"></script>
 <script src="auth-client.js"></script>
+<script src="dm-passport.js?v=2026.12.16-ZW-MANAGERS-01"></script>
+<script src="dm-boot.js?v=2026.12.16-ZW-MANAGERS-01"></script>
+<script src="dm-regional-snapshot.js?v=2026.12.16-ZW-MANAGERS-01"></script>
 
 <script id="dm-firstpaint-script">
 (function(){
@@ -874,6 +880,8 @@ function applyRegionalBootstrap(res,requestedId=''){
   state.selectedDayIso=state.days.some(d=>d.dateIso===state.selectedDayIso)?state.selectedDayIso:(state.days[0]?.dateIso||'');
   state.dirty=false;state.sourceType='MANUAL';state.routeLoaded=true;
   renderAll();
+  try{window.DMRegionalSnapshot?.write?.(res,state.user?.userId,state.weekStartIso);}catch(_){}
+  window.DMZeroCacheV2?.markReady?.('regional-bootstrap-ready');
   return true;
 }
 
@@ -889,21 +897,111 @@ function hydrateRegionalInstant(){
   return false;
 }
 
-async function init(){
-  const auth=await DMAuth.validateSession('REGIONAL_MANAGER');
-  if(!auth.ok){DMAuth.clearAuth();location.replace('index.html');return;}
-  state.user=auth.user;
-  state.weekStartIso=iso(saturdayStart(new Date()));
-  document.getElementById('sideName').textContent=state.user.fullName||'مدیر منطقه';
-  document.getElementById('sideAvatar').textContent=initials(state.user.fullName);
-  document.getElementById('mobileAvatar').textContent=initials(state.user.fullName);
+function paintRegionalUser_(u){
+  if(!u)return;
+  state.user=u;
+  document.getElementById('sideName').textContent=u.fullName||'مدیر منطقه';
+  document.getElementById('sideAvatar').textContent=initials(u.fullName);
+  document.getElementById('mobileAvatar').textContent=initials(u.fullName);
   document.getElementById('topTitle').textContent='مدیریت Route و مسیر بازدید';
-  document.getElementById('regionText').textContent=(state.user.regionalManagerName||state.user.fullName)+' · برنامه‌ریزی و مدیریت مسیر رؤسای ناحیه';
+  document.getElementById('regionText').textContent=(u.regionalManagerName||u.fullName)+' · برنامه‌ریزی و مدیریت مسیر رؤسای ناحیه';
+}
+
+function hydrateRegionalPersistent_(){
+  try{
+    const hit=window.DMRegionalSnapshot?.read?.(state.user?.userId,state.weekStartIso);
+    if(hit?.data?.success&&applyRegionalBootstrap(hit.data,'')){
+      window.__dmRegionalPersistentHit=hit;
+      setLoading(false);
+      const mins=Math.max(0,Math.floor((hit.ageMs||0)/60000));
+      window.DMRegionalSnapshot?.status?.(
+        hit.dirty?'⚡ نمایش فوری • همگام‌سازی تغییرات…':
+        (mins<1?'⚡ نمایش فوری':'⚡ نمایش فوری • '+mins+' دقیقه قبل'),
+        false
+      );
+      return true;
+    }
+  }catch(_){}
+  return false;
+}
+
+async function validateRegionalSessionBackground_(){
+  try{
+    const auth=await DMAuth.validateSession('REGIONAL_MANAGER');
+    if(!auth?.ok){
+      window.DMPassportV4?.clear?.();
+      DMAuth.clearAuth();
+      location.replace('index.html');
+      return false;
+    }
+    paintRegionalUser_(auth.user);
+    window.DMPassportV4?.mark?.(auth);
+    return true;
+  }catch(e){
+    console.warn('[Regional ZeroWait validate]',e);
+    return false;
+  }
+}
+
+function scheduleRegionalTruthSync_(){
+  const hit=window.__dmRegionalPersistentHit;
+  const age=Number(hit?.ageMs||Infinity);
+  const dirty=!!hit?.dirty;
+
+  const run=()=>loadBootstrap('',true,dirty);
+  const delay=
+    dirty?300:
+    age<60*1000?10000:
+    age<5*60*1000?3000:
+    500;
+
+  if('requestIdleCallback' in window){
+    setTimeout(()=>requestIdleCallback(run,{timeout:2500}),delay);
+  }else{
+    setTimeout(run,delay);
+  }
+
+  // GPS badge stays non-blocking.
+  setTimeout(()=>loadApprovalBadge(),500);
+}
+
+async function init(){
+  state.weekStartIso=iso(saturdayStart(new Date()));
+
+  const localUser=window.DMAuth?.getUser?.()||null;
+  const passport=window.DMPassportV4?.read?.('REGIONAL_MANAGER');
+
+  if(localUser&&String(localUser.role||'')==='REGIONAL_MANAGER'){
+    paintRegionalUser_(localUser);
+    window.DMRegionalSnapshot?.installWriteInvalidation?.();
+
+    const persistent=hydrateRegionalPersistent_();
+    const instant=persistent?true:hydrateRegionalInstant();
+
+    if(instant){
+      setLoading(false);
+      scheduleRouteWarmup();
+      scheduleRegionalTruthSync_();
+      setTimeout(validateRegionalSessionBackground_,passport?1800:80);
+      return;
+    }
+  }
+
+  const auth=await DMAuth.validateSession('REGIONAL_MANAGER');
+  if(!auth.ok){
+    window.DMPassportV4?.clear?.();
+    DMAuth.clearAuth();
+    location.replace('index.html');
+    return;
+  }
+
+  paintRegionalUser_(auth.user);
+  window.DMPassportV4?.mark?.(auth);
+  window.DMRegionalSnapshot?.installWriteInvalidation?.();
 
   const instant=hydrateRegionalInstant();
   await loadBootstrap('',instant,false);
   scheduleRouteWarmup();
-  // Badge is non-blocking; Route UI is already usable.
   loadApprovalBadge();
 }
 
@@ -2103,12 +2201,19 @@ DMInstant.on('regionalBootstrap',(res,params)=>{
   if(state.dirty||state.routeSaving)return;
 
   applyRegionalBootstrap(res,requested);
+  try{window.DMRegionalSnapshot?.write?.(res,state.user?.userId,state.weekStartIso);}catch(_){}
 });
 DMInstant.on('regionalPerformance',(res,params)=>{
   if(!res||!res.success||Number(params.periodDays||7)!==Number(state.performancePeriodDays||7))return;
   state.performance=res;state.performanceLoaded=true;renderRegionalPerformance();
 });
 
+window.DMZeroCacheV2?.installSmartRefreshButton?.();
+(function scheduleRegionalHousekeeping(){
+  const run=()=>Promise.resolve(window.DMZeroCacheV2?.prepareForApp?.()).catch(()=>{});
+  if('requestIdleCallback' in window)setTimeout(()=>requestIdleCallback(run,{timeout:2500}),5000);
+  else setTimeout(run,6500);
+})();
 init().catch(e=>{setLoading(false);toast(e.message||'خطای غیرمنتظره','error');});
 </script>
 </body>
