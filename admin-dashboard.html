@@ -1,237 +1,51 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<!-- V43 NATIONAL PERFORMANCE UI: Today / Period / Route Fulfillment Ranking -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b4001b">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>کنترل سنتر سامانه | دیلی مارکت</title>
-<!-- V36.2 Store Master layout: full-width table, Master audit panel removed -->
 <style>
 @font-face{font-family:Vazir;src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2") format("woff2");font-display:swap;font-weight:400}
 @font-face{font-family:Vazir;src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir-Bold.woff2") format("woff2");font-display:swap;font-weight:700}
-:root{
-  --red:#c90022;--red2:#9d0019;--bg:#f4f6fa;--card:#fff;--ink:#10131b;--muted:#747b8b;
-  --line:#e6e9f0;--green:#148557;--amber:#c98b00;--orange:#df6c16;--blue:#315efb;
-  --danger:#bd1730;--dark:#171c28;--shadow:0 14px 40px rgba(20,28,48,.07)
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazir,Tahoma,sans-serif}
-button,input,select{font:inherit}
-.hidden{display:none!important}
-.app{min-height:100vh;display:grid;grid-template-columns:286px minmax(0,1fr)}
-.sidebar{height:100vh;position:sticky;top:0;background:linear-gradient(180deg,#930016,#d00024 47%,#a8001a);color:#fff;padding:28px 20px;display:flex;flex-direction:column;z-index:20}
-.brand{padding:2px 8px 24px;border-bottom:1px solid rgba(255,255,255,.15)}
-.brand strong{font-size:1.55rem}.brand small{display:block;margin-top:4px;opacity:.8}
-.me{display:flex;gap:11px;align-items:center;padding:20px 8px}.avatar{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:900}.me strong{display:block}.me small{opacity:.76}
-.nav{display:grid;gap:8px;overflow:auto;min-height:0;padding-left:2px}.nav button{border:0;background:transparent;color:rgba(255,255,255,.78);padding:13px 14px;border-radius:14px;text-align:right;display:flex;align-items:center;gap:10px;cursor:pointer}.nav button.active{background:#fff;color:#a6001a;font-weight:900;box-shadow:0 8px 20px rgba(80,0,10,.18)}.nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9}
-.logout{margin-top:auto;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;padding:13px;border-radius:14px;cursor:pointer}
-.main{min-width:0}.topbar{height:84px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 34px;backdrop-filter:blur(15px)}.topbar h1{font-size:1.08rem;margin:0}.topbar p{font-size:.76rem;color:var(--muted);margin:5px 0 0}.refresh{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:13px;display:grid;place-items:center;cursor:pointer}.refresh svg{width:19px;height:19px;fill:none;stroke:#5d6574;stroke-width:1.8}
-.content{width:min(1530px,calc(100% - 50px));margin:28px auto 70px}
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.hero h2{font-size:1.8rem;margin:0}.hero p{color:var(--muted);font-size:.88rem;margin:7px 0 0}
-.health-pill{display:inline-flex;gap:7px;align-items:center;padding:8px 12px;border-radius:999px;background:#eef9f4;color:#16764f;border:1px solid #cfeadd;font-size:.74rem;font-weight:800}.health-pill .dot{width:8px;height:8px;border-radius:50%;background:#1b9764}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 6px 24px rgba(22,29,48,.035)}.stat .num{font-size:1.6rem;font-weight:900}.stat .lab{margin-top:8px;color:var(--muted);font-size:.74rem}.stat.bad .num{color:var(--danger)}.stat.warn .num{color:var(--amber)}.stat.good .num{color:var(--green)}.stat.blue .num{color:var(--blue)}
-.dark-panel{background:linear-gradient(135deg,#171d2a,#202838);color:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.dark-panel h3{margin:0;font-size:1.05rem}.dark-panel p{opacity:.65;font-size:.75rem;margin:6px 0 0}.dark-grid{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:11px;margin-top:18px}.health-main{padding:14px 15px;border-radius:15px;background:rgba(255,255,255,.06)}.health-main strong{font-size:2rem}.health-main small{display:block;opacity:.65;margin-top:5px}.dark-mini{padding:14px;border-radius:15px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07)}.dark-mini strong{display:block;font-size:1.3rem}.dark-mini span{font-size:.68rem;opacity:.65}
-.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#1fb777,#65d7a4);border-radius:99px}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}.card-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.card-head h3{margin:0;font-size:1rem}.card-head p{margin:5px 0 0;font-size:.72rem;color:var(--muted)}
-.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:10px 13px;font-weight:800;cursor:pointer}.btn.red{background:linear-gradient(135deg,#e30027,#bd001f);color:#fff}.btn.ghost{background:#fff;border:1px solid var(--line);color:#424a59}.btn.soft{background:#f1f3f7;color:#3f4755}.btn.danger{background:#fff0f2;color:#af1630;border:1px solid #f3cdd4}.btn.green{background:#eaf8f1;color:#16764f}.btn:disabled{opacity:.45;cursor:not-allowed}
-.search{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-width:250px;outline:none}.filter{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;outline:none}
-.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:950px}.table th,.table td{text-align:right;padding:12px 13px;border-bottom:1px solid #eef0f4;font-size:.73rem;white-space:nowrap}.table th{background:#fafbfc;color:#6d7483;font-weight:700;position:sticky;top:0}.table td strong{font-size:.76rem}
-.badge{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;font-size:.64rem;font-weight:800}.badge.green{background:#eaf8f1;color:#15764e}.badge.red{background:#fff0f2;color:#ad1630}.badge.amber{background:#fff6df;color:#9a6c00}.badge.blue{background:#edf2ff;color:#3159d6}.badge.gray{background:#f1f3f6;color:#616978}.badge.orange{background:#fff1e7;color:#bf5d10}
-.tabs-pane{display:none}.tabs-pane.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px}.setting{border:1px solid var(--line);background:#fbfcfd;border-radius:15px;padding:14px}.setting label{display:block;font-size:.72rem;font-weight:800}.setting small{display:block;color:var(--muted);font-size:.63rem;line-height:1.8;margin-top:4px;min-height:34px}.setting input{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:11px;padding:10px;outline:none}.group-title{grid-column:1/-1;font-weight:900;margin-top:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
-.gps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:17px}.gps-item{border:1px solid var(--line);border-radius:15px;padding:13px;background:#fff}.gps-item h4{margin:0;font-size:.78rem}.gps-item p{margin:5px 0;color:var(--muted);font-size:.67rem}.gps-meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
-.maint{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px}.maint-item{border:1px solid var(--line);border-radius:16px;padding:16px}.maint-item h4{margin:0;font-size:.8rem}.maint-item p{font-size:.67rem;color:var(--muted);line-height:1.8;min-height:42px}
-.db-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:16px}.db-box{border:1px solid var(--line);background:#fafbfc;border-radius:13px;padding:12px}.db-box strong{display:block;font-size:1.05rem}.db-box span{font-size:.65rem;color:var(--muted)}
-.modal{position:fixed;inset:0;background:rgba(10,15,25,.48);backdrop-filter:blur(5px);z-index:100;display:grid;place-items:center;padding:20px}.modal-card{width:min(560px,100%);background:#fff;border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.25);overflow:hidden}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.modal-body{padding:18px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}.form-row label{font-size:.7rem;font-weight:800}.form-row input,.form-row select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:5px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}
-.toast-wrap{position:fixed;left:20px;bottom:20px;z-index:120;display:grid;gap:8px}.toast{background:#171c28;color:#fff;border-radius:13px;padding:11px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:.75rem}.toast.error{background:#a91029}.toast.success{background:#14764f}
-.loading{position:fixed;inset:0;background:rgba(245,247,250,.86);backdrop-filter:blur(6px);z-index:200;display:grid;place-items:center}.loader{background:#fff;border:1px solid var(--line);padding:22px 28px;border-radius:20px;box-shadow:var(--shadow)}.spin{width:32px;height:32px;border:3px solid #eee;border-top-color:var(--red);border-radius:50%;margin:0 auto 10px;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.mobile-head,.mobile-nav{display:none}
-
-/* ===== National performance tab / Country Command Center ===== */
-.periods{display:flex;gap:6px;background:#eef1f5;padding:4px;border-radius:13px}.period-btn{border:0;background:transparent;border-radius:10px;padding:8px 11px;font-size:.7rem;font-weight:900;color:#687080;cursor:pointer}.period-btn.active{background:#fff;color:#a5001a;box-shadow:0 3px 12px rgba(25,32,48,.08)}
-.np-command{background:linear-gradient(135deg,#111722,#202a3b);color:#fff;border-radius:25px;padding:22px;display:grid;grid-template-columns:250px 1fr;gap:20px;box-shadow:0 18px 45px rgba(15,21,34,.14);margin-bottom:16px}.np-country{border-left:1px solid rgba(255,255,255,.1);padding-left:20px;display:flex;align-items:center;gap:16px}.np-score-ring{--score:0;width:104px;height:104px;flex:0 0 104px;border-radius:50%;background:conic-gradient(var(--ring,#ff4865) calc(var(--score)*1%),rgba(255,255,255,.09) 0);display:grid;place-items:center;position:relative}.np-score-ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:#171f2d}.np-score-ring b{position:relative;z-index:1;font-size:1.65rem}.np-country h3{margin:0 0 5px;font-size:1rem}.np-country p{margin:0;color:#aeb7c5;font-size:.66rem;line-height:1.8}.np-country-status{display:inline-flex;margin-top:8px;padding:5px 9px;border-radius:999px;font-size:.62rem;font-weight:900;background:rgba(255,255,255,.1)}
-.np-today{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.np-today-item{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);border-radius:15px;padding:12px}.np-today-item strong{display:block;font-size:1.2rem}.np-today-item span{font-size:.61rem;color:#abb5c3;display:block;margin-top:4px}.np-today-item.alert strong{color:#ffbe5c}.np-today-item.danger strong{color:#ff7186}
-.np-kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;margin-bottom:16px}.np-kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 5px 20px rgba(18,28,50,.035)}.np-kpi b{display:block;font-size:1.25rem}.np-kpi span{display:block;margin-top:6px;font-size:.63rem;color:var(--muted)}.np-kpi small{display:block;margin-top:3px;color:#a0a6b0;font-size:.56rem}.np-kpi.good b{color:var(--green)}.np-kpi.warn b{color:var(--amber)}.np-kpi.bad b{color:var(--danger)}.np-kpi.blue b{color:var(--blue)}
-.np-two{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:16px;margin-bottom:16px}.np-action-list{padding:10px 13px 14px;display:grid;gap:7px;max-height:410px;overflow:auto}.np-action{border:1px solid var(--line);border-radius:13px;padding:10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;background:#fff}.np-action:hover{background:#fafbfc}.np-action strong{font-size:.69rem;display:block}.np-action p{margin:4px 0 0;font-size:.58rem;color:var(--muted);line-height:1.65}.np-action .act{border:0;background:transparent;color:var(--blue);font-size:.6rem;font-weight:900;padding:4px;cursor:pointer}.np-sev{display:inline-flex;border-radius:999px;padding:4px 7px;font-size:.54rem;font-weight:900;margin-bottom:5px}.np-sev.CRITICAL{background:#fff0f2;color:#af1630}.np-sev.ATTENTION{background:#fff5dd;color:#9b6c00}.np-sev.WATCH{background:#eef3ff;color:#385bd2}
-.np-exec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:13px}.np-exec{border:1px solid var(--line);border-radius:15px;padding:12px;cursor:pointer;transition:.15s;background:#fff}.np-exec:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(20,28,45,.07)}.np-exec.selected{border-color:#d90027;box-shadow:0 0 0 2px rgba(201,0,34,.08)}.np-exec-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.np-exec strong{font-size:.73rem}.np-exec-score{font-size:1rem;font-weight:900}.np-exec-meta{font-size:.58rem;color:var(--muted);margin-top:5px}.np-exec-bars{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.np-mini-metric{background:#f7f8fa;border-radius:9px;padding:7px}.np-mini-metric b{font-size:.68rem;display:block}.np-mini-metric span{font-size:.51rem;color:#8c929e}
-.np-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.np-filters .search{min-width:250px;flex:1}.np-filter-count{font-size:.63rem;color:var(--muted);margin-right:auto}.np-table-title{display:flex;gap:8px;align-items:center}.np-rank{width:25px;height:25px;border-radius:8px;background:#f0f2f6;display:inline-grid;place-items:center;font-size:.6rem;font-weight:900}.np-status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;font-size:.58rem;font-weight:900}.np-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.np-status.EXCELLENT{background:#eaf8f1;color:#13764d}.np-status.GOOD{background:#edf2ff;color:#3158cf}.np-status.ATTENTION{background:#fff6df;color:#986900}.np-status.CRITICAL{background:#fff0f2;color:#af1630}.np-today-badge{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:.56rem;font-weight:900}.np-today-badge.COMPLETED{background:#eaf8f1;color:#15764e}.np-today-badge.ACTIVE{background:#edf2ff;color:#3159d6}.np-today-badge.GPS_PENDING{background:#fff6df;color:#986900}.np-today-badge.PARTIAL{background:#eef3ff;color:#405dc0}.np-today-badge.NOT_STARTED{background:#fff0f2;color:#af1630}.np-today-badge.NO_PLAN{background:#f1f3f6;color:#69717f}.np-score.good{color:var(--green)}.np-score.mid{color:var(--amber)}.np-score.low{color:var(--danger);font-weight:900}
-.np-head-pager{display:flex;gap:6px;align-items:center}.np-head-pager button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 9px;cursor:pointer}.np-head-pager span{font-size:.6rem;color:var(--muted)}
-.np-lower{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:16px}.np-trend{padding:17px}.np-trend-bars{height:230px;display:flex;align-items:end;gap:8px;overflow-x:auto;padding-top:16px}.np-day{min-width:42px;text-align:center}.np-pair{height:160px;display:flex;align-items:end;justify-content:center;gap:3px}.np-pair i{width:11px;border-radius:5px 5px 2px 2px;display:block}.np-pair .plan{background:#dce1e9}.np-pair .done{background:#198d64}.np-day small{font-size:.53rem;color:#8b919b;display:block;margin-top:6px}.np-legend{display:flex;gap:12px;font-size:.58rem;color:var(--muted);padding:0 17px 13px}.np-legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-left:4px}.np-legend .plan{background:#dce1e9}.np-legend .done{background:#198d64}
-.np-sla{padding:15px}.np-sla-row{margin-bottom:12px}.np-sla-row:last-child{margin-bottom:0}.np-sla-top{display:flex;justify-content:space-between;font-size:.63rem;margin-bottom:5px}.np-sla-bar{height:8px;background:#f0f2f5;border-radius:99px;overflow:hidden}.np-sla-bar i{display:block;height:100%;border-radius:99px}.np-sla-row.normal i{background:#188b62}.np-sla-row.warn10 i{background:#d6aa24}.np-sla-row.warn12 i{background:#df741b}.np-sla-row.overdue i{background:#bf1e37}.np-sla-row.nohistory i{background:#4e5e7a}
-.np-quality-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.np-quality-list{padding:10px 14px 14px;display:grid;gap:8px;max-height:360px;overflow:auto}.np-quality-item{border-bottom:1px solid #eef0f4;padding:7px 0}.np-quality-item:last-child{border:0}.np-quality-item-top{display:flex;justify-content:space-between;gap:10px}.np-quality-item strong{font-size:.66rem}.np-quality-item span{font-size:.56rem;color:var(--muted)}.np-quality-line{height:6px;background:#f0f2f5;border-radius:99px;margin-top:7px;overflow:hidden}.np-quality-line i{display:block;height:100%;background:#c90022;border-radius:99px}.np-live{padding:10px 14px 14px;display:grid;gap:7px;max-height:360px;overflow:auto}.np-live-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eef0f4;padding:8px 0}.np-live-item:last-child{border:0}.np-live-item strong{display:block;font-size:.67rem}.np-live-item span{display:block;font-size:.56rem;color:var(--muted);margin-top:3px}.np-long{color:var(--danger)!important;font-weight:900}
-.np-risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}.np-risk{border:1px solid var(--line);border-radius:13px;padding:10px}.np-risk strong{display:block;font-size:.67rem}.np-risk p{margin:4px 0 7px;color:var(--muted);font-size:.56rem}.np-tags{display:flex;gap:4px;flex-wrap:wrap}.np-tag{font-size:.53rem;padding:4px 6px;border-radius:999px;background:#f1f3f6;color:#69717f;font-weight:800}.np-tag.red{background:#fff0f2;color:#b0001c}.np-tag.orange{background:#fff2e8;color:#c25c0d}.np-tag.yellow{background:#fff7dd;color:#9c6c00}.np-tag.blue{background:#edf2ff;color:#3159d6}
-.np-reason{max-width:280px;white-space:normal!important;line-height:1.55;color:var(--muted)}.empty-performance{padding:34px;text-align:center;color:var(--muted);font-size:.76rem}
-.drawer-bg{position:fixed;inset:0;background:rgba(9,14,24,.48);backdrop-filter:blur(4px);z-index:140;display:none}.drawer-bg.open{display:block}.drawer{position:absolute;left:0;top:0;bottom:0;width:min(650px,96vw);background:#fff;box-shadow:25px 0 80px rgba(0,0,0,.2);display:flex;flex-direction:column}.drawer-head{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.drawer-head h3{margin:0;font-size:1rem}.drawer-head p{margin:5px 0 0;color:var(--muted);font-size:.68rem}.drawer-close{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;cursor:pointer}.drawer-body{padding:15px;overflow:auto}.head-card,.store-card{border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:8px}.head-card-top,.store-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.head-card strong,.store-card strong{font-size:.74rem}.head-card p,.store-card p{margin:4px 0 0;color:var(--muted);font-size:.61rem}.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}.mini div{background:#f7f8fa;border-radius:10px;padding:7px;text-align:center}.mini b{display:block;font-size:.7rem}.mini span{font-size:.53rem;color:#8b919c}
-
-@media(max-width:1200px){
-  .app{grid-template-columns:230px minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .performance-stats{grid-template-columns:repeat(3,1fr)}
-  .settings-grid{grid-template-columns:repeat(2,1fr)}
-  .dark-grid{grid-template-columns:1.2fr repeat(2,1fr)}
-  .db-grid{grid-template-columns:repeat(3,1fr)}
-  .np-kpis{grid-template-columns:repeat(4,1fr)}.np-today{grid-template-columns:repeat(3,1fr)}.np-exec-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:1000px){
-  .performance-grid,.performance-lower{grid-template-columns:1fr}
-}
-@media(max-width:820px){
-  body{padding-bottom:70px}.app{display:block}.sidebar,.topbar{display:none}
-  .mobile-head{display:flex;height:68px;background:linear-gradient(135deg,#b4001c,#dd0028);color:#fff;align-items:center;justify-content:space-between;padding:0 15px;position:sticky;top:0;z-index:30}.mobile-head strong{font-size:1rem}.mobile-head small{display:block;opacity:.75;font-size:.62rem}
-  .content{width:calc(100% - 20px);margin:16px auto 28px}.hero{display:block}.hero h2{font-size:1.25rem}.health-pill,.periods{margin-top:9px}
-  .stats,.performance-stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:13px}.stat .num{font-size:1.25rem}
-  .dark-grid{grid-template-columns:1fr 1fr}.health-main{grid-column:1/-1}.grid2{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.gps-grid{grid-template-columns:1fr}.maint{grid-template-columns:1fr}.db-grid{grid-template-columns:1fr 1fr}
-  .card-head{align-items:flex-start;display:block}.card-head .actions{margin-top:10px}.search{min-width:0;width:100%}
-  .mobile-nav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;height:66px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:40}.mobile-nav button{border:0;background:transparent;color:#747b89;font-size:.54rem;display:grid;place-items:center;align-content:center;gap:3px}.mobile-nav button.active{color:var(--red);font-weight:900}.mobile-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
-  .form-row{grid-template-columns:1fr}.toast-wrap{left:10px;right:10px;bottom:78px}.toast{max-width:none}
-  .drawer{width:100%}.mini{grid-template-columns:1fr 1fr}
-  .np-command{grid-template-columns:1fr;padding:16px}.np-country{border-left:0;border-bottom:1px solid rgba(255,255,255,.1);padding:0 0 15px}.np-score-ring{width:88px;height:88px;flex-basis:88px}.np-today{grid-template-columns:1fr 1fr}.np-kpis{grid-template-columns:1fr 1fr}.np-two,.np-lower,.np-quality-grid{grid-template-columns:1fr}.np-exec-grid{grid-template-columns:1fr}.np-risk-grid{grid-template-columns:1fr}.np-filters{display:grid;grid-template-columns:1fr 1fr}.np-filters .search{grid-column:1/-1;min-width:0}.np-filter-count{grid-column:1/-1;margin:0}.np-action-list{max-height:300px}
-}
-
-
-/* ===== Store Master Center ===== */
-.store-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:16px}
-.store-kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:0 6px 22px rgba(20,28,48,.035)}
-.store-kpi b{display:block;font-size:1.42rem}.store-kpi span{display:block;font-size:.69rem;color:var(--muted);margin-top:6px}.store-kpi.good b{color:var(--green)}.store-kpi.bad b{color:var(--danger)}.store-kpi.warn b{color:var(--amber)}.store-kpi.blue b{color:var(--blue)}
-.store-toolbar{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(5,minmax(145px,.7fr)) auto;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfcfd}
-.store-toolbar .search{min-width:0;width:100%}.store-toolbar .filter{width:100%;min-width:0}
-.store-list-meta{padding:10px 16px;background:#fff;border-bottom:1px solid #eef0f4;color:var(--muted);font-size:.67rem;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.store-table{min-width:1180px}.store-table td{vertical-align:middle}.store-table th:last-child,.store-table td:last-child{position:sticky;left:0;z-index:3;background:#fff;box-shadow:8px 0 16px rgba(20,28,48,.06)}.store-table th:last-child{z-index:4;background:#fafbfc}.store-table td:last-child .btn{white-space:nowrap}.store-code{font-weight:900;direction:ltr;text-align:right}.store-name{font-weight:800;max-width:260px;overflow:hidden;text-overflow:ellipsis}.store-gps{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;font-size:.59rem;font-weight:900}.store-gps.ok{background:#eaf8f1;color:#15764e}.store-gps.review{background:#fff6df;color:#946700}.store-gps.critical{background:#fff0f2;color:#ad1630}
-.store-pagination{display:flex;justify-content:center;align-items:center;gap:8px;padding:14px;border-top:1px solid var(--line)}.store-pagination button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-size:.65rem;font-weight:800}.store-pagination button:disabled{opacity:.4}.store-pagination span{font-size:.66rem;color:var(--muted);min-width:90px;text-align:center}
-.store-change-list{display:grid;gap:7px;padding:12px 15px;max-height:310px;overflow:auto}.store-change{border-bottom:1px solid #eef0f4;padding:8px 0}.store-change:last-child{border:0}.store-change strong{font-size:.69rem}.store-change span{display:block;color:var(--muted);font-size:.59rem;margin-top:3px}.store-change .change-badge{display:inline-flex;padding:3px 6px;border-radius:999px;background:#f1f3f6;color:#626977;font-size:.54rem;margin-right:4px}
-.store-layout{display:block;width:100%}
-.store-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.store-form-grid .full{grid-column:1/-1}.store-form-field label{display:block;font-size:.68rem;font-weight:900;margin-bottom:6px}.store-form-field input,.store-form-field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 11px;outline:none;background:#fff}.store-form-field input:focus,.store-form-field select:focus{border-color:#c9ced8;box-shadow:0 0 0 3px rgba(49,94,251,.06)}.store-help{font-size:.6rem;color:#8a919e;line-height:1.8;margin-top:4px}.store-modal-card{width:min(760px,100%)}
-.import-modal-card{width:min(1050px,100%);max-height:92vh;display:flex;flex-direction:column}.import-modal-card .modal-body{overflow:auto}.import-drop{border:1.5px dashed #cfd5df;border-radius:17px;background:#fafbfc;padding:24px;text-align:center;cursor:pointer;transition:.15s}.import-drop:hover{border-color:#b8bfcb;background:#f7f8fb}.import-drop strong{display:block;font-size:.85rem}.import-drop span{display:block;color:var(--muted);font-size:.65rem;margin-top:6px}.import-file-meta{margin-top:10px;font-size:.66rem;color:#596171}.import-options{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}.import-danger{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fff7e8;border:1px solid #f2deb5;color:#775715;font-size:.64rem;line-height:1.8}.import-summary{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0}.import-sum{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff}.import-sum b{display:block;font-size:1rem}.import-sum span{font-size:.56rem;color:var(--muted)}.import-preview{border:1px solid var(--line);border-radius:15px;overflow:auto;max-height:360px}.import-preview table{width:100%;border-collapse:collapse;min-width:980px}.import-preview th,.import-preview td{padding:8px 9px;border-bottom:1px solid #eef0f4;font-size:.62rem;text-align:right;vertical-align:top}.import-preview th{position:sticky;top:0;background:#fafbfc;color:#737b89}.import-errors{color:#ad1630;white-space:normal;max-width:330px}.import-changes{white-space:normal;max-width:260px;color:#596171}.import-note{margin-top:10px;color:var(--muted);font-size:.62rem;line-height:1.9}.import-status{display:inline-flex;padding:4px 7px;border-radius:999px;font-size:.55rem;font-weight:900}.import-status.NEW{background:#eaf8f1;color:#15764e}.import-status.UPDATE{background:#edf2ff;color:#3159d6}.import-status.NO_CHANGE{background:#f1f3f6;color:#616978}.import-status.ERROR{background:#fff0f2;color:#ad1630}.import-status.DEACTIVATE{background:#fff6df;color:#946700}
-.store-empty{padding:28px;text-align:center;color:var(--muted);font-size:.72rem}.store-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.store-section-title .actions{justify-content:flex-end}
-@media(max-width:1250px){.store-kpis{grid-template-columns:repeat(3,1fr)}.store-layout{grid-template-columns:1fr}.store-toolbar{grid-template-columns:1fr 1fr 1fr}.store-toolbar .search{grid-column:1/-1}}
-@media(max-width:820px){
-  .store-kpis{grid-template-columns:1fr 1fr;gap:8px}.store-kpi{padding:12px}.store-kpi b{font-size:1.2rem}
-  .store-toolbar{grid-template-columns:1fr 1fr;padding:10px}.store-toolbar .search{grid-column:1/-1}.store-toolbar .btn{width:100%}
-  .store-form-grid{grid-template-columns:1fr}.store-form-grid .full{grid-column:auto}.store-modal-card,.import-modal-card{width:100%;max-height:100vh;border-radius:20px 20px 0 0}.modal.store-bottom-sheet{align-items:end;padding:0}.import-summary{grid-template-columns:repeat(3,1fr)}
-  .store-section-title{display:block}.store-section-title .actions{margin-top:10px;display:grid;grid-template-columns:1fr 1fr}.store-section-title .actions .btn{width:100%}
-  .mobile-nav{display:flex;overflow-x:auto;overflow-y:hidden}.mobile-nav button{flex:1 0 72px;min-width:72px}
-}
-
-
-/* ===== Area Head Management Center ===== */
-.ah-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:16px}
-.ah-kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:0 6px 22px rgba(20,28,48,.035)}
-.ah-kpi b{display:block;font-size:1.42rem}.ah-kpi span{display:block;font-size:.69rem;color:var(--muted);margin-top:6px}.ah-kpi.good b{color:var(--green)}.ah-kpi.bad b{color:var(--danger)}.ah-kpi.warn b{color:var(--amber)}.ah-kpi.blue b{color:var(--blue)}
-.ah-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,.55fr);gap:16px}
-.ah-toolbar{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(3,minmax(160px,.7fr)) auto;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfcfd}
-.ah-toolbar .search,.ah-toolbar .filter{min-width:0;width:100%}
-.ah-meta{padding:10px 16px;background:#fff;border-bottom:1px solid #eef0f4;color:var(--muted);font-size:.67rem;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.ah-table{min-width:1220px}.ah-table td{vertical-align:middle}.ah-person strong{display:block;font-size:.78rem}.ah-person span{display:block;color:var(--muted);font-size:.61rem;margin-top:3px;direction:ltr;text-align:right}.ah-store-count b{font-size:.78rem}.ah-store-count small{display:block;color:var(--muted);font-size:.58rem;margin-top:2px}
-.ah-pagination{display:flex;justify-content:center;align-items:center;gap:8px;padding:14px;border-top:1px solid var(--line)}.ah-pagination button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-size:.65rem;font-weight:800}.ah-pagination button:disabled{opacity:.4}.ah-pagination span{font-size:.66rem;color:var(--muted);min-width:90px;text-align:center}
-.ah-history{display:grid;gap:7px;padding:12px 15px;max-height:520px;overflow:auto}.ah-history-row{border-bottom:1px solid #eef0f4;padding:9px 0}.ah-history-row:last-child{border:0}.ah-history-row strong{font-size:.69rem;display:block}.ah-history-row span{display:block;color:var(--muted);font-size:.58rem;line-height:1.7;margin-top:3px}.ah-history-badge{display:inline-flex!important;padding:3px 6px;border-radius:999px;background:#f1f3f6!important;color:#626977!important;font-size:.53rem!important;margin-right:4px!important}.ah-history-badge.CREATE{background:#eaf8f1!important;color:#15764e!important}.ah-history-badge.UPDATE{background:#edf2ff!important;color:#3159d6!important}.ah-history-badge.ARCHIVE{background:#fff0f2!important;color:#ad1630!important}
-.ah-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.ah-form-grid .full{grid-column:1/-1}.ah-form-field label{display:block;font-size:.68rem;font-weight:900;margin-bottom:6px}.ah-form-field input,.ah-form-field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 11px;outline:none;background:#fff}.ah-form-field input:focus,.ah-form-field select:focus{border-color:#c9ced8;box-shadow:0 0 0 3px rgba(49,94,251,.06)}.ah-help{font-size:.6rem;color:#8a919e;line-height:1.8;margin-top:4px}.ah-modal-card{width:min(760px,100%)}
-.ah-exec-preview{padding:10px 11px;border:1px solid var(--line);background:#f7f8fb;border-radius:11px;min-height:42px;font-size:.7rem;color:#505867;display:flex;align-items:center}
-.credential-box{background:linear-gradient(135deg,#161c28,#242d3d);color:#fff;border-radius:18px;padding:18px}.credential-box h4{margin:0 0 5px;font-size:.9rem}.credential-box p{margin:0 0 14px;color:#b9c1cf;font-size:.64rem;line-height:1.8}.credential-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.credential-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px}.credential-item span{display:block;font-size:.56rem;color:#aeb8c7;margin-bottom:4px}.credential-item b{font-family:monospace;font-size:.88rem;direction:ltr;display:block;text-align:left}.credential-warning{margin-top:12px;padding:9px 10px;border-radius:11px;background:#fff5d8;color:#765800;font-size:.62rem;line-height:1.8}
-.ah-deps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.ah-dep{border:1px solid var(--line);background:#fafbfc;border-radius:12px;padding:10px}.ah-dep b{display:block;font-size:1rem}.ah-dep span{display:block;font-size:.56rem;color:var(--muted);margin-top:3px}.ah-blocked{border:1px solid #efc7ce;background:#fff3f5;color:#9d1830;border-radius:13px;padding:11px 12px;font-size:.65rem;line-height:1.9;margin-bottom:12px}.ah-safe{border:1px solid #cce7db;background:#effaf5;color:#176e4c;border-radius:13px;padding:11px 12px;font-size:.65rem;line-height:1.9;margin-bottom:12px}
-@media(max-width:1250px){.ah-kpis{grid-template-columns:repeat(3,1fr)}.ah-layout{grid-template-columns:1fr}.ah-toolbar{grid-template-columns:1fr 1fr 1fr}.ah-toolbar .search{grid-column:1/-1}}
-@media(max-width:820px){.ah-kpis{grid-template-columns:1fr 1fr;gap:8px}.ah-kpi{padding:12px}.ah-kpi b{font-size:1.2rem}.ah-toolbar{grid-template-columns:1fr 1fr;padding:10px}.ah-toolbar .search{grid-column:1/-1}.ah-toolbar .btn{width:100%}.ah-form-grid{grid-template-columns:1fr}.ah-form-grid .full{grid-column:auto}.ah-modal-card{width:100%;max-height:100vh;border-radius:20px 20px 0 0}.credential-grid{grid-template-columns:1fr}.ah-deps{grid-template-columns:1fr 1fr}}
-
-
-/* ===== V43 NATIONAL PERFORMANCE REBUILD ===== */
-.npv43-top{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(360px,.72fr);gap:16px;margin-bottom:18px}
-.npv43-today{position:relative;overflow:hidden;border-radius:28px;padding:22px;background:linear-gradient(135deg,#151b28 0%,#20293b 52%,#111722 100%);color:#fff;box-shadow:0 24px 60px rgba(16,23,36,.16)}
-.npv43-today:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;left:-110px;top:-160px;background:radial-gradient(circle,rgba(218,0,39,.34),rgba(218,0,39,0) 68%);pointer-events:none}
-.npv43-today:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-90px;bottom:-130px;background:radial-gradient(circle,rgba(69,102,255,.22),rgba(69,102,255,0) 70%);pointer-events:none}
-.npv43-today-head,.npv43-period-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.npv43-eyebrow{font-size:.58rem;font-weight:900;letter-spacing:.08em;opacity:.64;text-transform:uppercase}
-.npv43-today h3,.npv43-period h3{margin:4px 0 0;font-size:1.2rem}.npv43-today-head p,.npv43-period-head p{margin:5px 0 0;font-size:.65rem;line-height:1.9;opacity:.67}
-.npv43-live-dot{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);border-radius:999px;padding:7px 10px;font-size:.57rem;font-weight:900;white-space:nowrap}
-.npv43-live-dot:before{content:"";width:7px;height:7px;border-radius:50%;background:#41d79a;box-shadow:0 0 0 5px rgba(65,215,154,.12)}
-.npv43-today-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
-.npv43-today-metric{min-width:0;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.055);border-radius:18px;padding:14px 14px 13px;text-align:right;color:#fff}
-button.npv43-today-metric{width:100%;cursor:pointer}.npv43-today-metric:hover{background:rgba(255,255,255,.085)}
-.npv43-today-metric b{display:block;font-size:1.55rem;line-height:1}.npv43-today-metric span{display:block;margin-top:7px;font-size:.61rem;color:#aeb8c7}.npv43-today-metric.clickable span:after{content:" ← جزئیات";color:#fff;font-size:.52rem;opacity:.66}
-.npv43-today-metric.attention b{color:#ffc267}.npv43-today-metric.danger b{color:#ff7087}.npv43-today-metric.success b{color:#55d9a2}
-.npv43-period{position:relative;overflow:hidden;border-radius:28px;padding:22px;background:linear-gradient(150deg,#fff 0%,#fff 58%,#fff4f6 100%);border:1px solid #e7eaf0;box-shadow:0 18px 45px rgba(22,29,48,.07)}
-.npv43-period:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;left:-120px;bottom:-160px;background:radial-gradient(circle,rgba(201,0,34,.13),rgba(201,0,34,0) 70%);pointer-events:none}
-.npv43-period .periods{position:relative;z-index:2;background:#f1f3f6}
-.npv43-period-body{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:11px;margin-top:18px}
-.npv43-route-hero{border-radius:21px;background:linear-gradient(145deg,#fff0f3,#fff);border:1px solid #f1d7dc;padding:17px;display:flex;align-items:center;gap:14px}
-.npv43-route-ring{--route:0;width:86px;height:86px;flex:0 0 86px;border-radius:50%;background:conic-gradient(#c90022 calc(var(--route)*1%),#f1e5e8 0);display:grid;place-items:center;position:relative}
-.npv43-route-ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}.npv43-route-ring b{position:relative;z-index:1;font-size:1.15rem;color:#9f001a}
-.npv43-route-copy strong{font-size:.8rem}.npv43-route-copy span{display:block;font-size:.58rem;color:var(--muted);margin-top:5px;line-height:1.7}
-.npv43-period-stack{display:grid;gap:9px}.npv43-period-metric{border:1px solid var(--line);background:#fff;border-radius:17px;padding:13px;text-align:right;color:var(--ink)}
-button.npv43-period-metric{cursor:pointer;width:100%}.npv43-period-metric:hover{border-color:#d5d9e1;box-shadow:0 8px 18px rgba(20,28,48,.05)}
-.npv43-period-metric b{display:block;font-size:1.22rem}.npv43-period-metric span{display:block;font-size:.59rem;color:var(--muted);margin-top:5px}.npv43-period-metric.danger b{color:var(--danger)}
-.npv43-section{margin-bottom:18px}.npv43-section .card-head{padding:19px 20px}.npv43-section-title{display:flex;align-items:center;gap:10px}.npv43-section-rank{width:34px;height:34px;border-radius:12px;background:#171c28;color:#fff;display:grid;place-items:center;font-size:.68rem;font-weight:900}
-.npv43-exec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:14px}
-.npv43-exec{position:relative;border:1px solid var(--line);border-radius:19px;padding:15px;background:linear-gradient(180deg,#fff,#fbfcfe);cursor:pointer;transition:.16s;overflow:hidden}
-.npv43-exec:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,28,48,.08)}.npv43-exec.selected{border-color:#c90022;box-shadow:0 0 0 2px rgba(201,0,34,.07)}
-.npv43-exec-rank{position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:11px;background:#171c28;color:#fff;display:grid;place-items:center;font-size:.7rem;font-weight:900}
-.npv43-exec-rank.top{background:linear-gradient(135deg,#d00024,#990018)}
-.npv43-exec-name{padding-left:42px}.npv43-exec-name strong{font-size:.78rem}.npv43-exec-name span{display:block;color:var(--muted);font-size:.57rem;margin-top:4px}
-.npv43-exec-route{margin-top:14px;display:flex;justify-content:space-between;align-items:end;gap:10px}.npv43-exec-route b{font-size:1.45rem;color:#15774f}.npv43-exec-route span{font-size:.57rem;color:var(--muted)}
-.npv43-exec-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}.npv43-exec-mini{border-radius:11px;background:#f4f6f9;padding:8px}.npv43-exec-mini b{display:block;font-size:.68rem}.npv43-exec-mini span{display:block;font-size:.49rem;color:#8b929e;margin-top:3px}
-.npv43-link-count{border:0;background:transparent;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer;font-weight:900}
-.npv43-table-rank{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#171c28;color:#fff;font-size:.62rem;font-weight:900}.npv43-table-rank.top{background:linear-gradient(135deg,#d00024,#980018)}
-.npv43-score{display:inline-flex;align-items:center;justify-content:center;min-width:47px;padding:5px 8px;border-radius:999px;background:#edf8f3;color:#147650;font-weight:900}
-.npv43-muted{color:var(--muted);font-size:.6rem}.npv43-click-note{font-size:.56rem;color:#a0a6af;margin-top:3px}
-.npv43-drawer-list{display:grid;gap:8px}.npv43-drawer-row{border:1px solid var(--line);border-radius:15px;padding:11px 12px;background:#fff}.npv43-drawer-row strong{display:block;font-size:.73rem}.npv43-drawer-row span{display:block;font-size:.6rem;color:var(--muted);margin-top:4px;line-height:1.8}.npv43-drawer-row .actions{margin-top:8px}
-.npv43-drawer-group{font-size:.68rem;font-weight:900;margin:15px 0 7px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
-@media(max-width:1200px){.npv43-top{grid-template-columns:1fr}.npv43-exec-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:820px){
-  .npv43-today,.npv43-period{border-radius:21px;padding:15px}.npv43-today-grid{grid-template-columns:1fr 1fr}.npv43-period-body{grid-template-columns:1fr}.npv43-exec-grid{grid-template-columns:1fr;padding:10px}
-  .npv43-exec-metrics{grid-template-columns:1fr 1fr}.npv43-today-head,.npv43-period-head{display:block}.npv43-live-dot,.npv43-period .periods{margin-top:10px}
-}
-
+:root{--red:#c90022;--red2:#9d0019;--bg:#f4f6fa;--card:#fff;--ink:#10131b;--muted:#747b8b;--line:#e6e9f0;--green:#148557;--amber:#c98b00;--orange:#df6c16;--blue:#315efb;--danger:#bd1730;--dark:#171c28;--shadow:0 14px 40px rgba(20,28,48,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazir,Tahoma,sans-serif}button,input,select{font:inherit}.hidden{display:none!important}.app{min-height:100vh;display:grid;grid-template-columns:286px minmax(0,1fr)}
+.sidebar{height:100vh;position:sticky;top:0;background:linear-gradient(180deg,#930016,#d00024 47%,#a8001a);color:#fff;padding:28px 20px;display:flex;flex-direction:column;z-index:20}.brand{padding:2px 8px 24px;border-bottom:1px solid rgba(255,255,255,.15)}.brand strong{font-size:1.55rem}.brand small{display:block;margin-top:4px;opacity:.8}.me{display:flex;gap:11px;align-items:center;padding:20px 8px}.avatar{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:900}.me strong{display:block}.me small{opacity:.76}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:rgba(255,255,255,.78);padding:13px 14px;border-radius:14px;text-align:right;display:flex;align-items:center;gap:10px;cursor:pointer}.nav button.active{background:#fff;color:#a6001a;font-weight:900;box-shadow:0 8px 20px rgba(80,0,10,.18)}.nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9}.logout{margin-top:auto;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;padding:13px;border-radius:14px;cursor:pointer}
+.main{min-width:0}.topbar{height:84px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 34px;backdrop-filter:blur(15px)}.topbar h1{font-size:1.08rem;margin:0}.topbar p{font-size:.76rem;color:var(--muted);margin:5px 0 0}.refresh{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:13px;display:grid;place-items:center;cursor:pointer}.refresh svg{width:19px;height:19px;fill:none;stroke:#5d6574;stroke-width:1.8}.content{width:min(1530px,calc(100% - 50px));margin:28px auto 70px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.hero h2{font-size:1.8rem;margin:0}.hero p{color:var(--muted);font-size:.88rem;margin:7px 0 0}.health-pill{display:inline-flex;gap:7px;align-items:center;padding:8px 12px;border-radius:999px;background:#eef9f4;color:#16764f;border:1px solid #cfeadd;font-size:.74rem;font-weight:800}.health-pill .dot{width:8px;height:8px;border-radius:50%;background:#1b9764}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 6px 24px rgba(22,29,48,.035)}.stat .num{font-size:1.6rem;font-weight:900}.stat .lab{margin-top:8px;color:var(--muted);font-size:.74rem}.stat.bad .num{color:var(--danger)}.stat.warn .num{color:var(--amber)}.stat.good .num{color:var(--green)}
+.dark-panel{background:linear-gradient(135deg,#171d2a,#202838);color:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.dark-panel h3{margin:0;font-size:1.05rem}.dark-panel p{opacity:.65;font-size:.75rem;margin:6px 0 0}.dark-grid{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:11px;margin-top:18px}.health-main{padding:14px 15px;border-radius:15px;background:rgba(255,255,255,.06)}.health-main strong{font-size:2rem}.health-main small{display:block;opacity:.65;margin-top:5px}.dark-mini{padding:14px;border-radius:15px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07)}.dark-mini strong{display:block;font-size:1.3rem}.dark-mini span{font-size:.68rem;opacity:.65}.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#1fb777,#65d7a4);border-radius:99px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}.card-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.card-head h3{margin:0;font-size:1rem}.card-head p{margin:5px 0 0;font-size:.72rem;color:var(--muted)}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:10px 13px;font-weight:800;cursor:pointer}.btn.red{background:linear-gradient(135deg,#e30027,#bd001f);color:#fff}.btn.ghost{background:#fff;border:1px solid var(--line);color:#424a59}.btn.soft{background:#f1f3f7;color:#3f4755}.btn.danger{background:#fff0f2;color:#af1630;border:1px solid #f3cdd4}.btn.green{background:#eaf8f1;color:#16764f}.btn:disabled{opacity:.45;cursor:not-allowed}.search{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-width:250px;outline:none}.filter{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;outline:none}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:950px}.table th,.table td{text-align:right;padding:12px 13px;border-bottom:1px solid #eef0f4;font-size:.73rem;white-space:nowrap}.table th{background:#fafbfc;color:#6d7483;font-weight:700;position:sticky;top:0}.table td strong{font-size:.76rem}.badge{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;font-size:.64rem;font-weight:800}.badge.green{background:#eaf8f1;color:#15764e}.badge.red{background:#fff0f2;color:#ad1630}.badge.amber{background:#fff6df;color:#9a6c00}.badge.blue{background:#edf2ff;color:#3159d6}.badge.gray{background:#f1f3f6;color:#616978}.badge.orange{background:#fff1e7;color:#bf5d10}
+.tabs-pane{display:none}.tabs-pane.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px}.setting{border:1px solid var(--line);background:#fbfcfd;border-radius:15px;padding:14px}.setting label{display:block;font-size:.72rem;font-weight:800}.setting small{display:block;color:var(--muted);font-size:.63rem;line-height:1.8;margin-top:4px;min-height:34px}.setting input{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:11px;padding:10px;outline:none}.group-title{grid-column:1/-1;font-weight:900;margin-top:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}.gps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:17px}.gps-item{border:1px solid var(--line);border-radius:15px;padding:13px;background:#fff}.gps-item h4{margin:0;font-size:.78rem}.gps-item p{margin:5px 0;color:var(--muted);font-size:.67rem}.gps-meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.maint{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px}.maint-item{border:1px solid var(--line);border-radius:16px;padding:16px}.maint-item h4{margin:0;font-size:.8rem}.maint-item p{font-size:.67rem;color:var(--muted);line-height:1.8;min-height:42px}.db-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:16px}.db-box{border:1px solid var(--line);background:#fafbfc;border-radius:13px;padding:12px}.db-box strong{display:block;font-size:1.05rem}.db-box span{font-size:.65rem;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(10,15,25,.48);backdrop-filter:blur(5px);z-index:100;display:grid;place-items:center;padding:20px}.modal-card{width:min(560px,100%);background:#fff;border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.25);overflow:hidden}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.modal-body{padding:18px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}.form-row label{font-size:.7rem;font-weight:800}.form-row input,.form-row select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:5px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}.toast-wrap{position:fixed;left:20px;bottom:20px;z-index:120;display:grid;gap:8px}.toast{background:#171c28;color:#fff;border-radius:13px;padding:11px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:.75rem}.toast.error{background:#a91029}.toast.success{background:#14764f}.loading{position:fixed;inset:0;background:rgba(245,247,250,.86);backdrop-filter:blur(6px);z-index:200;display:grid;place-items:center}.loader{background:#fff;border:1px solid var(--line);padding:22px 28px;border-radius:20px;box-shadow:var(--shadow)}.spin{width:32px;height:32px;border:3px solid #eee;border-top-color:var(--red);border-radius:50%;margin:0 auto 10px;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.mobile-head,.mobile-nav{display:none}
+@media(max-width:1200px){.app{grid-template-columns:230px minmax(0,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.settings-grid{grid-template-columns:repeat(2,1fr)}.dark-grid{grid-template-columns:1.2fr repeat(2,1fr)}.db-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){body{padding-bottom:70px}.app{display:block}.sidebar,.topbar{display:none}.mobile-head{display:flex;height:68px;background:linear-gradient(135deg,#b4001c,#dd0028);color:#fff;align-items:center;justify-content:space-between;padding:0 15px;position:sticky;top:0;z-index:30}.mobile-head strong{font-size:1rem}.mobile-head small{display:block;opacity:.75;font-size:.62rem}.content{width:calc(100% - 20px);margin:16px auto 28px}.hero{display:block}.hero h2{font-size:1.25rem}.health-pill{margin-top:9px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:13px}.stat .num{font-size:1.25rem}.dark-grid{grid-template-columns:1fr 1fr}.health-main{grid-column:1/-1}.grid2{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.gps-grid{grid-template-columns:1fr}.maint{grid-template-columns:1fr}.db-grid{grid-template-columns:1fr 1fr}.card-head{align-items:flex-start;display:block}.card-head .actions{margin-top:10px}.search{min-width:0;width:100%}.mobile-nav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;height:66px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:40}.mobile-nav button{border:0;background:transparent;color:#747b89;font-size:.58rem;display:grid;place-items:center;align-content:center;gap:3px}.mobile-nav button.active{color:var(--red);font-weight:900}.mobile-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}.form-row{grid-template-columns:1fr}.toast-wrap{left:10px;right:10px;bottom:78px}.toast{max-width:none}}
 </style>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="dns-prefetch" href="//script.google.com">
 </head>
 <body>
-<div class="loading" id="loading">
-  <div class="loader"><div class="spin"></div><strong>در حال دریافت وضعیت سامانه...</strong></div>
-</div>
-
+<div class="loading" id="loading"><div class="loader"><div class="spin"></div><strong>در حال دریافت وضعیت سامانه...</strong></div></div>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><strong>Daily Market</strong><small>Production Control Center</small></div>
+  <div class="brand"><strong>دیلی مارکت</strong><small>چک لیست · کنترل سنتر</small></div>
   <div class="me"><div class="avatar">ادم</div><div><strong id="adminName">مدیر سامانه</strong><small>System Administrator</small></div></div>
   <nav class="nav">
-    <button class="active" data-tab="overview" onclick="showTab('overview',this)">
-      <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 4h6v3h-6zM4 20h6v-3H4z"/></svg>سلامت سیستم
-    </button>
-    <button data-tab="performance" onclick="showTab('performance',this)">
-      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m4 8 6-5 6 8 5-5"/></svg>عملکرد کل کشور
-    </button>
-    <button data-tab="users" onclick="showTab('users',this)">
-      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 11a3 3 0 0 0 0-6M19 20a5 5 0 0 0-3-4.6"/></svg>کاربران و Session
-    </button>
-    <button data-tab="areaheads" onclick="showTab('areaheads',this)">
-      <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 8h5M19.5 5.5v5"/></svg>مدیریت رؤسای ناحیه
-    </button>
-    <button data-tab="stores" onclick="showTab('stores',this)">
-      <svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M5 13v7h14v-7M8 20v-5h4v5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg>مدیریت فروشگاه‌ها
-    </button>
-    <button data-tab="settings" onclick="showTab('settings',this)">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-4v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V3h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>تنظیمات
-    </button>
-    <button data-tab="gps" onclick="showTab('gps',this)">
-      <svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>مختصات فروشگاه‌ها
-    </button>
-    <button data-tab="errors" onclick="showTab('errors',this)">
-      <svg viewBox="0 0 24 24"><path d="M12 3 2.7 20h18.6z"/><path d="M12 9v5M12 17h.01"/></svg>خطا و نگهداری
-    </button>
-    <button onclick="location.href='pilot-readiness.html'">
-      <svg viewBox="0 0 24 24"><path d="M5 20h14M7 20V8l5-5 5 5v12M9 11h6M9 15h6"/></svg>Pilot Readiness
-    </button>
+    <button class="active" data-tab="overview" onclick="showTab('overview',this)"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 4h6v3h-6zM4 20h6v-3H4z"/></svg>سلامت سیستم</button>
+    <button data-tab="users" onclick="showTab('users',this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 11a3 3 0 0 0 0-6M19 20a5 5 0 0 0-3-4.6"/></svg>کاربران و Session</button>
+    <button data-tab="settings" onclick="showTab('settings',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-4v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V3h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>تنظیمات</button>
+    <button data-tab="gps" onclick="showTab('gps',this)"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>مختصات فروشگاه‌ها</button>
+    <button data-tab="errors" onclick="showTab('errors',this)"><svg viewBox="0 0 24 24"><path d="M12 3 2.7 20h18.6z"/><path d="M12 9v5M12 17h.01"/></svg>خطا و نگهداری</button>
+    <button onclick="location.href='pilot-readiness.html'"><svg viewBox="0 0 24 24"><path d="M5 20h14M7 20V8l5-5 5 5v12M9 11h6M9 15h6"/></svg>Pilot Readiness</button>
   </nav>
   <button class="logout" onclick="DMAuth.logout()">خروج از حساب</button>
 </aside>
-
 <main class="main">
-  <div class="mobile-head"><div><strong>کنترل سنتر دیلی مارکت</strong><small id="mobileSub">Production Control</small></div><div class="avatar">ادم</div></div>
-  <header class="topbar">
-    <div><h1 id="topTitle">سلامت و کنترل سامانه</h1><p id="topSub">پایش Backend، کاربران، دیتابیس و تنظیمات عملیاتی</p></div>
-    <button class="refresh" onclick="refreshCurrent()" title="بروزرسانی">
-      <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
-    </button>
-  </header>
-
+  <div class="mobile-head"><div><strong>کنترل سنتر دیلی مارکت</strong><small>Production Control</small></div><div class="avatar">ادم</div></div>
+  <header class="topbar"><div><h1 id="topTitle">سلامت و کنترل سامانه</h1><p id="topSub">پایش Backend، کاربران، دیتابیس و تنظیمات عملیاتی</p></div><button class="refresh" onclick="loadAll()"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></header>
   <div class="content">
     <section class="tabs-pane active" id="pane-overview">
       <div class="hero"><div><h2>Production Control Center</h2><p>وضعیت سلامت سرویس، کاربران، Sessionها، داده‌ها و عملیات امروز.</p></div><span class="health-pill"><i class="dot"></i><span id="healthLabel">Backend Online</span></span></div>
@@ -242,224 +56,22 @@ button.npv43-period-metric{cursor:pointer;width:100%}.npv43-period-metric:hover{
         <div class="stat bad"><div class="num" id="sErrors">—</div><div class="lab">خطای Backend در 24 ساعت</div></div>
         <div class="stat"><div class="num" id="sStores">—</div><div class="lab">کل فروشگاه</div></div>
       </div>
-      <div class="dark-panel">
-        <div><h3>وضعیت عملیات امروز</h3><p id="serverTime">—</p></div>
-        <div class="dark-grid">
-          <div class="health-main"><strong id="completionRate">0%</strong><small>نرخ تکمیل Visitهای شروع‌شده امروز</small><div class="progress"><i id="completionBar" style="width:0%"></i></div></div>
-          <div class="dark-mini"><strong id="oRoutes">—</strong><span>Route امروز</span></div>
-          <div class="dark-mini"><strong id="oVisits">—</strong><span>Visit امروز</span></div>
-          <div class="dark-mini"><strong id="oCompleted">—</strong><span>تکمیل امروز</span></div>
-          <div class="dark-mini"><strong id="oPending">—</strong><span>GPS Pending</span></div>
-        </div>
-      </div>
+      <div class="dark-panel"><div><h3>وضعیت عملیات امروز</h3><p id="serverTime">—</p></div><div class="dark-grid">
+        <div class="health-main"><strong id="completionRate">0%</strong><small>نرخ تکمیل Visitهای شروع‌شده امروز</small><div class="progress"><i id="completionBar" style="width:0%"></i></div></div>
+        <div class="dark-mini"><strong id="oRoutes">—</strong><span>Route امروز</span></div>
+        <div class="dark-mini"><strong id="oVisits">—</strong><span>Visit امروز</span></div>
+        <div class="dark-mini"><strong id="oCompleted">—</strong><span>تکمیل امروز</span></div>
+        <div class="dark-mini"><strong id="oPending">—</strong><span>GPS Pending</span></div>
+      </div></div>
       <div class="grid2">
         <div class="card"><div class="card-head"><div><h3>وضعیت دیتابیس</h3><p>تعداد رکوردهای اصلی هر Sheet</p></div></div><div class="db-grid" id="dbGrid"></div></div>
         <div class="card"><div class="card-head"><div><h3>خلاصه Session</h3><p>وضعیت نشست‌های ورود کاربران</p></div></div><div class="db-grid" id="sessionGrid"></div></div>
       </div>
     </section>
 
-    <section class="tabs-pane" id="pane-performance">
-      <div class="hero">
-        <div><h2>عملکرد کل کشور</h2><p id="performancePeriodText">کنترل اجرای Route از امروز تا سطح مدیر اجرایی، مدیر منطقه و رئیس ناحیه.</p></div>
-        <div class="actions"><button class="btn ghost" onclick="loadPerformance(true)">↻ بروزرسانی</button></div>
-      </div>
-
-      <div id="performanceEmpty" class="card empty-performance">در حال آماده‌سازی نمای مدیریتی کشور...</div>
-
-      <div id="performanceContent" class="hidden">
-        <div class="npv43-top">
-          <section class="npv43-today">
-            <div class="npv43-today-head">
-              <div><div class="npv43-eyebrow">LIVE OPERATIONS</div><h3>عملکرد روز جاری</h3><p>وضعیت واقعی برنامه و اجرای بازدیدهای امروز در سراسر کشور.</p></div>
-              <span class="npv43-live-dot">امروز · زنده</span>
-            </div>
-            <div class="npv43-today-grid">
-              <div class="npv43-today-metric"><b id="npTodayPlanned">—</b><span>تعداد برنامه امروز</span></div>
-              <div class="npv43-today-metric attention"><b id="npTodayActive">—</b><span>در حال بازدید</span></div>
-              <div class="npv43-today-metric success"><b id="npTodayCompleted">—</b><span>تکمیل امروز</span></div>
-              <button class="npv43-today-metric clickable" onclick="openTodayHeads('WITH_PLAN')"><b id="npTodayHeadsWithPlan">—</b><span>رئیس ناحیه که برنامه دارد</span></button>
-              <button class="npv43-today-metric clickable danger" onclick="openTodayHeads('NO_PLAN')"><b id="npTodayNoPlan">—</b><span>رئیس ناحیه که برنامه ندارد</span></button>
-              <button class="npv43-today-metric clickable attention" onclick="openTodayHeads('NOT_STARTED')"><b id="npTodayNotStarted">—</b><span>رئیس ناحیه که شروع نکرده</span></button>
-            </div>
-          </section>
-
-          <section class="npv43-period">
-            <div class="npv43-period-head">
-              <div><div class="npv43-eyebrow" style="color:#9b1730;opacity:1">PERIOD PERFORMANCE</div><h3>عملکرد ماه جاری</h3><p id="npRangeDates">بازه انتخابی از امروز به عقب محاسبه می‌شود.</p></div>
-              <div class="periods">
-                <button class="period-btn" data-days="10" onclick="changePerformancePeriod(10,this)">۱۰ روز</button>
-                <button class="period-btn" data-days="20" onclick="changePerformancePeriod(20,this)">۲۰ روز</button>
-                <button class="period-btn active" data-days="30" onclick="changePerformancePeriod(30,this)">۳۰ روز</button>
-              </div>
-            </div>
-            <div class="npv43-period-body">
-              <div class="npv43-route-hero"><div class="npv43-route-ring" id="npRouteRing"><b id="npCompletion">—٪</b></div><div class="npv43-route-copy"><strong>تحقق Route</strong><span id="npCompletionSub">—</span></div></div>
-              <div class="npv43-period-stack">
-                <button class="npv43-period-metric danger" onclick="openUnvisitedStores('ALL','')"><b id="npUnvisitedStores">—</b><span>فروشگاه بازدیدنشده در بازه · مشاهده جزئیات</span></button>
-                <div class="npv43-period-metric"><b id="npDuration">—</b><span>متوسط زمان بازدید · دقیقه</span></div>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <section class="card npv43-section">
-          <div class="card-head"><div class="npv43-section-title"><span class="npv43-section-rank">01</span><div><h3>عملکرد مناطق مدیران اجرایی</h3><p>رتبه‌بندی براساس تحقق Route در بازه انتخابی؛ کیفیت فروشگاه‌ها به‌صورت SOS مستقل نمایش داده می‌شود.</p></div></div></div>
-          <div class="npv43-exec-grid" id="npExecutiveGrid"></div>
-        </section>
-
-        <section class="card npv43-section">
-          <div class="card-head">
-            <div class="npv43-section-title"><span class="npv43-section-rank">02</span><div><h3>عملکرد مدیران مناطق</h3><p>رتبه‌بندی براساس تحقق Route و Drill-down فروشگاه‌های بازدیدنشده.</p></div></div>
-            <div class="np-filters">
-              <input class="search" id="performanceSearch" placeholder="جستجوی مدیر منطقه، رئیس ناحیه یا مدیر اجرایی..." oninput="performanceFilterChanged()">
-              <select class="filter" id="performanceExecutiveFilter" onchange="performanceFilterChanged()"><option value="ALL">همه مدیران اجرایی</option></select>
-              <select class="filter" id="performanceRegionFilter" onchange="performanceFilterChanged()"><option value="ALL">همه مناطق</option></select>
-              <button class="btn ghost" onclick="clearPerformanceFilters()">پاک‌کردن فیلتر</button><span class="np-filter-count" id="npFilterCount">—</span>
-            </div>
-          </div>
-          <div class="table-wrap"><table class="table" style="min-width:1220px"><thead><tr><th>رتبه</th><th>مدیر منطقه</th><th>مدیر اجرایی</th><th>فروشگاه</th><th>رئیس ناحیه</th><th>برنامه داده‌شده</th><th>تکمیل/در حال اجرا</th><th>تحقق Route</th><th>متوسط زمان</th><th>بازدیدنشده</th><th>کیفیت فروشگاه‌ها</th><th></th></tr></thead><tbody id="performanceRegionBody"></tbody></table></div>
-        </section>
-
-        <section class="card npv43-section" id="npHeadsCard">
-          <div class="card-head"><div class="npv43-section-title"><span class="npv43-section-rank">03</span><div><h3>عملکرد رؤسای ناحیه</h3><p id="npHeadsSub">رتبه‌بندی رؤسای ناحیه براساس تحقق Route در بازه انتخابی.</p></div></div><div class="np-head-pager"><button onclick="performanceHeadPage(-1)">قبلی</button><span id="npHeadPageLabel">—</span><button onclick="performanceHeadPage(1)">بعدی</button></div></div>
-          <div class="table-wrap"><table class="table" style="min-width:1250px"><thead><tr><th>رتبه</th><th>رئیس ناحیه</th><th>مدیر منطقه</th><th>فروشگاه</th><th>برنامه</th><th>تکمیل/در حال اجرا</th><th>تحقق Route</th><th>متوسط زمان</th><th>بازدیدنشده</th><th>کیفیت فروشگاه‌ها</th><th>آخرین فعالیت</th><th></th></tr></thead><tbody id="performanceHeadBody"></tbody></table></div>
-        </section>
-
-        <div class="np-lower">
-          <div class="card" style="margin:0">
-            <div class="card-head"><div><h3>روند اجرای برنامه</h3><p>برنامه روزانه در مقابل بازدیدهای تکمیل‌شده.</p></div></div>
-            <div class="np-trend"><div class="np-trend-bars" id="performanceTrend"></div></div>
-            <div class="np-legend"><span><i class="plan"></i>برنامه</span><span><i class="done"></i>تکمیل</span></div>
-          </div>
-          <div class="card" style="margin:0">
-            <div class="card-head"><div><h3>توزیع SLA فروشگاه‌ها</h3><p>تصویر واقعی فاصله از آخرین بازدید در کل شبکه.</p></div></div>
-            <div class="np-sla" id="npSlaDistribution"></div>
-          </div>
-        </div>
-
-        <div class="np-quality-grid">
-          <div class="card" style="margin:0">
-            <div class="card-head"><div><h3>نقاط ضعف چک‌لیست · تحلیل تشخیصی</h3><p>این تحلیل برای کشف مسئله است و وارد AES / RMS / ECS نمی‌شود.</p></div></div>
-            <div class="np-quality-list" id="npQuestionQuality"></div>
-          </div>
-          <div class="card" style="margin:0">
-            <div class="card-head"><div><h3>کیفیت بخش‌های چک‌لیست · خارج از امتیاز مدیریت</h3><p>نمای تشخیصی کیفیت پاسخ‌ها؛ بدون وزن در امتیاز مدیریتی.</p></div></div>
-            <div class="np-quality-list" id="npSectionQuality"></div>
-          </div>
-        </div>
-
-        <div class="np-quality-grid">
-          <div class="card" style="margin:0">
-            <div class="card-head"><div><h3>فعالیت زنده شبکه</h3><p>بازدیدهای فعال، GPS Pending و آخرین تکمیل‌های امروز.</p></div><span class="badge blue" id="npLiveCount">—</span></div>
-            <div class="np-live" id="performanceLive"></div>
-          </div>
-          <div class="card" style="margin:0">
-            <div class="card-head"><div><h3>ریسک فروشگاه‌ها</h3><p>فروشگاه‌های سررسیدشده، بدون سابقه یا دارای ایراد مختصات.</p></div><span class="badge amber" id="npRiskCount">—</span></div>
-            <div class="np-risk-grid" id="performanceWatchList"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="tabs-pane" id="pane-users">
       <div class="hero"><div><h2>کاربران و Sessionها</h2><p>فعال/غیرفعال‌کردن، بازکردن قفل ورود و خروج اجباری کاربر.</p></div></div>
-      <div class="card">
-        <div class="card-head"><div><h3>کاربران سامانه</h3><p id="usersCount">—</p></div>
-          <div class="actions">
-            <input class="search" id="userSearch" placeholder="جستجوی نام، کد کاربری یا نقش..." oninput="renderUsers()">
-            <select class="filter" id="roleFilter" onchange="renderUsers()">
-              <option value="ALL">همه نقش‌ها</option><option value="SYSTEM_ADMIN">مدیر سامانه</option>
-              <option value="EXECUTIVE_MANAGER">مدیر اجرایی</option><option value="REGIONAL_MANAGER">مدیر منطقه</option><option value="AREA_HEAD">رئیس ناحیه</option>
-            </select>
-          </div>
-        </div>
-        <div class="table-wrap"><table class="table"><thead><tr><th>کاربر</th><th>نقش</th><th>وضعیت</th><th>Session</th><th>آخرین ورود</th><th>قفل ورود</th><th>عملیات</th></tr></thead><tbody id="usersBody"></tbody></table></div>
-      </div>
-    </section>
-
-
-    <section class="tabs-pane" id="pane-areaheads">
-      <div class="hero">
-        <div><h2>مدیریت رؤسای ناحیه</h2><p>تعریف رئیس ناحیه جدید، تخصیص به مدیر منطقه، ویرایش حساب و مدیریت ایمن تغییرات ساختاری.</p></div>
-        <div class="actions"><button class="btn red" onclick="openAreaHeadModal()">+ افزودن رئیس ناحیه</button></div>
-      </div>
-      <div id="areaHeadsEmpty" class="card store-empty">برای نمایش رؤسای ناحیه در حال دریافت اطلاعات هستیم.</div>
-      <div id="areaHeadsContent" class="hidden">
-        <div class="ah-kpis">
-          <div class="ah-kpi blue"><b id="ahTotal">—</b><span>کل رؤسای ناحیه</span></div>
-          <div class="ah-kpi good"><b id="ahActive">—</b><span>فعال</span></div>
-          <div class="ah-kpi bad"><b id="ahInactive">—</b><span>غیرفعال</span></div>
-          <div class="ah-kpi"><b id="ahStores">—</b><span>فروشگاه فعال تحت پوشش</span></div>
-          <div class="ah-kpi warn"><b id="ahConflicts">—</b><span>مغایرت ساختار</span></div>
-        </div>
-        <div class="ah-layout">
-          <section class="card" style="margin:0">
-            <div class="card-head store-section-title">
-              <div><h3>رؤسای ناحیه کشور</h3><p>کد کاربری، مدیر منطقه بالادست و تعداد فروشگاه‌های هر رئیس ناحیه از همین بخش مدیریت می‌شود.</p></div>
-              <div class="actions"><button class="btn ghost" onclick="clearAreaHeadFilters()">پاک‌کردن فیلتر</button><button class="btn red" onclick="openAreaHeadModal()">+ رئیس ناحیه جدید</button></div>
-            </div>
-            <div class="ah-toolbar">
-              <input class="search" id="areaHeadSearch" placeholder="جستجوی نام، User ID، کد کاربری یا مدیر منطقه..." oninput="areaHeadFiltersChanged()">
-              <select class="filter" id="areaHeadExecutiveFilter" onchange="areaHeadExecutiveChanged()"><option value="ALL">همه مدیران اجرایی</option></select>
-              <select class="filter" id="areaHeadRegionalFilter" onchange="areaHeadFiltersChanged()"><option value="ALL">همه مدیران منطقه</option></select>
-              <select class="filter" id="areaHeadStatusFilter" onchange="areaHeadFiltersChanged()"><option value="ALL">فعال و غیرفعال</option><option value="ACTIVE">فقط فعال</option><option value="INACTIVE">فقط غیرفعال</option><option value="CONFLICT">مغایرت ساختار</option></select>
-              <button class="btn soft" onclick="loadAreaHeads(true)">بروزرسانی</button>
-            </div>
-            <div class="ah-meta"><span id="areaHeadsCount">—</span><span>نمایش ۲۵ ردیف در هر صفحه</span></div>
-            <div class="table-wrap"><table class="table ah-table"><thead><tr><th>رئیس ناحیه</th><th>مدیر اجرایی</th><th>مدیر منطقه</th><th>تلفن</th><th>فروشگاه</th><th>وضعیت</th><th>ساختار</th><th>عملیات</th></tr></thead><tbody id="areaHeadsBody"></tbody></table></div>
-            <div class="ah-pagination"><button id="areaHeadPrevBtn" onclick="changeAreaHeadPage(-1)">قبلی</button><span id="areaHeadPageLabel">—</span><button id="areaHeadNextBtn" onclick="changeAreaHeadPage(1)">بعدی</button></div>
-          </section>
-          <section class="card" style="margin:0">
-            <div class="card-head"><div><h3>تاریخچه تغییرات</h3><p>ایجاد، ویرایش و غیرفعال‌سازی رؤسای ناحیه در Audit ثبت می‌شود.</p></div></div>
-            <div class="ah-history" id="areaHeadHistory"></div>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section class="tabs-pane" id="pane-stores">
-      <div class="hero">
-        <div><h2>مدیریت Master فروشگاه‌ها</h2><p>افزودن و ویرایش فروشگاه، تخصیص ساختار سازمانی و Import گروهی Excel با Preview قبل از اعمال.</p></div>
-        <div class="actions">
-          <button class="btn ghost" onclick="downloadStoreTemplate()">دانلود قالب Excel</button>
-          <button class="btn ghost" onclick="exportStoreMasterExcel()">خروجی Master</button>
-          <button class="btn soft" onclick="openStoreImportModal()">بارگذاری گروهی Excel</button>
-          <button class="btn red" onclick="openStoreModal()">+ افزودن فروشگاه</button>
-        </div>
-      </div>
-
-      <div id="storeMasterEmpty" class="card store-empty">برای نمایش Master فروشگاه‌ها در حال دریافت اطلاعات هستیم.</div>
-      <div id="storeMasterContent" class="hidden">
-        <div class="store-kpis">
-          <div class="store-kpi blue"><b id="smTotal">—</b><span>کل فروشگاه‌ها</span></div>
-          <div class="store-kpi good"><b id="smActiveCount">—</b><span>فروشگاه فعال</span></div>
-          <div class="store-kpi bad"><b id="smInactive">—</b><span>غیرفعال</span></div>
-          <div class="store-kpi warn"><b id="smGpsIssues">—</b><span>GPS نیازمند بررسی</span></div>
-          <div class="store-kpi"><b id="smRecentChanges">—</b><span>تغییرات اخیر ثبت‌شده</span></div>
-        </div>
-
-        <div class="store-layout">
-          <section class="card" style="margin:0">
-            <div class="card-head store-section-title">
-              <div><h3>فروشگاه‌های کشور</h3><p>ویرایش ساختار هر فروشگاه از همین جدول انجام می‌شود؛ تغییر مدیر یا رئیس ناحیه، Routeهای آینده شروع‌نشده را پاکسازی می‌کند.</p></div>
-              <div class="actions"><button class="btn ghost" onclick="clearStoreFilters()">پاک‌کردن فیلتر</button><button class="btn red" onclick="openStoreModal()">+ فروشگاه جدید</button></div>
-            </div>
-            <div class="store-toolbar">
-              <input class="search" id="storeMasterSearch" placeholder="جستجوی کد، نام، مدیر منطقه یا رئیس ناحیه..." oninput="storeFiltersChanged()">
-              <select class="filter" id="storeExecutiveFilter" onchange="storeExecutiveFilterChanged()"><option value="ALL">همه مدیران اجرایی</option></select>
-              <select class="filter" id="storeRegionalFilter" onchange="storeRegionalFilterChanged()"><option value="ALL">همه مدیران منطقه</option></select>
-              <select class="filter" id="storeAreaHeadFilter" onchange="storeFiltersChanged()"><option value="ALL">همه رؤسای ناحیه</option></select>
-              <select class="filter" id="storeActiveFilter" onchange="storeFiltersChanged()"><option value="ALL">فعال و غیرفعال</option><option value="ACTIVE">فقط فعال</option><option value="INACTIVE">فقط غیرفعال</option></select>
-              <select class="filter" id="storeLocationFilter" onchange="storeFiltersChanged()"><option value="ALL">همه وضعیت GPS</option><option value="OK">GPS سالم</option><option value="ISSUE">نیازمند بررسی GPS</option></select>
-              <button class="btn soft" onclick="openStoreImportModal()">Import Excel</button>
-            </div>
-            <div class="store-list-meta"><span id="storeMasterCount">—</span><span>نمایش ۲۵ ردیف در هر صفحه</span></div>
-            <div class="table-wrap"><table class="table store-table"><thead><tr><th>کد فروشگاه</th><th>نام فروشگاه</th><th>مدیر اجرایی</th><th>مدیر منطقه</th><th>رئیس ناحیه</th><th>تاریخ افتتاح</th><th>مختصات</th><th>نزدیک‌ترین فروشگاه</th><th>GPS</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="storeMasterBody"></tbody></table></div>
-            <div class="store-pagination"><button id="storePrevBtn" onclick="changeStorePage(-1)">قبلی</button><span id="storePageLabel">—</span><button id="storeNextBtn" onclick="changeStorePage(1)">بعدی</button></div>
-          </section>
-
-        </div>
-      </div>
+      <div class="card"><div class="card-head"><div><h3>کاربران سامانه</h3><p id="usersCount">—</p></div><div class="actions"><input class="search" id="userSearch" placeholder="جستجوی نام، کد کاربری یا نقش..." oninput="renderUsers()"><select class="filter" id="roleFilter" onchange="renderUsers()"><option value="ALL">همه نقش‌ها</option><option value="SYSTEM_ADMIN">مدیر سامانه</option><option value="EXECUTIVE_MANAGER">مدیر اجرایی</option><option value="REGIONAL_MANAGER">مدیر منطقه</option><option value="AREA_HEAD">رئیس ناحیه</option></select></div></div><div class="table-wrap"><table class="table"><thead><tr><th>کاربر</th><th>نقش</th><th>وضعیت</th><th>Session</th><th>آخرین ورود</th><th>قفل ورود</th><th>عملیات</th></tr></thead><tbody id="usersBody"></tbody></table></div></div>
     </section>
 
     <section class="tabs-pane" id="pane-settings">
@@ -474,790 +86,198 @@ button.npv43-period-metric{cursor:pointer;width:100%}.npv43-period-metric:hover{
 
     <section class="tabs-pane" id="pane-errors">
       <div class="hero"><div><h2>خطا و نگهداری</h2><p>لاگ خطاهای Backend و ابزارهای ایمن نگهداری سیستم.</p></div></div>
-      <div class="card">
-        <div class="card-head"><div><h3>ابزارهای نگهداری</h3><p>عملیات‌های غیرمخرب برای سالم نگه‌داشتن سامانه</p></div></div>
-        <div class="maint">
-          <div class="maint-item"><h4>پاکسازی Session</h4><p>Sessionهای منقضی را غیرفعال و وضعیت نشست‌ها را بازخوانی می‌کند.</p><button class="btn soft" onclick="maintenance('CLEAN_SESSIONS')">اجرای پاکسازی</button></div>
-          <div class="maint-item"><h4>استانداردسازی Route Dates</h4><p>تاریخ‌های Route را به فرمت پایدار yyyy-MM-dd تبدیل می‌کند.</p><button class="btn soft" onclick="maintenance('NORMALIZE_ROUTES')">اجرای اصلاح</button></div>
-          <div class="maint-item"><h4>پاکسازی Error Log</h4><p>خطاهای قدیمی‌تر از Retention تنظیم‌شده را حذف می‌کند.</p><button class="btn soft" onclick="maintenance('CLEAN_ERRORS')">اجرای پاکسازی</button></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head"><div><h3>Error Log</h3><p id="errorsCount">—</p></div></div>
-        <div class="table-wrap"><table class="table"><thead><tr><th>زمان</th><th>Action</th><th>پیام</th><th>Request ID</th><th>جزئیات</th></tr></thead><tbody id="errorsBody"></tbody></table></div>
-      </div>
+      <div class="card"><div class="card-head"><div><h3>ابزارهای نگهداری</h3><p>عملیات‌های غیرمخرب برای سالم نگه‌داشتن سامانه</p></div></div><div class="maint">
+        <div class="maint-item"><h4>پاکسازی Session</h4><p>Sessionهای منقضی را غیرفعال و وضعیت نشست‌ها را بازخوانی می‌کند.</p><button class="btn soft" onclick="maintenance('CLEAN_SESSIONS')">اجرای پاکسازی</button></div>
+        <div class="maint-item"><h4>استانداردسازی Route Dates</h4><p>تاریخ‌های Route را به فرمت پایدار yyyy-MM-dd تبدیل می‌کند.</p><button class="btn soft" onclick="maintenance('NORMALIZE_ROUTES')">اجرای اصلاح</button></div>
+        <div class="maint-item"><h4>پاکسازی Error Log</h4><p>خطاهای قدیمی‌تر از Retention تنظیم‌شده را حذف می‌کند.</p><button class="btn soft" onclick="maintenance('CLEAN_ERRORS')">پاکسازی خطاهای قدیمی</button></div>
+      </div></div>
+      <div class="card"><div class="card-head"><div><h3>آخرین خطاهای Backend</h3><p id="errorsCount">—</p></div></div><div class="table-wrap"><table class="table"><thead><tr><th>زمان</th><th>Action</th><th>پیام</th><th>Request ID</th><th>جزئیات</th></tr></thead><tbody id="errorsBody"></tbody></table></div></div>
     </section>
   </div>
+
+  <nav class="mobile-nav">
+    <button class="active" data-mob="overview" onclick="showTab('overview',this,true)"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6z"/></svg>سلامت</button>
+    <button data-mob="users" onclick="showTab('users',this,true)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/></svg>کاربران</button>
+    <button data-mob="settings" onclick="showTab('settings',this,true)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>تنظیمات</button>
+    <button data-mob="gps" onclick="showTab('gps',this,true)"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/></svg>GPS</button>
+    <button data-mob="errors" onclick="showTab('errors',this,true)"><svg viewBox="0 0 24 24"><path d="M12 3 2.7 20h18.6z"/></svg>خطا</button>
+    <button onclick="location.href='pilot-readiness.html'"><svg viewBox="0 0 24 24"><path d="M5 20h14M7 20V8l5-5 5 5v12"/></svg>Pilot</button>
+  </nav>
 </main>
 </div>
 
-<nav class="mobile-nav">
-  <button class="active" data-mob="overview" onclick="showTab('overview',this,true)"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6z"/></svg>سیستم</button>
-  <button data-mob="performance" onclick="showTab('performance',this,true)"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>کشور</button>
-  <button data-mob="users" onclick="showTab('users',this,true)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/></svg>کاربران</button>
-  <button data-mob="areaheads" onclick="showTab('areaheads',this,true)"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 8h5M19.5 5.5v5"/></svg>رؤسا</button>
-  <button data-mob="stores" onclick="showTab('stores',this,true)"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M5 13v7h14v-7M8 20v-5h4v5"/></svg>فروشگاه</button>
-  <button data-mob="settings" onclick="showTab('settings',this,true)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h3M17 12h3"/></svg>تنظیمات</button>
-  <button data-mob="gps" onclick="showTab('gps',this,true)"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/></svg>GPS</button>
-  <button data-mob="errors" onclick="showTab('errors',this,true)"><svg viewBox="0 0 24 24"><path d="M12 3 2.7 20h18.6z"/></svg>خطا</button>
-</nav>
-
-<div class="modal hidden" id="gpsModal" onclick="if(event.target===this)closeGpsModal()">
-  <div class="modal-card">
-    <div class="modal-head"><div><strong>ویرایش مختصات فروشگاه</strong><div id="gpsModalName" style="color:var(--muted);font-size:.7rem;margin-top:4px">—</div></div><button class="btn ghost" onclick="closeGpsModal()">×</button></div>
-    <div class="modal-body">
-      <div class="form-row"><label>Latitude<input id="editLat" inputmode="decimal"></label><label>Longitude<input id="editLng" inputmode="decimal"></label></div>
-      <div class="form-row"><label>وضعیت مکانی (خودکار)<input id="editStatusText" disabled value="—"></label><div></div></div>
-      <div style="font-size:.66rem;color:var(--muted);line-height:1.8;margin-top:8px">وضعیت مکانی و نزدیک‌ترین فروشگاه بعد از ذخیره مختصات، به‌صورت خودکار برای کل شبکه فروشگاه‌ها محاسبه می‌شود.</div>
-    </div>
-    <div class="modal-foot"><button class="btn ghost" onclick="closeGpsModal()">انصراف</button><button class="btn red" onclick="saveGpsStore()">ذخیره</button></div>
-  </div>
-</div>
-
-
-<div class="modal store-bottom-sheet hidden" id="areaHeadModal" onclick="if(event.target===this)closeAreaHeadModal()">
-  <div class="modal-card ah-modal-card">
-    <div class="modal-head"><div><strong id="areaHeadModalTitle">افزودن رئیس ناحیه جدید</strong><div id="areaHeadModalSub" style="color:var(--muted);font-size:.67rem;margin-top:4px">حساب رئیس ناحیه و ساختار بالادست را تعریف کنید.</div></div><button class="btn ghost" onclick="closeAreaHeadModal()">×</button></div>
-    <div class="modal-body"><input id="ahUserId" type="hidden"><div class="ah-form-grid">
-      <div class="ah-form-field"><label>نام و نام خانوادگی *</label><input id="ahFullName" autocomplete="off" placeholder="نام رئیس ناحیه"></div>
-      <div class="ah-form-field"><label>مدیر منطقه بالادست *</label><select id="ahRegional" onchange="areaHeadModalRegionalChanged()"></select></div>
-      <div class="ah-form-field"><label>مدیر اجرایی</label><div class="ah-exec-preview" id="ahExecutivePreview">با انتخاب مدیر منطقه تعیین می‌شود.</div></div>
-      <div class="ah-form-field"><label>شماره تماس</label><input id="ahPhone" inputmode="tel" autocomplete="off" placeholder="اختیاری"></div>
-      <div class="ah-form-field"><label>کد کاربری</label><input id="ahUsername" inputmode="numeric" autocomplete="off" placeholder="خالی = تولید خودکار"><div class="ah-help">برای رئیس ناحیه جدید، اگر خالی بماند سامانه یک کد کاربری یکتا می‌سازد.</div></div>
-      <div class="ah-form-field"><label id="ahPasswordLabel">رمز عبور اولیه</label><input id="ahPassword" autocomplete="new-password" placeholder="خالی = تولید خودکار"><div class="ah-help" id="ahPasswordHelp">اگر خالی بماند سامانه رمز اولیه تولید می‌کند.</div></div>
-      <div class="ah-help full" id="ahEditWarning">User ID رئیس ناحیه به‌صورت خودکار ساخته می‌شود. بعد از ثبت، کد کاربری و رمز اولیه برای تحویل به کاربر نمایش داده می‌شود.</div>
-    </div></div>
-    <div class="modal-foot"><button class="btn ghost" onclick="closeAreaHeadModal()">انصراف</button><button class="btn red" id="ahSaveBtn" onclick="saveAreaHead()">ثبت رئیس ناحیه</button></div>
-  </div>
-</div>
-
-<div class="modal hidden" id="areaHeadCredentialsModal" onclick="if(event.target===this)closeAreaHeadCredentials()">
-  <div class="modal-card" style="width:min(610px,100%)">
-    <div class="modal-head"><div><strong>اطلاعات ورود رئیس ناحیه</strong><div style="color:var(--muted);font-size:.67rem;margin-top:4px">اطلاعات زیر را امن در اختیار رئیس ناحیه قرار دهید.</div></div><button class="btn ghost" onclick="closeAreaHeadCredentials()">×</button></div>
-    <div class="modal-body"><div class="credential-box"><h4 id="ahCredentialName">حساب ایجاد شد</h4><p>این اطلاعات برای ورود به سامانه استفاده می‌شود.</p><div class="credential-grid"><div class="credential-item"><span>User ID</span><b id="ahCredUserId">—</b></div><div class="credential-item"><span>Username</span><b id="ahCredUsername">—</b></div><div class="credential-item"><span>Password</span><b id="ahCredPassword">—</b></div></div></div><div class="credential-warning">رمز عبور را فقط از مسیر امن برای کاربر ارسال کنید. برای امنیت، این پنجره را محل نگهداری دائمی رمز در نظر نگیرید.</div></div>
-    <div class="modal-foot"><button class="btn ghost" onclick="copyAreaHeadCredentials()">کپی اطلاعات ورود</button><button class="btn red" onclick="closeAreaHeadCredentials()">متوجه شدم</button></div>
-  </div>
-</div>
-
-<div class="modal store-bottom-sheet hidden" id="areaHeadArchiveModal" onclick="if(event.target===this)closeAreaHeadArchiveModal()">
-  <div class="modal-card ah-modal-card">
-    <div class="modal-head"><div><strong>غیرفعال‌سازی رئیس ناحیه</strong><div id="ahArchiveSub" style="color:var(--muted);font-size:.67rem;margin-top:4px">وابستگی‌ها قبل از اعمال بررسی می‌شوند.</div></div><button class="btn ghost" onclick="closeAreaHeadArchiveModal()">×</button></div>
-    <div class="modal-body" id="ahArchiveBody"></div>
-    <div class="modal-foot"><button class="btn ghost" onclick="closeAreaHeadArchiveModal()">انصراف</button><button class="btn danger" id="ahArchiveConfirmBtn" onclick="confirmArchiveAreaHead()">غیرفعال‌سازی</button></div>
-  </div>
-</div>
-
-<div class="modal store-bottom-sheet hidden" id="storeModal" onclick="if(event.target===this)closeStoreModal()">
-  <div class="modal-card store-modal-card">
-    <div class="modal-head"><div><strong id="storeModalTitle">افزودن فروشگاه جدید</strong><div id="storeModalSub" style="color:var(--muted);font-size:.67rem;margin-top:4px">اطلاعات Master فروشگاه را تکمیل کنید.</div></div><button class="btn ghost" onclick="closeStoreModal()">×</button></div>
-    <div class="modal-body">
-      <div class="store-form-grid">
-        <div class="store-form-field"><label>کد فروشگاه *</label><input id="smStoreCode" autocomplete="off" placeholder="مثلاً F1009"><div class="store-help">در حالت ویرایش، کد فروشگاه قابل تغییر نیست.</div></div>
-        <div class="store-form-field"><label>نام فروشگاه *</label><input id="smStoreName" autocomplete="off" placeholder="نام فروشگاه"></div>
-        <div class="store-form-field"><label>مدیر اجرایی *</label><select id="smExecutive" onchange="storeModalExecutiveChanged()"></select></div>
-        <div class="store-form-field"><label>مدیر منطقه *</label><select id="smRegional" onchange="storeModalRegionalChanged()"></select></div>
-        <div class="store-form-field"><label>رئیس ناحیه *</label><select id="smAreaHead"></select></div>
-        <div class="store-form-field"><label>تاریخ افتتاح</label><input id="smOpeningDate" placeholder="YYYY-MM-DD یا تاریخ موجود Master"></div>
-        <div class="store-form-field"><label>Latitude</label><input id="smLat" inputmode="decimal" placeholder="35.7219"></div>
-        <div class="store-form-field"><label>Longitude</label><input id="smLng" inputmode="decimal" placeholder="51.3347"></div>
-        <div class="store-form-field"><label>وضعیت فروشگاه</label><select id="smActive"><option value="true">فعال</option><option value="false">غیرفعال</option></select></div>
-        <div class="store-form-field"><label>تحلیل مکانی سیستم</label><div class="store-help" id="smNearestInfo" style="padding:10px 11px;background:#f7f8fb;border:1px solid var(--line);border-radius:12px;min-height:42px">پس از ثبت مختصات، نزدیک‌ترین فروشگاه و وضعیت GPS خودکار محاسبه می‌شود.</div></div>
-        <div class="store-help full">فیلدهای <b>nearest_store_code</b>، <b>nearest_store_distance_m</b>، <b>location_status</b> و <b>location_note</b> سیستمی هستند و پس از ثبت/تغییر مختصات، فعال‌سازی یا غیرفعال‌سازی فروشگاه به‌صورت خودکار برای کل شبکه بروزرسانی می‌شوند. در صورت تغییر مدیر منطقه، رئیس ناحیه یا غیرفعال‌کردن فروشگاه، برنامه‌های آینده‌ای که بازدیدشان شروع نشده به‌صورت ایمن پاکسازی می‌شوند؛ بازدیدهای شروع‌شده دست‌نخورده می‌مانند.</div>
-      </div>
-    </div>
-    <div class="modal-foot"><button class="btn ghost" onclick="closeStoreModal()">انصراف</button><button class="btn red" id="smSaveBtn" onclick="saveStoreManual()">ذخیره فروشگاه</button></div>
-  </div>
-</div>
-
-<div class="modal store-bottom-sheet hidden" id="storeImportModal" onclick="if(event.target===this)closeStoreImportModal()">
-  <div class="modal-card import-modal-card">
-    <div class="modal-head"><div><strong>Import گروهی فروشگاه‌ها از Excel</strong><div style="color:var(--muted);font-size:.67rem;margin-top:4px">فایل ابتدا Preview و اعتبارسنجی می‌شود؛ تا تأیید نهایی هیچ تغییری روی Master اعمال نمی‌شود.</div></div><button class="btn ghost" onclick="closeStoreImportModal()">×</button></div>
-    <div class="modal-body">
-      <input id="storeImportFile" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleStoreImportFile(event)">
-      <div class="import-drop" onclick="document.getElementById('storeImportFile').click()">
-        <strong>فایل Excel یا CSV را انتخاب کن</strong><span>حداکثر ۵۰۰۰ ردیف · فرمت‌های xlsx / xls / csv</span><div class="import-file-meta" id="storeImportFileMeta">هنوز فایلی انتخاب نشده است.</div>
-      </div>
-      <div class="import-options">
-        <div class="actions"><button class="btn ghost" onclick="downloadStoreTemplate()">دانلود قالب Excel</button><button class="btn soft" onclick="previewStoreImport()" id="storePreviewBtn" disabled>بررسی و Preview</button></div>
-        <label class="import-danger"><input type="checkbox" id="storeDeactivateMissing" onchange="storeImportOptionChanged()"><span><strong>غیرفعال‌کردن فروشگاه‌های موجودی که در فایل نیستند</strong><br>این گزینه برای Sync کامل Master است و به‌صورت پیش‌فرض خاموش است. فقط وقتی فایل شما شامل تمام فروشگاه‌های فعال کشور است آن را روشن کنید.</span></label>
-      </div>
-      <div id="storeImportSummary" class="hidden"></div>
-      <div id="storeImportPreviewWrap" class="hidden">
-        <div class="import-preview"><table><thead><tr><th>ردیف</th><th>کد</th><th>نام</th><th>وضعیت</th><th>تغییرات</th><th>خطا</th></tr></thead><tbody id="storeImportPreviewBody"></tbody></table></div>
-        <div class="import-note" id="storeImportNote"></div>
-      </div>
-    </div>
-    <div class="modal-foot"><button class="btn ghost" onclick="closeStoreImportModal()">بستن</button><button class="btn red" id="storeApplyImportBtn" onclick="applyStoreImport()" disabled>اعمال Import روی Master</button></div>
-  </div>
-</div>
-
-<div class="drawer-bg" id="performanceDrawer" onclick="if(event.target===this)closePerformanceDrawer()">
-  <aside class="drawer">
-    <div class="drawer-head"><div><h3 id="drawerTitle">جزئیات</h3><p id="drawerSub">—</p></div><button class="drawer-close" onclick="closePerformanceDrawer()">×</button></div>
-    <div class="drawer-body" id="drawerBody"></div>
-  </aside>
-</div>
-
+<div class="modal hidden" id="gpsModal" onclick="if(event.target===this)closeGpsModal()"><div class="modal-card"><div class="modal-head"><div><strong>ویرایش مختصات فروشگاه</strong><div id="gpsModalName" style="color:var(--muted);font-size:.7rem;margin-top:4px">—</div></div><button class="btn ghost" onclick="closeGpsModal()">×</button></div><div class="modal-body"><div class="form-row"><label>Latitude<input id="editLat" inputmode="decimal"></label><label>Longitude<input id="editLng" inputmode="decimal"></label></div><div class="form-row"><label>وضعیت<select id="editStatus"><option value="OK">OK</option><option value="REVIEW_NEARBY">REVIEW_NEARBY</option><option value="REVIEW_CRITICAL">REVIEW_CRITICAL</option></select></label><div></div></div></div><div class="modal-foot"><button class="btn ghost" onclick="closeGpsModal()">انصراف</button><button class="btn red" onclick="saveGpsStore()">ذخیره</button></div></div></div>
 <div class="toast-wrap" id="toastWrap"></div>
-
 <script src="app-config.js"></script>
 <script src="auth-client.js"></script>
-<script src="dm-instant.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="dm-passport.js?v=2026.12.16-ZW-MANAGERS-01"></script>
+<script src="dm-boot.js?v=2026.12.16-ZW-MANAGERS-01"></script>
+<script src="dm-admin-fast.js?v=2026.12.16-ZW-MANAGERS-01"></script>
 <script>
-const state={
-  data:null,currentTab:'overview',editStore:null,
-  performance:null,performanceLoaded:false,performancePeriodDays:30,
-  performanceManager:null,
-  storeMaster:null,storeMasterLoaded:false,storePage:1,storePageSize:25,storeEditingCode:'',
-  storeImportRows:[],storeImportPreview:null,storeImportFileName:'',
-  areaHeads:null,areaHeadsLoaded:false,areaHeadPage:1,areaHeadPageSize:25,areaHeadEditingId:'',
-  areaHeadArchivePreview:null,areaHeadCredential:null
-};
-
-const el=id=>document.getElementById(id);
-const fa=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1}).format(Number(n)||0);
-const pct=n=>fa(n)+'٪';
-
+const state={data:null,currentTab:'overview',editStore:null,fullLoaded:false,loadingPromise:null,overviewSnapshot:false};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function jsq(v){return JSON.stringify(String(v??'')).replace(/</g,'\\u003c');}
 function fmtDate(s){if(!s)return '—';try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(s));}catch(_){return s;}}
-function fmtShortDate(s){if(!s)return '—';try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'numeric',day:'numeric'}).format(new Date(String(s).slice(0,10)+'T12:00:00'));}catch(_){return s;}}
-function toast(msg,type=''){const w=el('toastWrap'),e=document.createElement('div');e.className='toast '+type;e.textContent=msg;w.appendChild(e);setTimeout(()=>e.remove(),3800);}
-function loading(on,text){const e=el('loading');e.classList.toggle('hidden',!on);if(text)e.querySelector('strong').textContent=text;}
+function toast(msg,type=''){const w=document.getElementById('toastWrap'),e=document.createElement('div');e.className='toast '+type;e.textContent=msg;w.appendChild(e);setTimeout(()=>e.remove(),3800);}
+function loading(on,text){const e=document.getElementById('loading');e.classList.toggle('hidden',!on);if(text)e.querySelector('strong').textContent=text;}
+function paintAdminUser_(u){
+  if(!u)return;
+  document.getElementById('adminName').textContent=u.fullName||'مدیر سامانه';
+}
+
+function buildAdminOverviewData_(safe){
+  return Object.assign({
+    success:true,
+    users:[],
+    settings:[],
+    gpsStores:[],
+    errors:[]
+  },safe||{});
+}
+
+function hydrateAdminOverview_(){
+  try{
+    const hit=window.DMAdminFast?.read?.();
+    if(!hit?.data?.success)return false;
+    state.data=buildAdminOverviewData_(hit.data);
+    state.overviewSnapshot=true;
+    renderOverview();
+    loading(false);
+    const mins=Math.max(0,Math.floor((hit.ageMs||0)/60000));
+    window.DMAdminFast?.status?.(
+      hit.dirty?'⚡ کنترل‌سنتر فوری • در حال همگام‌سازی…':
+      (mins<1?'⚡ کنترل‌سنتر فوری':'⚡ کنترل‌سنتر فوری • '+mins+' دقیقه قبل'),
+      false
+    );
+    return true;
+  }catch(_){return false;}
+}
+
+async function validateAdminSessionBackground_(){
+  try{
+    const a=await DMAuth.validateSession('SYSTEM_ADMIN');
+    if(!a?.ok){
+      window.DMPassportV4?.clear?.();
+      DMAuth.clearAuth();
+      location.replace('index.html');
+      return false;
+    }
+    paintAdminUser_(a.user);
+    window.DMPassportV4?.mark?.(a);
+    return true;
+  }catch(e){
+    console.warn('[Admin ZeroWait validate]',e);
+    return false;
+  }
+}
 
 async function init(){
+  const localUser=window.DMAuth?.getUser?.()||null;
+  const passport=window.DMPassportV4?.read?.('SYSTEM_ADMIN');
+
+  if(localUser&&String(localUser.role||'')==='SYSTEM_ADMIN'){
+    paintAdminUser_(localUser);
+    const instant=hydrateAdminOverview_();
+
+    if(instant){
+      loading(false);
+      // Full sensitive payload stays server-side until background fetch completes.
+      setTimeout(()=>loadAll(true),350);
+      setTimeout(validateAdminSessionBackground_,passport?1800:80);
+      return;
+    }
+  }
+
   const a=await DMAuth.validateSession('SYSTEM_ADMIN');
-  if(!a.ok){DMAuth.clearAuth();location.replace('index.html');return;}
-  el('adminName').textContent=a.user.fullName||'مدیر سامانه';
-  await loadAll();
+  if(!a.ok){
+    window.DMPassportV4?.clear?.();
+    DMAuth.clearAuth();
+    location.replace('index.html');
+    return;
+  }
+
+  paintAdminUser_(a.user);
+  window.DMPassportV4?.mark?.(a);
+  await loadAll(false);
 }
 
-async function loadAll(){
-  loading(true,'در حال دریافت وضعیت سامانه...');
-  try{
-    const r=await DMAuth.apiPost('adminBootstrap',{},60000);
-    if(!r.success)throw new Error(r.message||'خطا در دریافت اطلاعات');
-    state.data=r;
-    renderAll();
-  }catch(e){toast(e.message||'خطای سرور','error');}
-  finally{loading(false);}
+async function loadAll(silent=false){
+  if(state.loadingPromise)return state.loadingPromise;
+
+  state.loadingPromise=(async()=>{
+    if(!silent)loading(true,'در حال دریافت وضعیت سامانه...');
+    try{
+      const r=await DMAuth.apiPost('adminBootstrap',{},60000);
+      if(!r.success)throw new Error(r.message||'خطا در دریافت اطلاعات');
+      state.data=r;
+      state.fullLoaded=true;
+      state.overviewSnapshot=false;
+      renderAll();
+      window.DMAdminFast?.write?.(r);
+      if(silent)window.DMAdminFast?.status?.('✓ اطلاعات کنترل‌سنتر تازه شد',true);
+      return r;
+    }catch(e){
+      if(!state.data||!state.overviewSnapshot)toast(e.message||'خطای سرور','error');
+      else window.DMAdminFast?.status?.('نسخه خلاصه ذخیره‌شده نمایش داده می‌شود',false);
+      throw e;
+    }finally{
+      if(!silent)loading(false);
+      state.loadingPromise=null;
+    }
+  })();
+
+  return state.loadingPromise;
 }
 
-async function refreshCurrent(){
-  if(state.currentTab==='performance') await loadPerformance(true);
-  else if(state.currentTab==='areaheads') await loadAreaHeads(true);
-  else if(state.currentTab==='stores') await loadStoreMaster(true);
-  else await loadAll();
+function renderAll(){
+  renderOverview();
+  if(!state.fullLoaded)return;
+  renderUsers();
+  renderSettings();
+  renderGps();
+  renderErrors();
 }
-
-function renderAll(){renderOverview();renderUsers();renderSettings();renderGps();renderErrors();}
 
 function showTab(tab,btn,mobile=false){
   state.currentTab=tab;
   document.querySelectorAll('.tabs-pane').forEach(x=>x.classList.remove('active'));
-  const pane=el('pane-'+tab);if(pane)pane.classList.add('active');
+  document.getElementById('pane-'+tab).classList.add('active');
   document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
   document.querySelectorAll('.mobile-nav button').forEach(x=>x.classList.toggle('active',x.dataset.mob===tab));
 
   const titles={
     overview:['سلامت و کنترل سامانه','پایش Backend، کاربران، دیتابیس و تنظیمات عملیاتی'],
-    performance:['عملکرد کل کشور','تحلیل Route، بازدید، پوشش فروشگاه‌ها و عملکرد مناطق'],
     users:['کاربران و Sessionها','کنترل دسترسی و نشست‌های فعال'],
-    areaheads:['مدیریت رؤسای ناحیه','تعریف حساب، تخصیص مدیر منطقه و مدیریت ساختار رؤسای ناحیه'],
-    stores:['مدیریت فروشگاه‌ها','Master فروشگاه‌ها، تخصیص سازمانی و Import گروهی Excel'],
     settings:['تنظیمات سامانه','مدیریت پارامترهای عملیاتی بدون تغییر کد'],
     gps:['کنترل مختصات فروشگاه‌ها','بازبینی و اصلاح GPS فروشگاه‌ها'],
     errors:['خطا و نگهداری','Error Log و ابزارهای نگهداری سیستم']
   };
-  el('topTitle').textContent=titles[tab][0];
-  el('topSub').textContent=titles[tab][1];
-  el('mobileSub').textContent=titles[tab][0];
+  document.getElementById('topTitle').textContent=titles[tab][0];
+  document.getElementById('topSub').textContent=titles[tab][1];
   window.scrollTo({top:0,behavior:'smooth'});
 
-  if(tab==='performance'&&!state.performanceLoaded) loadPerformance(false);
-  if(tab==='areaheads'&&!state.areaHeadsLoaded) loadAreaHeads(false);
-  if(tab==='stores'&&!state.storeMasterLoaded) loadStoreMaster(false);
-}
-
-function renderOverview(){
-  const d=state.data;if(!d)return;
-  const s=d.summary||{},o=d.operations||{},ses=d.sessions||{};
-  el('sUsersActive').textContent=s.usersActive??0;
-  el('sSessions').textContent=s.activeSessions??0;
-  el('sGpsIssues').textContent=s.gpsIssues??0;
-  el('sErrors').textContent=s.errors24h??0;
-  el('sStores').textContent=s.storesTotal??0;
-  el('oRoutes').textContent=o.routesToday??0;
-  el('oVisits').textContent=o.visitsToday??0;
-  el('oCompleted').textContent=o.completedToday??0;
-  el('oPending').textContent=o.pendingGps??0;
-  const rate=o.visitsToday?Math.round((o.completedToday/o.visitsToday)*100):0;
-  el('completionRate').textContent=rate+'%';
-  el('completionBar').style.width=Math.min(100,rate)+'%';
-  el('serverTime').textContent='Backend V'+d.version+' · '+fmtDate(d.serverTime);
-  const db=d.database||{};
-  el('dbGrid').innerHTML=Object.keys(db).map(k=>`<div class="db-box"><strong>${db[k]}</strong><span>${esc(k)}</span></div>`).join('');
-  el('sessionGrid').innerHTML=`<div class="db-box"><strong>${ses.active||0}</strong><span>Active</span></div><div class="db-box"><strong>${ses.expiringSoon||0}</strong><span>انقضا تا 2 ساعت</span></div><div class="db-box"><strong>${ses.total||0}</strong><span>کل Session</span></div><div class="db-box"><strong>${ses.oldestActiveHours||0}</strong><span>قدیمی‌ترین Active (ساعت)</span></div>`;
-}
-
-function roleFa(r){return {SYSTEM_ADMIN:'مدیر سامانه',EXECUTIVE_MANAGER:'مدیر اجرایی',REGIONAL_MANAGER:'مدیر منطقه',AREA_HEAD:'رئیس ناحیه'}[r]||r;}
-
-function renderUsers(){
-  const d=state.data;if(!d)return;
-  const q=(el('userSearch')?.value||'').trim().toLowerCase(),rf=el('roleFilter')?.value||'ALL';
-  let arr=(d.users||[]).filter(u=>{
-    if(rf!=='ALL'&&u.role!==rf)return false;
-    const hay=[u.fullName,u.username,u.roleFa,u.role,u.regionalManagerName,u.executiveName].join(' ').toLowerCase();
-    return !q||hay.includes(q);
-  });
-  el('usersCount').textContent=`${arr.length} کاربر از ${d.users.length}`;
-  el('usersBody').innerHTML=arr.map(u=>{
-    const locked=u.lockedUntil&&new Date(u.lockedUntil)>new Date();
-    return `<tr>
-      <td><strong>${esc(u.fullName)}</strong><br><span style="color:var(--muted)">${esc(u.username)} · ${esc(u.userId)}</span></td>
-      <td>${esc(roleFa(u.role))}</td>
-      <td>${u.active?'<span class="badge green">فعال</span>':'<span class="badge red">غیرفعال</span>'}</td>
-      <td><span class="badge ${u.activeSessions?'blue':'gray'}">${u.activeSessions||0} Session</span></td>
-      <td>${fmtDate(u.lastLogin)}</td>
-      <td>${locked?'<span class="badge amber">قفل تا '+fmtDate(u.lockedUntil)+'</span>':'—'}</td>
-      <td><div class="actions">
-        <button class="btn ${u.active?'danger':'green'}" onclick="userActive(${jsq(u.userId)},${!u.active})">${u.active?'غیرفعال':'فعال'}</button>
-        <button class="btn ghost" onclick="userCommand(${jsq(u.userId)},'FORCE_LOGOUT')" ${u.activeSessions?'':'disabled'}>خروج اجباری</button>
-        <button class="btn ghost" onclick="userCommand(${jsq(u.userId)},'UNLOCK')" ${locked||u.failedAttempts?'':'disabled'}>بازکردن قفل</button>
-      </div></td>
-    </tr>`;
-  }).join('')||'<tr><td colspan="7">کاربری پیدا نشد.</td></tr>';
-}
-
-async function userActive(id,active){
-  if(!confirm(active?'این کاربر فعال شود؟':'این کاربر غیرفعال و Sessionهایش بسته شود؟'))return;
-  await userApi({userId:id,command:'SET_ACTIVE',active:String(active)});
-}
-async function userCommand(id,command){
-  if(command==='FORCE_LOGOUT'&&!confirm('تمام Sessionهای فعال این کاربر بسته شود؟'))return;
-  await userApi({userId:id,command});
-}
-async function userApi(p){
-  loading(true,'در حال اعمال تغییر کاربر...');
-  try{
-    const r=await DMAuth.apiPost('adminUserCommand',p,30000);
-    if(!r.success)throw new Error(r.message);
-    toast(r.message,'success');await loadAll();
-  }catch(e){toast(e.message,'error');}
-  finally{loading(false);}
-}
-
-function renderSettings(){
-  const d=state.data;if(!d)return;
-  const groups={};(d.settings||[]).forEach(s=>(groups[s.group]||(groups[s.group]=[])).push(s));
-  let html='';
-  Object.keys(groups).forEach(g=>{
-    html+=`<div class="group-title">${esc(g)}</div>`;
-    groups[g].forEach(s=>{
-      html+=`<div class="setting"><label>${esc(s.key)}</label><small>${esc(s.description)}</small><input type="number" step="any" data-setting="${esc(s.key)}" min="${s.min}" max="${s.max}" value="${esc(s.value)}"><div style="font-size:.6rem;color:var(--muted);margin-top:5px">محدوده: ${s.min} تا ${s.max}</div></div>`;
-    });
-  });
-  el('settingsGrid').innerHTML=html;
-}
-async function saveSettings(){
-  const obj={};document.querySelectorAll('[data-setting]').forEach(i=>obj[i.dataset.setting]=Number(i.value));
-  if(!confirm('تنظیمات جدید ذخیره شود؟ تغییرات بلافاصله روی رفتار سامانه اثر می‌گذارند.'))return;
-  loading(true,'در حال ذخیره تنظیمات...');
-  try{
-    const r=await DMAuth.apiPost('adminUpdateSettings',{settingsJson:JSON.stringify(obj)},30000);
-    if(!r.success)throw new Error(r.message);
-    toast(r.message,'success');await loadAll();
-  }catch(e){toast(e.message,'error');}
-  finally{loading(false);}
-}
-
-function gpsStatusFa(s){return {OK:'OK',REVIEW_NEARBY:'نیازمند بازبینی',REVIEW_CRITICAL:'بحرانی'}[s]||s;}
-function renderGps(){
-  const d=state.data;if(!d)return;
-  const q=(el('gpsSearch')?.value||'').trim().toLowerCase();
-  const arr=(d.gpsStores||[]).filter(s=>!q||[s.storeCode,s.storeName,s.regionalManagerName,s.areaHeadName].join(' ').toLowerCase().includes(q));
-  el('gpsCount').textContent=`${arr.length} فروشگاه نیازمند بررسی`;
-  el('gpsGrid').innerHTML=arr.map(s=>`<div class="gps-item"><h4>${esc(s.storeCode)} · ${esc(s.storeName)}</h4><p>${esc(s.regionalManagerName)} ← ${esc(s.areaHeadName)}</p><div class="gps-meta"><span class="badge ${s.locationStatus==='REVIEW_CRITICAL'?'red':'amber'}">${esc(gpsStatusFa(s.locationStatus))}</span>${s.invalid?'<span class="badge red">مختصات نامعتبر</span>':''}<span class="badge gray">Lat: ${esc(s.lat)}</span><span class="badge gray">Lng: ${esc(s.lng)}</span></div><button class="btn ghost" onclick="openGps(${jsq(s.storeCode)})">ویرایش مختصات</button></div>`).join('')||'<div style="padding:20px;color:var(--muted)">موردی برای بررسی وجود ندارد.</div>';
-}
-function openGps(code){
-  const s=(state.data.gpsStores||[]).find(x=>x.storeCode===code);if(!s)return;
-  state.editStore=s;el('gpsModalName').textContent=s.storeCode+' · '+s.storeName;el('editLat').value=s.lat;el('editLng').value=s.lng;el('editStatusText').value=gpsStatusFa(s.locationStatus||'REVIEW_CRITICAL');el('gpsModal').classList.remove('hidden');
-}
-function closeGpsModal(){el('gpsModal').classList.add('hidden');state.editStore=null;}
-async function saveGpsStore(){
-  const s=state.editStore;if(!s)return;
-  loading(true,'در حال ذخیره مختصات...');
-  try{
-    const r=await DMAuth.apiPost('adminUpdateStoreLocation',{storeCode:s.storeCode,lat:el('editLat').value,lng:el('editLng').value},90000);
-    if(!r.success)throw new Error(r.message);
-    toast(r.message,'success');closeGpsModal();await loadAll();
-  }catch(e){toast(e.message,'error');}
-  finally{loading(false);}
-}
-
-
-/* ===== Store Master Center ===== */
-
-/* ===== Area Head Management Center ===== */
-async function loadAreaHeads(force=false){
-  if(state.areaHeadsLoaded&&!force){renderAreaHeads();return;}
-  loading(true,'در حال دریافت رؤسای ناحیه...');
-  try{const r=await DMAuth.apiPost('adminAreaHeadsBootstrap',{},60000);if(!r.success)throw new Error(r.message||'دریافت رؤسای ناحیه ناموفق بود.');state.areaHeads=r;state.areaHeadsLoaded=true;state.areaHeadPage=1;populateAreaHeadFilters();renderAreaHeads();}
-  catch(e){el('areaHeadsEmpty').classList.remove('hidden');el('areaHeadsContent').classList.add('hidden');el('areaHeadsEmpty').textContent='خطا در دریافت رؤسای ناحیه: '+(e.message||'خطای سرور');toast(e.message||'خطا در دریافت رؤسای ناحیه','error');}
-  finally{loading(false);}
-}
-function areaHeadManagers(){return state.areaHeads?.regionalManagers||[];}
-function areaHeadRows(){return state.areaHeads?.areaHeads||[];}
-function areaHeadSort(a,b){return String(a.fullName||'').localeCompare(String(b.fullName||''),'fa');}
-function areaHeadUniqueExecutives(){const m={};areaHeadManagers().forEach(x=>{const id=String(x.executiveUserId||'').trim();if(id&&!m[id])m[id]={userId:id,fullName:x.executiveName||id};});return Object.values(m).sort(areaHeadSort);}
-function populateAreaHeadFilters(){const ex=el('areaHeadExecutiveFilter');const oldEx=ex.value||'ALL';ex.innerHTML='<option value="ALL">همه مدیران اجرایی</option>'+areaHeadUniqueExecutives().map(x=>`<option value="${esc(x.userId)}">${esc(x.fullName)}</option>`).join('');ex.value=[...ex.options].some(o=>o.value===oldEx)?oldEx:'ALL';updateAreaHeadRegionalFilter();}
-function updateAreaHeadRegionalFilter(){const ex=el('areaHeadExecutiveFilter').value,rg=el('areaHeadRegionalFilter'),old=rg.value||'ALL';const rows=areaHeadManagers().filter(x=>ex==='ALL'||String(x.executiveUserId)===String(ex)).slice().sort(areaHeadSort);rg.innerHTML='<option value="ALL">همه مدیران منطقه</option>'+rows.map(x=>`<option value="${esc(x.userId)}">${esc(x.fullName)}${x.executiveName?' · '+esc(x.executiveName):''}</option>`).join('');rg.value=[...rg.options].some(o=>o.value===old)?old:'ALL';}
-function areaHeadExecutiveChanged(){updateAreaHeadRegionalFilter();areaHeadFiltersChanged();}
-function areaHeadFiltersChanged(){state.areaHeadPage=1;renderAreaHeads();}
-function clearAreaHeadFilters(){el('areaHeadSearch').value='';el('areaHeadExecutiveFilter').value='ALL';updateAreaHeadRegionalFilter();el('areaHeadRegionalFilter').value='ALL';el('areaHeadStatusFilter').value='ALL';areaHeadFiltersChanged();}
-function filteredAreaHeads(){const q=String(el('areaHeadSearch')?.value||'').trim().toLowerCase(),ex=el('areaHeadExecutiveFilter')?.value||'ALL',rg=el('areaHeadRegionalFilter')?.value||'ALL',st=el('areaHeadStatusFilter')?.value||'ALL';return areaHeadRows().filter(h=>{if(q&&!`${h.fullName} ${h.userId} ${h.username} ${h.phone} ${h.regionalManagerName} ${h.executiveName}`.toLowerCase().includes(q))return false;if(ex!=='ALL'&&String(h.executiveUserId)!==String(ex))return false;if(rg!=='ALL'&&String(h.regionalUserId)!==String(rg))return false;if(st==='ACTIVE'&&!h.active)return false;if(st==='INACTIVE'&&h.active)return false;if(st==='CONFLICT'&&!h.hierarchyConflict)return false;return true;});}
-function renderAreaHeads(){const data=state.areaHeads;if(!data)return;el('areaHeadsEmpty').classList.add('hidden');el('areaHeadsContent').classList.remove('hidden');const all=areaHeadRows(),active=all.filter(x=>x.active),inactive=all.filter(x=>!x.active),conflicts=all.filter(x=>x.hierarchyConflict),stores=active.reduce((n,x)=>n+Number(x.storesActive||0),0);el('ahTotal').textContent=fa(all.length);el('ahActive').textContent=fa(active.length);el('ahInactive').textContent=fa(inactive.length);el('ahStores').textContent=fa(stores);el('ahConflicts').textContent=fa(conflicts.length);const arr=filteredAreaHeads(),pages=Math.max(1,Math.ceil(arr.length/state.areaHeadPageSize));state.areaHeadPage=Math.min(state.areaHeadPage,pages);const from=(state.areaHeadPage-1)*state.areaHeadPageSize,rows=arr.slice(from,from+state.areaHeadPageSize);el('areaHeadsCount').textContent=`${fa(arr.length)} رئیس ناحیه از ${fa(all.length)}`;el('areaHeadPageLabel').textContent=`صفحه ${fa(state.areaHeadPage)} از ${fa(pages)}`;el('areaHeadPrevBtn').disabled=state.areaHeadPage<=1;el('areaHeadNextBtn').disabled=state.areaHeadPage>=pages;el('areaHeadsBody').innerHTML=rows.map(h=>`<tr><td class="ah-person"><strong>${esc(h.fullName)}</strong><span>${esc(h.userId)} · ${esc(h.username||'—')}</span></td><td>${esc(h.executiveName||'—')}</td><td><strong>${esc(h.regionalManagerName||'—')}</strong><br><span style="color:var(--muted);font-size:.6rem">${esc(h.regionalUserId||'')}</span></td><td dir="ltr">${esc(h.phone||'—')}</td><td class="ah-store-count"><b>${fa(h.storesActive||0)}</b><small>${fa(h.storesTotal||0)} کل</small></td><td>${h.active?'<span class="badge green">فعال</span>':'<span class="badge red">غیرفعال</span>'}</td><td>${h.hierarchyConflict?'<span class="badge amber">نیازمند بررسی</span>':'<span class="badge green">سالم</span>'}</td><td><div class="actions"><button class="btn ghost" onclick="openAreaHeadModal(decodeURIComponent('${encodeURIComponent(String(h.userId))}'))">ویرایش</button>${h.active?`<button class="btn danger" onclick="archiveAreaHeadPreview(decodeURIComponent('${encodeURIComponent(String(h.userId))}'))">غیرفعال‌سازی</button>`:`<button class="btn green" onclick="reactivateAreaHead(decodeURIComponent('${encodeURIComponent(String(h.userId))}'))">فعال‌سازی حساب</button>`}</div></td></tr>`).join('')||'<tr><td colspan="8"><div class="store-empty">رئیس ناحیه‌ای مطابق فیلتر پیدا نشد.</div></td></tr>';renderAreaHeadHistory();}
-function changeAreaHeadPage(delta){const pages=Math.max(1,Math.ceil(filteredAreaHeads().length/state.areaHeadPageSize));state.areaHeadPage=Math.max(1,Math.min(pages,state.areaHeadPage+delta));renderAreaHeads();}
-function areaHeadActionFa(a){return({CREATE:'ایجاد',UPDATE:'ویرایش',ARCHIVE:'غیرفعال‌سازی'})[a]||a;}
-function renderAreaHeadHistory(){const rows=state.areaHeads?.history||[];el('areaHeadHistory').innerHTML=rows.length?rows.map(x=>`<div class="ah-history-row"><strong>${esc(x.fullName||x.userId)} <span class="ah-history-badge ${esc(x.action)}">${esc(areaHeadActionFa(x.action))}</span></strong><span>${esc(x.executiveName||'—')} ← ${esc(x.regionalManagerName||'—')}</span><span>${fa(x.storesAffected||0)} فروشگاه تحت تأثیر · ${fmtDate(x.changedAt)} · توسط ${esc(x.changedBy||'—')}</span></div>`).join(''):'<div class="store-empty">تغییر ثبت‌شده‌ای وجود ندارد.</div>';}
-function openAreaHeadModal(userId=''){if(!state.areaHeadsLoaded){toast('ابتدا اطلاعات رؤسای ناحیه را بارگذاری کنید.','error');return;}const h=userId?areaHeadRows().find(x=>String(x.userId)===String(userId)):null;state.areaHeadEditingId=h?.userId||'';el('ahUserId').value=h?.userId||'';el('ahFullName').value=h?.fullName||'';el('ahPhone').value=h?.phone||'';el('ahUsername').value=h?.username||'';el('ahPassword').value='';el('areaHeadModalTitle').textContent=h?'ویرایش رئیس ناحیه':'افزودن رئیس ناحیه جدید';el('areaHeadModalSub').textContent=h?`${h.userId} · ${h.regionalManagerName||'بدون مدیر منطقه'}`:'حساب رئیس ناحیه و ساختار بالادست را تعریف کنید.';el('ahPasswordLabel').textContent=h?'رمز عبور جدید':'رمز عبور اولیه';el('ahPasswordHelp').textContent=h?'فقط اگر می‌خواهید رمز عبور Reset شود این فیلد را پر کنید.':'اگر خالی بماند سامانه رمز اولیه تولید می‌کند.';el('ahEditWarning').textContent=h?'تغییر مدیر منطقه، ساختار فروشگاه‌های زیرمجموعه و Routeهای آینده را طبق Guardهای Backend همگام می‌کند. Visit باز یا GPS Pending می‌تواند انتقال بین مناطق را مسدود کند.':'User ID، کد کاربری و رمز اولیه می‌توانند به‌صورت خودکار ساخته شوند. اطلاعات ورود پس از ثبت نمایش داده می‌شود.';el('ahSaveBtn').textContent=h?'ذخیره تغییرات':'ثبت رئیس ناحیه';const sel=el('ahRegional');sel.innerHTML='<option value="">انتخاب مدیر منطقه</option>'+areaHeadManagers().slice().sort(areaHeadSort).map(m=>`<option value="${esc(m.userId)}" ${h&&String(h.regionalUserId)===String(m.userId)?'selected':''}>${esc(m.fullName)} · ${esc(m.executiveName||'بدون مدیر اجرایی')}</option>`).join('');areaHeadModalRegionalChanged();el('areaHeadModal').classList.remove('hidden');}
-function closeAreaHeadModal(){el('areaHeadModal').classList.add('hidden');state.areaHeadEditingId='';}
-function areaHeadModalRegionalChanged(){const id=el('ahRegional').value,m=areaHeadManagers().find(x=>String(x.userId)===String(id));el('ahExecutivePreview').textContent=m?(m.executiveName||'مدیر اجرایی مشخص نشده است.'):'با انتخاب مدیر منطقه تعیین می‌شود.';}
-async function saveAreaHead(){const payload={userId:el('ahUserId').value.trim(),fullName:el('ahFullName').value.trim(),regionalUserId:el('ahRegional').value,phone:el('ahPhone').value.trim(),username:el('ahUsername').value.trim(),password:el('ahPassword').value.trim()};if(!payload.fullName||!payload.regionalUserId){toast('نام رئیس ناحیه و مدیر منطقه بالادست الزامی است.','error');return;}const editing=!!payload.userId;if(!confirm(editing?'تغییرات این رئیس ناحیه ذخیره شود؟':'رئیس ناحیه جدید ایجاد شود؟'))return;loading(true,editing?'در حال ذخیره اطلاعات رئیس ناحیه...':'در حال ایجاد حساب رئیس ناحیه...');try{const r=await DMAuth.apiPost('adminAreaHeadUpsert',payload,60000);if(!r.success)throw new Error(r.message||'ثبت رئیس ناحیه ناموفق بود.');const displayName=payload.fullName;closeAreaHeadModal();toast(r.message||'اطلاعات رئیس ناحیه ذخیره شد.','success');state.areaHeadsLoaded=false;state.storeMasterLoaded=false;await loadAreaHeads(true);await loadAll();if(r.credentials)showAreaHeadCredentials(displayName,r.credentials);}catch(e){toast(e.message||'خطا در ثبت رئیس ناحیه','error');}finally{loading(false);}}
-function showAreaHeadCredentials(name,c){state.areaHeadCredential={name:name,userId:c.userId||'',username:c.username||'',password:c.password||''};el('ahCredentialName').textContent=name||'حساب ایجاد شد';el('ahCredUserId').textContent=c.userId||'—';el('ahCredUsername').textContent=c.username||'—';el('ahCredPassword').textContent=c.password||'—';el('areaHeadCredentialsModal').classList.remove('hidden');}
-function closeAreaHeadCredentials(){el('areaHeadCredentialsModal').classList.add('hidden');state.areaHeadCredential=null;}
-async function copyAreaHeadCredentials(){const c=state.areaHeadCredential;if(!c)return;const text=`رئیس ناحیه: ${c.name}\nUser ID: ${c.userId}\nUsername: ${c.username}\nPassword: ${c.password}`;try{await navigator.clipboard.writeText(text);toast('اطلاعات ورود کپی شد.','success');}catch(_){toast('کپی خودکار در این مرورگر در دسترس نیست.','error');}}
-async function archiveAreaHeadPreview(userId){loading(true,'در حال بررسی وابستگی‌های رئیس ناحیه...');try{const r=await DMAuth.apiPost('adminAreaHeadDeletePreview',{userId},45000);if(!r.success)throw new Error(r.message||'بررسی وابستگی‌ها ناموفق بود.');state.areaHeadArchivePreview=r;renderAreaHeadArchivePreview();el('areaHeadArchiveModal').classList.remove('hidden');}catch(e){toast(e.message||'خطا در بررسی رئیس ناحیه','error');}finally{loading(false);}}
-function renderAreaHeadArchivePreview(){const r=state.areaHeadArchivePreview;if(!r)return;const d=r.dependencies||{},h=r.areaHead||{},blocked=!!d.blocked;el('ahArchiveSub').textContent=`${h.fullName||h.userId} · ${h.regionalManagerName||'—'}`;const reps=(r.replacements||[]).slice().sort((a,b)=>{const sameA=String(a.regionalUserId)===String(h.regionalUserId)?0:1,sameB=String(b.regionalUserId)===String(h.regionalUserId)?0:1;return sameA-sameB||areaHeadSort(a,b);});const replacement=d.storesTotal>0?`<div class="ah-form-field"><label>رئیس ناحیه جایگزین *</label><select id="ahReplacement"><option value="">انتخاب رئیس ناحیه جایگزین</option>${reps.map(x=>`<option value="${esc(x.userId)}">${esc(x.fullName)} · ${esc(x.regionalManagerName||'—')}${String(x.regionalUserId)===String(h.regionalUserId)?' · همان منطقه':''}</option>`).join('')}</select><div class="ah-help">تمام فروشگاه‌های این رئیس ناحیه به فرد جایگزین منتقل می‌شوند. انتخاب رئیس همان منطقه ایمن‌تر است؛ انتخاب منطقه دیگر ساختار فروشگاه‌ها را نیز منتقل می‌کند.</div></div>`:'';el('ahArchiveBody').innerHTML=`<div class="ah-deps"><div class="ah-dep"><b>${fa(d.storesTotal||0)}</b><span>کل فروشگاه</span></div><div class="ah-dep"><b>${fa(d.futureRoutes||0)}</b><span>Route آینده</span></div><div class="ah-dep"><b>${fa(d.openVisits||0)}</b><span>Visit باز</span></div><div class="ah-dep"><b>${fa(d.pendingGps||0)}</b><span>GPS Pending</span></div></div>${blocked?`<div class="ah-blocked">غیرفعال‌سازی فعلاً مجاز نیست. ابتدا Visitهای باز و درخواست‌های GPS در انتظار این رئیس ناحیه را تعیین تکلیف کنید.</div>`:`<div class="ah-safe">وابستگی مسدودکننده‌ای وجود ندارد. غیرفعال‌سازی با Audit کامل انجام می‌شود.</div>`}${replacement}`;el('ahArchiveConfirmBtn').disabled=blocked;}
-function closeAreaHeadArchiveModal(){el('areaHeadArchiveModal').classList.add('hidden');state.areaHeadArchivePreview=null;}
-async function confirmArchiveAreaHead(){const r=state.areaHeadArchivePreview;if(!r)return;const d=r.dependencies||{},h=r.areaHead||{};if(d.blocked){toast('ابتدا وابستگی‌های مسدودکننده را تعیین تکلیف کنید.','error');return;}const replacementId=d.storesTotal>0?(el('ahReplacement')?.value||''):'';if(d.storesTotal>0&&!replacementId){toast('برای رئیس ناحیه دارای فروشگاه، رئیس ناحیه جایگزین الزامی است.','error');return;}if(!confirm(`رئیس ناحیه «${h.fullName||h.userId}» غیرفعال شود؟${d.storesTotal>0?' فروشگاه‌ها به رئیس ناحیه جایگزین منتقل می‌شوند.':''}`))return;loading(true,'در حال غیرفعال‌سازی رئیس ناحیه...');try{const x=await DMAuth.apiPost('adminAreaHeadArchive',{userId:h.userId,replacementUserId:replacementId},90000);if(!x.success)throw new Error(x.message||'غیرفعال‌سازی ناموفق بود.');closeAreaHeadArchiveModal();toast(x.message||'رئیس ناحیه غیرفعال شد.','success');state.areaHeadsLoaded=false;state.storeMasterLoaded=false;await loadAreaHeads(true);await loadAll();}catch(e){toast(e.message||'خطا در غیرفعال‌سازی','error');}finally{loading(false);}}
-async function reactivateAreaHead(userId){const h=areaHeadRows().find(x=>String(x.userId)===String(userId));if(!h)return;if(!confirm(`حساب «${h.fullName}» دوباره فعال شود؟`))return;loading(true,'در حال فعال‌سازی حساب رئیس ناحیه...');try{const r=await DMAuth.apiPost('adminUserCommand',{userId,command:'SET_ACTIVE',active:'true'},30000);if(!r.success)throw new Error(r.message||'فعال‌سازی ناموفق بود.');toast(r.message||'حساب فعال شد.','success');state.areaHeadsLoaded=false;await loadAreaHeads(true);await loadAll();}catch(e){toast(e.message||'خطا در فعال‌سازی','error');}finally{loading(false);}}
-
-const STORE_FIELD_LABELS={storeName:'نام فروشگاه',executiveUserId:'مدیر اجرایی',executiveName:'نام مدیر اجرایی',regionalUserId:'مدیر منطقه',regionalManagerName:'نام مدیر منطقه',areaHeadUserId:'رئیس ناحیه',areaHeadName:'نام رئیس ناحیه',openingDate:'تاریخ افتتاح',lat:'Latitude',lng:'Longitude',nearestStoreCode:'نزدیک‌ترین فروشگاه',nearestStoreDistanceM:'فاصله نزدیک‌ترین فروشگاه',locationStatus:'وضعیت GPS',locationNote:'یادداشت مکانی',active:'فعال/غیرفعال'};
-
-async function loadStoreMaster(force=false){
-  if(state.storeMasterLoaded&&!force){renderStoreMaster();return;}
-  loading(true,'در حال دریافت Master فروشگاه‌ها...');
-  try{
-    const r=await DMAuth.apiPost('adminStoreMasterBootstrap',{},90000);
-    if(!r.success)throw new Error(r.message||'دریافت Master فروشگاه‌ها ناموفق بود.');
-    state.storeMaster=r;state.storeMasterLoaded=true;state.storePage=1;
-    populateStoreFilters();renderStoreMaster();
-  }catch(e){
-    el('storeMasterEmpty').classList.remove('hidden');el('storeMasterContent').classList.add('hidden');
-    el('storeMasterEmpty').textContent='خطا در دریافت Master فروشگاه‌ها: '+(e.message||'خطای سرور');toast(e.message||'خطا در دریافت فروشگاه‌ها','error');
-  }finally{loading(false);}
-}
-
-function storeUsers(role){return state.storeMaster?.users?.[role]||[];}
-function storeValidGps(s){return Number(s.lat)>=-90&&Number(s.lat)<=90&&Number(s.lng)>=-180&&Number(s.lng)<=180&&Number(s.lat)!==0&&Number(s.lng)!==0;}
-function storeGpsIssue(s){return !storeValidGps(s)||String(s.locationStatus||'').toUpperCase()!=='OK';}
-function storeOptionText(u){return `${u.fullName||u.userId} · ${u.userId}${u.active===false?' · غیرفعال':''}`;}
-function storeSortUsers(a,b){return String(a.fullName||'').localeCompare(String(b.fullName||''),'fa');}
-
-function populateStoreFilters(){
-  const ex=el('storeExecutiveFilter'),rg=el('storeRegionalFilter'),ah=el('storeAreaHeadFilter');
-  const exVal=ex.value||'ALL';
-  ex.innerHTML='<option value="ALL">همه مدیران اجرایی</option>'+storeUsers('executives').slice().sort(storeSortUsers).map(u=>`<option value="${esc(u.userId)}">${esc(u.fullName)}</option>`).join('');
-  ex.value=[...ex.options].some(o=>o.value===exVal)?exVal:'ALL';
-  updateStoreRegionalFilterOptions();updateStoreAreaHeadFilterOptions();
-}
-function updateStoreRegionalFilterOptions(){
-  const exId=el('storeExecutiveFilter').value,sel=el('storeRegionalFilter'),old=sel.value||'ALL';
-  let rows=storeUsers('regionals').slice();if(exId!=='ALL')rows=rows.filter(u=>String(u.executiveUserId||'')===String(exId));
-  sel.innerHTML='<option value="ALL">همه مدیران منطقه</option>'+rows.sort(storeSortUsers).map(u=>`<option value="${esc(u.userId)}">${esc(u.fullName)}</option>`).join('');
-  sel.value=[...sel.options].some(o=>o.value===old)?old:'ALL';
-}
-function updateStoreAreaHeadFilterOptions(){
-  const exId=el('storeExecutiveFilter').value,regId=el('storeRegionalFilter').value,sel=el('storeAreaHeadFilter'),old=sel.value||'ALL';
-  let rows=storeUsers('areaHeads').slice();
-  if(regId!=='ALL')rows=rows.filter(u=>String(u.regionalUserId||'')===String(regId));
-  else if(exId!=='ALL')rows=rows.filter(u=>String(u.executiveUserId||'')===String(exId));
-  sel.innerHTML='<option value="ALL">همه رؤسای ناحیه</option>'+rows.sort(storeSortUsers).map(u=>`<option value="${esc(u.userId)}">${esc(u.fullName)}</option>`).join('');
-  sel.value=[...sel.options].some(o=>o.value===old)?old:'ALL';
-}
-function storeExecutiveFilterChanged(){updateStoreRegionalFilterOptions();updateStoreAreaHeadFilterOptions();storeFiltersChanged();}
-function storeRegionalFilterChanged(){updateStoreAreaHeadFilterOptions();storeFiltersChanged();}
-function storeFiltersChanged(){state.storePage=1;renderStoreMasterTable();}
-function clearStoreFilters(){
-  el('storeMasterSearch').value='';el('storeExecutiveFilter').value='ALL';updateStoreRegionalFilterOptions();el('storeRegionalFilter').value='ALL';updateStoreAreaHeadFilterOptions();el('storeAreaHeadFilter').value='ALL';el('storeActiveFilter').value='ALL';el('storeLocationFilter').value='ALL';storeFiltersChanged();
-}
-function filteredStores(){
-  const q=String(el('storeMasterSearch')?.value||'').trim().toLowerCase();const ex=el('storeExecutiveFilter')?.value||'ALL',rg=el('storeRegionalFilter')?.value||'ALL',ah=el('storeAreaHeadFilter')?.value||'ALL',act=el('storeActiveFilter')?.value||'ALL',loc=el('storeLocationFilter')?.value||'ALL';
-  return (state.storeMaster?.stores||[]).filter(s=>{
-    if(q&&!`${s.storeCode} ${s.storeName} ${s.executiveName} ${s.regionalManagerName} ${s.areaHeadName}`.toLowerCase().includes(q))return false;
-    if(ex!=='ALL'&&String(s.executiveUserId)!==String(ex))return false;if(rg!=='ALL'&&String(s.regionalUserId)!==String(rg))return false;if(ah!=='ALL'&&String(s.areaHeadUserId)!==String(ah))return false;
-    if(act==='ACTIVE'&&!s.active)return false;if(act==='INACTIVE'&&s.active)return false;
-    if(loc==='OK'&&storeGpsIssue(s))return false;if(loc==='ISSUE'&&!storeGpsIssue(s))return false;return true;
-  });
-}
-function renderStoreMaster(){
-  const rows=state.storeMaster?.stores||[];el('storeMasterEmpty').classList.add('hidden');el('storeMasterContent').classList.remove('hidden');
-  const active=rows.filter(x=>x.active).length,gps=rows.filter(storeGpsIssue).length;
-  el('smTotal').textContent=fa(rows.length);el('smActiveCount').textContent=fa(active);el('smInactive').textContent=fa(rows.length-active);el('smGpsIssues').textContent=fa(gps);el('smRecentChanges').textContent=fa((state.storeMaster?.recentChanges||[]).length);
-  renderStoreMasterTable();
-}
-function renderStoreMasterTable(){
-  if(!state.storeMaster)return;const arr=filteredStores(),pages=Math.max(1,Math.ceil(arr.length/state.storePageSize));state.storePage=Math.min(Math.max(1,state.storePage),pages);const start=(state.storePage-1)*state.storePageSize,rows=arr.slice(start,start+state.storePageSize);
-  el('storeMasterCount').textContent=`${fa(arr.length)} فروشگاه مطابق فیلتر · از ${fa((state.storeMaster.stores||[]).length)} فروشگاه`;
-  el('storeMasterBody').innerHTML=rows.map(s=>{
-    const gpsClass=String(s.locationStatus||'').toUpperCase()==='OK'&&storeValidGps(s)?'ok':String(s.locationStatus||'').toUpperCase()==='REVIEW_NEARBY'?'review':'critical';
-    const gpsText=gpsClass==='ok'?'OK':gpsClass==='review'?'REVIEW_NEARBY':'نیازمند بررسی';
-    const nearest=s.nearestStoreCode?`${esc(s.nearestStoreCode)}${s.nearestStoreDistanceM!==''?` · ${esc(s.nearestStoreDistanceM)}m`:''}`:'—';
-    return `<tr><td class="store-code">${esc(s.storeCode)}</td><td class="store-name" title="${esc(s.storeName)}">${esc(s.storeName)}</td><td>${esc(s.executiveName||'—')}</td><td>${esc(s.regionalManagerName||'—')}</td><td>${esc(s.areaHeadName||'—')}</td><td>${esc(s.openingDate||'—')}</td><td dir="ltr">${s.lat!==''&&s.lng!==''?`${esc(s.lat)}, ${esc(s.lng)}`:'—'}</td><td dir="ltr" title="${esc(s.locationNote||'')}">${nearest}</td><td><span class="store-gps ${gpsClass}">${esc(gpsText)}</span></td><td>${s.active?'<span class="badge green">فعال</span>':'<span class="badge red">غیرفعال</span>'}</td><td><button class="btn ghost" onclick="openStoreModal(decodeURIComponent('${encodeURIComponent(String(s.storeCode))}'))">ویرایش</button></td></tr>`;
-  }).join('')||'<tr><td colspan="11"><div class="store-empty">فروشگاهی مطابق فیلتر پیدا نشد.</div></td></tr>';
-  el('storePageLabel').textContent=`صفحه ${fa(state.storePage)} از ${fa(pages)}`;el('storePrevBtn').disabled=state.storePage<=1;el('storeNextBtn').disabled=state.storePage>=pages;
-}
-function changeStorePage(delta){state.storePage+=Number(delta||0);renderStoreMasterTable();el('pane-stores').scrollIntoView({behavior:'smooth',block:'start'});}
-function renderStoreChangeLog(){
-  const rows=state.storeMaster?.recentChanges||[];el('storeChangeList').innerHTML=rows.length?rows.slice(0,60).map(x=>`<div class="store-change"><strong>${esc(x.storeCode)} <span class="change-badge">${esc(x.action)}</span> <span class="change-badge">${esc(x.source)}</span></strong><span>${esc(storeChangedFieldsFa(x.changedFields))}</span><span>${fmtDate(x.changedAt)} · ${esc(x.changedBy||'—')} · Batch ${esc(x.batchId||'—')}</span></div>`).join(''):'<div class="store-empty">تغییر ثبت‌شده‌ای وجود ندارد.</div>';
-}
-function storeChangedFieldsFa(v){return String(v||'').split(',').filter(Boolean).map(x=>STORE_FIELD_LABELS[x]||x).join('، ')||'بدون تغییر فیلدی';}
-
-function openStoreModal(code=''){
-  if(!state.storeMasterLoaded){toast('ابتدا اطلاعات فروشگاه‌ها را بارگذاری کنید.','error');return;}
-  const s=code?(state.storeMaster.stores||[]).find(x=>String(x.storeCode)===String(code)):null;state.storeEditingCode=s?String(s.storeCode):'';
-  el('storeModalTitle').textContent=s?'ویرایش فروشگاه':'افزودن فروشگاه جدید';el('storeModalSub').textContent=s?`${s.storeCode} · ${s.storeName}`:'اطلاعات فروشگاه جدید را وارد کنید.';
-  el('smStoreCode').value=s?.storeCode||'';el('smStoreCode').disabled=!!s;el('smStoreName').value=s?.storeName||'';el('smOpeningDate').value=s?.openingDate||'';el('smLat').value=s?.lat??'';el('smLng').value=s?.lng??'';el('smActive').value=s?.active===false?'false':'true';
-  el('smNearestInfo').textContent=s?(s.nearestStoreCode?`نزدیک‌ترین: ${s.nearestStoreCode} · ${s.nearestStoreDistanceM!==''?s.nearestStoreDistanceM+' متر':'فاصله نامشخص'} · ${gpsStatusFa(s.locationStatus)}${s.locationNote?' · '+s.locationNote:''}`:`${gpsStatusFa(s.locationStatus)}${s.locationNote?' · '+s.locationNote:''}`):'پس از ثبت مختصات، نزدیک‌ترین فروشگاه و وضعیت GPS خودکار محاسبه می‌شود.';
-  populateStoreModalExecutives(s?.executiveUserId||'');storeModalExecutiveChanged(s?.regionalUserId||'',s?.areaHeadUserId||'');
-  el('storeModal').classList.remove('hidden');
-}
-function closeStoreModal(){el('storeModal').classList.add('hidden');state.storeEditingCode='';}
-function populateStoreModalExecutives(selected=''){
-  const rows=storeUsers('executives').slice().sort(storeSortUsers),sel=el('smExecutive');sel.innerHTML='<option value="">انتخاب مدیر اجرایی</option>'+rows.map(u=>`<option value="${esc(u.userId)}" ${String(u.userId)===String(selected)?'selected':''}>${esc(storeOptionText(u))}</option>`).join('');
-}
-function storeModalExecutiveChanged(selectedRegional='',selectedHead=''){
-  const ex=el('smExecutive').value,rows=storeUsers('regionals').filter(u=>!ex||String(u.executiveUserId||'')===String(ex)).sort(storeSortUsers),sel=el('smRegional');
-  const wanted=selectedRegional||sel.value;sel.innerHTML='<option value="">انتخاب مدیر منطقه</option>'+rows.map(u=>`<option value="${esc(u.userId)}" ${String(u.userId)===String(wanted)?'selected':''}>${esc(storeOptionText(u))}</option>`).join('');storeModalRegionalChanged(selectedHead);
-}
-function storeModalRegionalChanged(selectedHead=''){
-  const rg=el('smRegional').value,rows=storeUsers('areaHeads').filter(u=>!rg||String(u.regionalUserId||'')===String(rg)).sort(storeSortUsers),sel=el('smAreaHead');const wanted=selectedHead||sel.value;
-  sel.innerHTML='<option value="">انتخاب رئیس ناحیه</option>'+rows.map(u=>`<option value="${esc(u.userId)}" ${String(u.userId)===String(wanted)?'selected':''}>${esc(storeOptionText(u))}</option>`).join('');
-}
-async function saveStoreManual(){
-  const payload={storeCode:el('smStoreCode').value.trim(),storeName:el('smStoreName').value.trim(),executiveRef:el('smExecutive').value,regionalRef:el('smRegional').value,areaHeadRef:el('smAreaHead').value,openingDate:el('smOpeningDate').value.trim(),lat:el('smLat').value.trim(),lng:el('smLng').value.trim(),active:el('smActive').value==='true'};
-  if(!payload.storeCode||!payload.storeName||!payload.executiveRef||!payload.regionalRef||!payload.areaHeadRef){toast('کد، نام و ساختار سازمانی فروشگاه الزامی است.','error');return;}
-  if((payload.lat&&!payload.lng)||(!payload.lat&&payload.lng)){toast('Latitude و Longitude باید هر دو با هم وارد شوند.','error');return;}
-  el('smSaveBtn').disabled=true;loading(true,state.storeEditingCode?'در حال ثبت تغییرات فروشگاه...':'در حال افزودن فروشگاه...');
-  try{const r=await DMAuth.apiPost('adminStoreUpsert',{storeJson:JSON.stringify(payload)},60000);if(!r.success)throw new Error(r.message||'ثبت فروشگاه ناموفق بود.');toast(r.message||'فروشگاه ذخیره شد.','success');closeStoreModal();state.storeMasterLoaded=false;await loadStoreMaster(true);}
-  catch(e){toast(e.message||'خطا در ثبت فروشگاه','error');}finally{el('smSaveBtn').disabled=false;loading(false);}
-}
-
-const STORE_HEADER_ALIASES={
-  'storecode':'storeCode','store_code':'storeCode','code':'storeCode','کدفروشگاه':'storeCode','کد فروشگاه':'storeCode',
-  'storename':'storeName','store_name':'storeName','name':'storeName','نامفروشگاه':'storeName','نام فروشگاه':'storeName',
-  'executive':'executiveRef','executiveref':'executiveRef','executive_user_id':'executiveRef','مدیراجرایی':'executiveRef','مدیر اجرایی':'executiveRef',
-  'regional':'regionalRef','regionalmanager':'regionalRef','regional_manager':'regionalRef','regional_ref':'regionalRef','regional_user_id':'regionalRef','مدیرمنطقه':'regionalRef','مدیر منطقه':'regionalRef',
-  'areahead':'areaHeadRef','area_head':'areaHeadRef','areaheadref':'areaHeadRef','area_head_user_id':'areaHeadRef','رئیسناحیه':'areaHeadRef','رئیس ناحیه':'areaHeadRef','ريیس ناحیه':'areaHeadRef',
-  'openingdate':'openingDate','opening_date':'openingDate','تاریخافتتاح':'openingDate','تاریخ افتتاح':'openingDate',
-  'latitude':'lat','lat':'lat','عرضجغرافیایی':'lat','عرض جغرافیایی':'lat',
-  'longitude':'lng','lng':'lng','long':'lng','طولجغرافیایی':'lng','طول جغرافیایی':'lng',
-  'locationstatus':'locationStatus','location_status':'locationStatus','وضعیتgps':'locationStatus','وضعیت gps':'locationStatus','وضعیتلوکیشن':'locationStatus','وضعیت لوکیشن':'locationStatus',
-  'active':'active','isactive':'active','فعال':'active','وضعیتفعال':'active','وضعیت فعال':'active'
-};
-function normStoreHeader(v){return String(v??'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').trim().toLowerCase().replace(/[\-\.]/g,'_').replace(/\s+/g,' ');}
-function mappedStoreHeader(v){const n=normStoreHeader(v);return STORE_HEADER_ALIASES[n]||STORE_HEADER_ALIASES[n.replace(/\s/g,'')]||'';}
-function openStoreImportModal(){resetStoreImport();el('storeImportModal').classList.remove('hidden');}
-function closeStoreImportModal(){el('storeImportModal').classList.add('hidden');}
-function resetStoreImport(){state.storeImportRows=[];state.storeImportPreview=null;state.storeImportFileName='';const f=el('storeImportFile');if(f)f.value='';el('storeImportFileMeta').textContent='هنوز فایلی انتخاب نشده است.';el('storePreviewBtn').disabled=true;el('storeApplyImportBtn').disabled=true;el('storeImportSummary').classList.add('hidden');el('storeImportPreviewWrap').classList.add('hidden');el('storeDeactivateMissing').checked=false;}
-function storeImportOptionChanged(){if(state.storeImportPreview){state.storeImportPreview=null;el('storeApplyImportBtn').disabled=true;el('storeImportSummary').classList.add('hidden');el('storeImportPreviewWrap').classList.add('hidden');}}
-async function handleStoreImportFile(event){
-  const file=event.target.files?.[0];if(!file)return;state.storeImportFileName=file.name;el('storeImportFileMeta').textContent=`${file.name} · ${(file.size/1024).toFixed(1)} KB · در حال خواندن...`;
-  try{
-    if(typeof XLSX==='undefined')throw new Error('کتابخانه Excel بارگذاری نشده است. اتصال اینترنت/CDN را بررسی کنید.');
-    const data=await file.arrayBuffer(),wb=XLSX.read(data,{type:'array',cellDates:false});if(!wb.SheetNames.length)throw new Error('فایل Sheet قابل خواندن ندارد.');
-    const ws=wb.Sheets[wb.SheetNames[0]],raw=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});if(!raw.length)throw new Error('فایل خالی است.');
-    const rows=[];raw.forEach(r=>{const o={};Object.keys(r).forEach(k=>{const m=mappedStoreHeader(k);if(m)o[m]=String(r[k]??'').trim();});if(Object.values(o).some(v=>String(v).trim()!==''))rows.push(o);});
-    if(!rows.length)throw new Error('هیچ ستون معتبری در فایل پیدا نشد. از قالب Excel سامانه استفاده کنید.');if(rows.length>5000)throw new Error('حداکثر ۵۰۰۰ ردیف در هر Import مجاز است.');
-    state.storeImportRows=rows;state.storeImportPreview=null;el('storeImportFileMeta').textContent=`${file.name} · ${fa(rows.length)} ردیف خوانده شد`;el('storePreviewBtn').disabled=false;el('storeApplyImportBtn').disabled=true;el('storeImportSummary').classList.add('hidden');el('storeImportPreviewWrap').classList.add('hidden');
-  }catch(e){state.storeImportRows=[];el('storePreviewBtn').disabled=true;el('storeImportFileMeta').textContent='خطا: '+(e.message||'فایل قابل خواندن نیست.');toast(e.message||'خطا در خواندن فایل','error');}
-}
-async function previewStoreImport(){
-  if(!state.storeImportRows.length){toast('ابتدا فایل Excel را انتخاب کنید.','error');return;}loading(true,'در حال اعتبارسنجی Import فروشگاه‌ها...');
-  try{const r=await DMAuth.apiPost('adminStoreImportPreview',{rowsJson:JSON.stringify(state.storeImportRows),deactivateMissing:String(el('storeDeactivateMissing').checked)},90000);if(!r.success)throw new Error(r.message||'Preview ناموفق بود.');state.storeImportPreview=r;renderStoreImportPreview();}
-  catch(e){toast(e.message||'خطا در Preview','error');}finally{loading(false);}
-}
-function renderStoreImportPreview(){
-  const r=state.storeImportPreview,s=r?.summary||{};el('storeImportSummary').classList.remove('hidden');el('storeImportSummary').innerHTML=`<div class="import-summary"><div class="import-sum"><b>${fa(s.rows||0)}</b><span>ردیف فایل</span></div><div class="import-sum"><b>${fa(s.newCount||0)}</b><span>جدید</span></div><div class="import-sum"><b>${fa(s.updateCount||0)}</b><span>بروزرسانی</span></div><div class="import-sum"><b>${fa(s.noChangeCount||0)}</b><span>بدون تغییر</span></div><div class="import-sum"><b style="color:var(--danger)">${fa(s.errorCount||0)}</b><span>خطادار</span></div><div class="import-sum"><b>${fa(s.deactivateCount||0)}</b><span>غیرفعال‌شونده</span></div></div>`;
-  const rows=r.preview||[];el('storeImportPreviewWrap').classList.remove('hidden');el('storeImportPreviewBody').innerHTML=rows.slice(0,250).map(x=>`<tr><td>${fa(x.index)}</td><td dir="ltr">${esc(x.storeCode||'—')}</td><td>${esc(x.storeName||'—')}</td><td><span class="import-status ${esc(x.status)}">${esc(storeImportStatusFa(x.status))}</span></td><td class="import-changes">${esc((x.changedFields||[]).map(f=>STORE_FIELD_LABELS[f]||f).join('، ')||'—')}</td><td class="import-errors">${esc((x.errors||[]).join(' | ')||'—')}</td></tr>`).join('');
-  el('storeImportNote').textContent=`${rows.length>250?'فقط ۲۵۰ ردیف اول Preview نمایش داده شده است. ':''}${Number(s.errorCount||0)?'تا زمانی که همه خطاها اصلاح نشوند Import قابل اعمال نیست.':'Preview بدون خطاست؛ می‌توانید تغییرات را روی Master اعمال کنید.'}`;
-  el('storeApplyImportBtn').disabled=Number(s.errorCount||0)>0;
-}
-function storeImportStatusFa(s){return({NEW:'جدید',UPDATE:'بروزرسانی',NO_CHANGE:'بدون تغییر',ERROR:'خطا',DEACTIVATE:'غیرفعال'})[s]||s;}
-async function applyStoreImport(){
-  const p=state.storeImportPreview;if(!p||Number(p.summary?.errorCount||0)>0){toast('ابتدا Preview بدون خطا تهیه کنید.','error');return;}const s=p.summary||{};const msg=`Import روی Master اعمال شود؟\nجدید: ${s.newCount||0}\nبروزرسانی: ${s.updateCount||0}\nغیرفعال: ${s.deactivateCount||0}\n\nاین عملیات در Change Log ثبت می‌شود.`;if(!confirm(msg))return;
-  el('storeApplyImportBtn').disabled=true;loading(true,'در حال اعمال Import روی Master فروشگاه‌ها...');
-  try{const r=await DMAuth.apiPost('adminStoreBulkApply',{rowsJson:JSON.stringify(state.storeImportRows),deactivateMissing:String(el('storeDeactivateMissing').checked)},120000);if(!r.success)throw new Error(r.message||'اعمال Import ناموفق بود.');toast(r.message||'Import اعمال شد.','success');closeStoreImportModal();state.storeMasterLoaded=false;await loadStoreMaster(true);}
-  catch(e){toast(e.message||'خطا در اعمال Import','error');}finally{el('storeApplyImportBtn').disabled=false;loading(false);}
-}
-function ensureXlsx(){if(typeof XLSX==='undefined'){toast('کتابخانه Excel بارگذاری نشده است.','error');return false;}return true;}
-function downloadStoreTemplate(){
-  if(!ensureXlsx())return;const headers=['store_code','store_name','executive','regional_manager','area_head','opening_date','latitude','longitude','active'];const ws=XLSX.utils.aoa_to_sheet([headers]);ws['!cols']=[{wch:16},{wch:28},{wch:28},{wch:28},{wch:28},{wch:16},{wch:16},{wch:16},{wch:12}];
-  const guide=[['ستون','توضیح','نمونه/مقادیر مجاز'],['store_code','کد یکتای فروشگاه - اجباری','F1009'],['store_name','نام فروشگاه - برای فروشگاه جدید اجباری','نوباران'],['executive','User ID یا نام دقیق مدیر اجرایی','EX001 یا نام مدیر'],['regional_manager','User ID یا نام دقیق مدیر منطقه','RM001 یا نام مدیر'],['area_head','User ID یا نام دقیق رئیس ناحیه','AH001 یا نام رئیس'],['opening_date','تاریخ افتتاح','2026-09-13'],['latitude','عرض جغرافیایی','35.7219'],['longitude','طول جغرافیایی','51.3347'],['active','وضعیت فعال بودن','TRUE / FALSE یا فعال / غیرفعال'],['SYSTEM MANAGED','nearest_store_code / nearest_store_distance_m / location_status / location_note','این ستون‌ها را وارد نکنید؛ سامانه خودکار محاسبه می‌کند.']];const gs=XLSX.utils.aoa_to_sheet(guide);gs['!cols']=[{wch:28},{wch:64},{wch:54}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Store_Import');XLSX.utils.book_append_sheet(wb,gs,'Guide');XLSX.writeFile(wb,'DailyMarket_Store_Import_Template.xlsx');
-}
-function exportStoreMasterExcel(){
-  if(!ensureXlsx())return;if(!state.storeMasterLoaded){toast('ابتدا Master فروشگاه‌ها را باز کنید.','error');return;}const rows=(state.storeMaster.stores||[]).map(s=>({'کد فروشگاه':s.storeCode,'نام فروشگاه':s.storeName,'مدیر اجرایی':s.executiveName,'Executive User ID':s.executiveUserId,'مدیر منطقه':s.regionalManagerName,'Regional User ID':s.regionalUserId,'رئیس ناحیه':s.areaHeadName,'Area Head User ID':s.areaHeadUserId,'تاریخ افتتاح':s.openingDate,'Latitude':s.lat,'Longitude':s.lng,'Nearest Store Code':s.nearestStoreCode||'','Nearest Store Distance (m)':s.nearestStoreDistanceM??'','Location Status':s.locationStatus,'Location Note':s.locationNote||'','فعال':s.active?'فعال':'غیرفعال'}));const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Stores');XLSX.writeFile(wb,'DailyMarket_Store_Master.xlsx');
-}
-
-function renderErrors(){
-  const d=state.data;if(!d)return;const arr=d.errors||[];
-  el('errorsCount').textContent=`${arr.length} خطای اخیر`;
-  el('errorsBody').innerHTML=arr.map(e=>`<tr><td>${fmtDate(e.occurredAt)}</td><td><span class="badge gray">${esc(e.action||'—')}</span></td><td><strong>${esc(e.message)}</strong></td><td>${esc(e.requestId||'—')}</td><td title="${esc(e.details)}" style="max-width:320px;overflow:hidden;text-overflow:ellipsis">${esc(e.details||'—')}</td></tr>`).join('')||'<tr><td colspan="5"><span class="badge green">خطای ثبت‌شده‌ای وجود ندارد</span></td></tr>';
-}
-async function maintenance(command){
-  if(!confirm('این عملیات نگهداری اجرا شود؟'))return;
-  loading(true,'در حال اجرای عملیات نگهداری...');
-  try{
-    const r=await DMAuth.apiPost('adminMaintenance',{command},45000);
-    if(!r.success)throw new Error(r.message);
-    toast(r.message,'success');await loadAll();
-  }catch(e){toast(e.message,'error');}
-  finally{loading(false);}
-}
-
-/* ===== National performance / Country Command Center ===== */
-const NP_HEAD_PAGE_SIZE=25;
-state.performanceHeadPage=1;
-state.performanceFilters={executive:'ALL',region:'ALL',status:'ALL',search:''};
-
-async function loadPerformance(manual=false){
-  loading(true,manual?'در حال بروزرسانی کنترل کشور...':'در حال دریافت عملکرد کل کشور...');
-  try{
-    const r=await DMAuth.apiPost('adminNationalPerformance',{periodDays:state.performancePeriodDays},90000);
-    if(!r.success)throw new Error(r.message||'خطا در دریافت گزارش کشور');
-    state.performance=r;state.performanceLoaded=true;state.performanceHeadPage=1;
-    renderPerformance();
-    if(manual)toast('نمای مدیریتی کشور بروزرسانی شد.','success');
-  }catch(e){
-    el('performanceEmpty').classList.remove('hidden');
-    el('performanceEmpty').textContent='دریافت گزارش کشور ناموفق بود: '+(e.message||'خطای سرور');
-    el('performanceContent').classList.add('hidden');
-    toast(e.message||'خطا در دریافت گزارش کشور','error');
-  }finally{loading(false);}
-}
-
-function changePerformancePeriod(days,btn){
-  state.performancePeriodDays=Number(days);
-  document.querySelectorAll('.period-btn').forEach(x=>x.classList.toggle('active',x===btn));
-  loadPerformance(false);
-}
-
-function npStatusBadge(status,label){return `<span class="np-status ${esc(status)}">${esc(label||npStatusFa(status))}</span>`;}
-function npStatusFa(s){return {EXCELLENT:'عالی',GOOD:'پایدار',ATTENTION:'نیازمند توجه',CRITICAL:'بحرانی'}[s]||'نامشخص';}
-function npScoreClass(s){return Number(s)>=80?'good':Number(s)>=60?'mid':'low';}
-function npTodayFa(s){return {COMPLETED:'تکمیل',ACTIVE:'در حال بازدید',GPS_PENDING:'GPS Pending',PARTIAL:'بخشی انجام‌شده',NOT_STARTED:'شروع نشده',NO_PLAN:'بدون Route',UNAVAILABLE:'غیرعملیاتی'}[s]||s||'—';}
-function npTodayBadge(s){return `<span class="np-today-badge ${esc(s||'NO_PLAN')}">${esc(npTodayFa(s))}</span>`;}
-function npQualityText(v){return v===null||v===undefined?'بدون داده':fa(v);}
-function npArg(v){return encodeURIComponent(String(v??'')).replace(/'/g,'%27');}
-function npPriorityTag(level){
-  if(level==='NO_HISTORY')return'<span class="np-tag blue">بدون سابقه</span>';
-  if(level==='OVERDUE')return'<span class="np-tag red">۱۴+ روز</span>';
-  if(level==='WARN12')return'<span class="np-tag orange">۱۲–۱۳ روز</span>';
-  if(level==='WARN10')return'<span class="np-tag yellow">۱۰–۱۱ روز</span>';
-  return'<span class="np-tag">عادی</span>';
-}
-
-function renderPerformance(){
-  const d=state.performance;if(!d)return;
-  const s=d.summary||{};
-  el('performanceEmpty').classList.add('hidden');el('performanceContent').classList.remove('hidden');
-  el('performancePeriodText').textContent=`آخرین ${fa(d.periodDays)} روز · ${fmtShortDate(d.startIso)} تا ${fmtShortDate(d.endIso)} · بروزرسانی ${fmtDate(d.serverTime)}`;
-  el('npRangeDates').textContent=`آخرین ${fa(d.periodDays)} روز · ${fmtShortDate(d.startIso)} تا ${fmtShortDate(d.endIso)}`;
-  document.querySelectorAll('.period-btn').forEach(x=>x.classList.toggle('active',Number(x.dataset.days)===Number(d.periodDays)));
-
-  el('npTodayPlanned').textContent=fa(s.todayPlanned);
-  el('npTodayActive').textContent=fa(s.inProgress);
-  el('npTodayCompleted').textContent=fa(s.todayCompletedTotal);
-  el('npTodayHeadsWithPlan').textContent=fa(s.todayHeadsWithPlan||0);
-  el('npTodayNoPlan').textContent=fa(s.todayHeadsNoPlan);
-  el('npTodayNotStarted').textContent=fa(s.todayHeadsNotStarted);
-
-  el('npCompletion').textContent=pct(s.completionRate);
-  el('npCompletionSub').textContent=`${fa(s.completedPlanned)} بازدید برنامه‌ای تکمیل‌شده از ${fa(s.planned)} برنامه`;
-  el('npRouteRing').style.setProperty('--route',Math.max(0,Math.min(100,Number(s.completionRate||0))));
-  el('npUnvisitedStores').textContent=fa(s.unvisitedStoreCount||0);
-  el('npDuration').textContent=fa(s.avgDuration||0);
-
-  populatePerformanceFilters();
-  renderPerformanceExecutives();renderPerformanceRegions();renderPerformanceHeads();
-  renderPerformanceTrend();renderPerformanceSla();renderPerformanceQuality();renderPerformanceLive();renderPerformanceWatch();
-}
-
-function populatePerformanceFilters(){
-  const d=state.performance;if(!d)return;
-  const ex=el('performanceExecutiveFilter'),rg=el('performanceRegionFilter');
-  const exVal=state.performanceFilters.executive,rgVal=state.performanceFilters.region;
-  ex.innerHTML='<option value="ALL">همه مدیران اجرایی</option>'+ (d.executives||[]).map(x=>`<option value="${esc(x.executiveKey)}">${esc(x.fullName)}</option>`).join('');
-  rg.innerHTML='<option value="ALL">همه مناطق</option>'+ (d.managers||[]).map(x=>`<option value="${esc(x.regionalUserId)}">${esc(x.fullName)}</option>`).join('');
-  ex.value=[...ex.options].some(o=>o.value===exVal)?exVal:'ALL';rg.value=[...rg.options].some(o=>o.value===rgVal)?rgVal:'ALL';
-  state.performanceFilters.executive=ex.value;state.performanceFilters.region=rg.value;
-  if(el('performanceSearch'))el('performanceSearch').value=state.performanceFilters.search||'';
-}
-
-function performanceFilterChanged(){
-  let executive=el('performanceExecutiveFilter').value||'ALL',region=el('performanceRegionFilter').value||'ALL';
-  if(executive!=='ALL'&&region!=='ALL'){
-    const m=(state.performance?.managers||[]).find(x=>String(x.regionalUserId)===String(region));
-    if(!m||String(m.executiveKey)!==String(executive)){region='ALL';el('performanceRegionFilter').value='ALL';}
+  if(tab!=='overview'&&!state.fullLoaded){
+    loadAll(false).catch(()=>{});
   }
-  state.performanceFilters={executive,region,status:'ALL',search:(el('performanceSearch').value||'').trim().toLowerCase()};
-  state.performanceHeadPage=1;renderPerformanceExecutives();renderPerformanceRegions();renderPerformanceHeads();
-}
-function clearPerformanceFilters(){
-  state.performanceFilters={executive:'ALL',region:'ALL',status:'ALL',search:''};state.performanceHeadPage=1;
-  if(el('performanceSearch'))el('performanceSearch').value='';
-  populatePerformanceFilters();renderPerformanceExecutives();renderPerformanceRegions();renderPerformanceHeads();
-}
-function setPerformanceExecutive(key){
-  state.performanceFilters.executive=String(key||'ALL');state.performanceFilters.region='ALL';state.performanceHeadPage=1;populatePerformanceFilters();renderPerformanceExecutives();renderPerformanceRegions();renderPerformanceHeads();
-  el('performanceRegionBody')?.closest('.card')?.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function setPerformanceRegion(id){
-  state.performanceFilters.region=String(id||'ALL');state.performanceHeadPage=1;populatePerformanceFilters();renderPerformanceRegions();renderPerformanceHeads();
-  el('npHeadsCard')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-function npRegionFiltered(m){
-  const f=state.performanceFilters||{};
-  if(f.executive!=='ALL'&&String(m.executiveKey)!==String(f.executive))return false;
-  if(f.region!=='ALL'&&String(m.regionalUserId)!==String(f.region))return false;
-  if(f.status!=='ALL'&&String(m.status)!==String(f.status))return false;
-  const q=f.search||'';if(q&&!`${m.fullName} ${m.executiveName}`.toLowerCase().includes(q))return false;
-  return true;
-}
-function npHeadFiltered(h){
-  const f=state.performanceFilters||{};
-  if(f.executive!=='ALL'&&String(h.executiveKey)!==String(f.executive))return false;
-  if(f.region!=='ALL'&&String(h.regionalUserId)!==String(f.region))return false;
-  if(f.status!=='ALL'&&String(h.status)!==String(f.status))return false;
-  const q=f.search||'';if(q&&!`${h.fullName} ${h.regionalManagerName} ${h.executiveName}`.toLowerCase().includes(q))return false;
-  return true;
-}
-
-function renderPerformanceExecutives(){
-  const d=state.performance;if(!d)return;const selected=state.performanceFilters.executive;
-  const arr=(d.executives||[]).slice().sort((a,b)=>Number(b.completionRate||0)-Number(a.completionRate||0)||Number(a.routeRank||999)-Number(b.routeRank||999));
-  el('npExecutiveGrid').innerHTML=arr.map((x,i)=>`<article class="npv43-exec ${selected===x.executiveKey?'selected':''}" onclick="setPerformanceExecutive(decodeURIComponent('${npArg(x.executiveKey)}'))">
-    <span class="npv43-exec-rank ${(i<3)?'top':''}">${fa(x.routeRank||i+1)}</span>
-    <div class="npv43-exec-name"><strong>${esc(x.fullName)}</strong><span>${fa(x.regions)} منطقه · ${fa(x.storeCount)} فروشگاه</span></div>
-    <div class="npv43-exec-route"><div><b>${pct(x.completionRate)}</b><span>تحقق Route</span></div><span>${fa(x.completedPlanned)} / ${fa(x.planned)} برنامه تکمیل</span></div>
-    <div class="npv43-exec-metrics">
-      <div class="npv43-exec-mini"><b>${fa(x.storeCount)}</b><span>فروشگاه</span></div>
-      <div class="npv43-exec-mini"><b>${fa(x.avgDuration||0)} دقیقه</b><span>متوسط بازدید</span></div>
-      <div class="npv43-exec-mini"><b><button class="npv43-link-count" onclick="event.stopPropagation();openUnvisitedStores('EXECUTIVE',decodeURIComponent('${npArg(x.executiveKey)}'))">${fa(x.unvisitedStoreCount||0)}</button></b><span>بازدیدنشده</span></div>
-      <div class="npv43-exec-mini"><b>${x.portfolioHealthScore===null||x.portfolioHealthScore===undefined?'—':fa(x.portfolioHealthScore)}</b><span>کیفیت فروشگاه‌ها</span></div>
-    </div>
-  </article>`).join('')||'<div style="padding:15px;color:var(--muted)">مدیر اجرایی ثبت نشده است.</div>';
-}
-
-function renderPerformanceRegions(){
-  const d=state.performance;if(!d)return;
-  const arr=(d.managers||[]).filter(npRegionFiltered).slice().sort((a,b)=>Number(b.completionRate||0)-Number(a.completionRate||0)||Number(a.routeRank||999)-Number(b.routeRank||999));
-  el('npFilterCount').textContent=`${fa(arr.length)} مدیر منطقه · ${fa((d.areaHeads||[]).filter(npHeadFiltered).length)} رئیس ناحیه`;
-  el('performanceRegionBody').innerHTML=arr.map((m,i)=>`<tr>
-    <td><span class="npv43-table-rank ${(Number(m.routeRank||i+1)<=3)?'top':''}">${fa(m.routeRank||i+1)}</span></td>
-    <td><strong>${esc(m.fullName)}</strong></td><td>${esc(m.executiveName||'—')}</td><td>${fa(m.storeCount)}</td><td>${fa(m.areaHeads)}</td>
-    <td>${fa(m.planned)}</td><td>${fa(m.completedOrActive ?? (Number(m.completedTotal||0)+Number(m.inProgress||0)))}</td>
-    <td><span class="npv43-score">${pct(m.completionRate)}</span></td><td>${fa(m.avgDuration||0)} دقیقه</td>
-    <td><button class="npv43-link-count" onclick="openUnvisitedStores('REGION',decodeURIComponent('${npArg(m.regionalUserId)}'))">${fa(m.unvisitedStoreCount||0)}</button><div class="npv43-click-note">مشاهده فروشگاه‌ها</div></td>
-    <td>${m.portfolioHealthScore===null||m.portfolioHealthScore===undefined?'—':fa(m.portfolioHealthScore)}</td>
-    <td><div class="actions"><button class="btn ghost" onclick="openPerformanceRegion(decodeURIComponent('${npArg(m.regionalUserId)}'))">جزئیات</button><button class="btn soft" onclick="setPerformanceRegion(decodeURIComponent('${npArg(m.regionalUserId)}'))">رؤسای ناحیه</button></div></td>
-  </tr>`).join('')||'<tr><td colspan="12">مدیر منطقه‌ای مطابق فیلتر پیدا نشد.</td></tr>';
-}
-
-function renderPerformanceHeads(){
-  const d=state.performance;if(!d)return;
-  const arr=(d.areaHeads||[]).filter(npHeadFiltered).slice().sort((a,b)=>Number(b.completionRate||0)-Number(a.completionRate||0)||Number(a.routeRank||999)-Number(b.routeRank||999));
-  const pages=Math.max(1,Math.ceil(arr.length/NP_HEAD_PAGE_SIZE));
-  state.performanceHeadPage=Math.max(1,Math.min(pages,state.performanceHeadPage||1));
-  const start=(state.performanceHeadPage-1)*NP_HEAD_PAGE_SIZE,rows=arr.slice(start,start+NP_HEAD_PAGE_SIZE);
-  el('npHeadPageLabel').textContent=`صفحه ${fa(state.performanceHeadPage)} از ${fa(pages)} · ${fa(arr.length)} نفر`;
-  el('npHeadsSub').textContent=state.performanceFilters.region==='ALL'?`رتبه‌بندی ${fa(arr.length)} رئیس ناحیه براساس تحقق Route`:`رؤسای ناحیه منطقه انتخاب‌شده · ${fa(arr.length)} نفر · رتبه‌بندی براساس تحقق Route`;
-  el('performanceHeadBody').innerHTML=rows.map((h,i)=>`<tr>
-    <td><span class="npv43-table-rank ${(Number(h.routeRank||start+i+1)<=3)?'top':''}">${fa(h.routeRank||start+i+1)}</span></td>
-    <td><strong>${esc(h.fullName)}</strong><br><span class="npv43-muted">${esc(h.executiveName||'')}</span></td><td>${esc(h.regionalManagerName||'—')}</td>
-    <td>${fa(h.storeCount)}</td><td>${fa(h.planned)}</td><td>${fa(h.completedOrActive ?? (Number(h.completedTotal||0)+Number(h.inProgress||0)))}</td>
-    <td><span class="npv43-score">${pct(h.completionRate)}</span></td><td>${fa(h.avgDuration||0)} دقیقه</td>
-    <td><button class="npv43-link-count" onclick="openUnvisitedStores('HEAD',decodeURIComponent('${npArg(h.userId)}'))">${fa(h.unvisitedStoreCount||0)}</button><div class="npv43-click-note">مشاهده فروشگاه‌ها</div></td>
-    <td>${h.portfolioHealthScore===null||h.portfolioHealthScore===undefined?'—':fa(h.portfolioHealthScore)}</td><td>${fmtDate(h.lastActivity)}</td>
-    <td><button class="btn ghost" onclick="openPerformanceHead(decodeURIComponent('${npArg(h.userId)}'))">فروشگاه‌ها</button></td>
-  </tr>`).join('')||'<tr><td colspan="12">رئیس ناحیه‌ای مطابق فیلتر پیدا نشد.</td></tr>';
-}
-function performanceHeadPage(delta){state.performanceHeadPage=(state.performanceHeadPage||1)+Number(delta||0);renderPerformanceHeads();el('npHeadsCard')?.scrollIntoView({behavior:'smooth',block:'start'});}
-
-function renderPerformanceTrend(){
-  const arr=state.performance?.trend||[];const max=Math.max(1,...arr.map(x=>Math.max(Number(x.planned||0),Number(x.completedTotal||0))));
-  el('performanceTrend').innerHTML=arr.map(x=>{const hp=Math.max(3,Math.round(Number(x.planned||0)/max*155)),hd=Math.max(3,Math.round(Number(x.completedTotal||0)/max*155));return `<div class="np-day" title="برنامه ${fa(x.planned)} | تکمیل ${fa(x.completedTotal)}"><div class="np-pair"><i class="plan" style="height:${hp}px"></i><i class="done" style="height:${hd}px"></i></div><small>${fmtShortDate(x.dateIso)}</small></div>`;}).join('');
-}
-function renderPerformanceSla(){
-  const s=state.performance?.summary||{},total=Math.max(1,Number(s.stores||0));
-  const rows=[['normal','عادی (کمتر از ۱۰ روز)',s.normal],['warn10','هشدار زرد ۱۰–۱۱ روز',s.warn10],['warn12','هشدار نارنجی ۱۲–۱۳ روز',s.warn12],['overdue','سررسید ۱۴ روز و بیشتر',s.overdue],['nohistory','بدون سابقه بازدید',s.noHistory]];
-  el('npSlaDistribution').innerHTML=rows.map(x=>`<div class="np-sla-row ${x[0]}"><div class="np-sla-top"><span>${x[1]}</span><b>${fa(x[2])} · ${pct(Number(x[2]||0)/total*100)}</b></div><div class="np-sla-bar"><i style="width:${Math.max(1,Number(x[2]||0)/total*100)}%"></i></div></div>`).join('');
-}
-function renderPerformanceQuality(){
-  const qs=(state.performance?.questionStats||[]).slice(0,12),ss=(state.performance?.sectionStats||[]).slice(0,10);
-  const maxIssues=Math.max(1,...qs.map(x=>Number(x.issueCount||0)));
-  el('npQuestionQuality').innerHTML=qs.map(x=>`<div class="np-quality-item"><div class="np-quality-item-top"><div><strong>${esc(x.questionText)}</strong><br><span>${esc(x.section||'')} · ${esc(x.sourceLabel||'')}</span></div><div><strong>${fa(x.issueCount)}</strong><br><span>${pct(x.issueRate)}</span></div></div><div class="np-quality-line"><i style="width:${Math.max(2,Number(x.issueCount||0)/maxIssues*100)}%"></i></div></div>`).join('')||'<div style="padding:12px;color:var(--muted)">داده تحلیلی سؤال‌ها هنوز کافی نیست.</div>';
-  el('npSectionQuality').innerHTML=ss.map(x=>`<div class="np-quality-item"><div class="np-quality-item-top"><div><strong>${esc(x.section)}</strong><br><span>${fa(x.responseCount)} پاسخ · ${fa(x.issueCount)} نیازمند توجه</span></div><div><strong>${fa(x.qualityScore)}</strong><br><span>امتیاز کیفیت</span></div></div><div class="np-quality-line"><i style="width:${Math.max(2,100-Number(x.qualityScore||0))}%"></i></div></div>`).join('')||'<div style="padding:12px;color:var(--muted)">داده بخشی چک‌لیست هنوز کافی نیست.</div>';
-}
-function renderPerformanceLive(){
-  const arr=state.performance?.live||[];el('npLiveCount').textContent=fa(arr.length);
-  el('performanceLive').innerHTML=arr.slice(0,40).map(x=>`<div class="np-live-item"><div><strong>${esc(x.storeCode)} · ${esc(x.storeName)}</strong><span>${esc(x.areaHeadName)} · ${esc(x.regionalManagerName)} · ${fmtDate(x.at)}</span>${x.longVisit?`<span class="np-long">بازدید طولانی: ${fa(x.elapsedMinutes)} دقیقه</span>`:''}</div><div>${x.type==='GPS_PENDING'?'<span class="badge amber">GPS Pending</span>':x.type==='ACTIVE'?'<span class="badge blue">فعال</span>':'<span class="badge green">تکمیل</span>'}</div></div>`).join('')||'<div style="padding:12px;color:var(--muted)">فعالیت زنده‌ای ثبت نشده است.</div>';
-}
-function renderPerformanceWatch(){
-  const arr=(state.performance?.watchlist||[]).slice(0,18);el('npRiskCount').textContent=fa(state.performance?.watchlist?.length||0);
-  el('performanceWatchList').innerHTML=arr.map(x=>`<article class="np-risk"><strong>${esc(x.storeCode)} · ${esc(x.storeName)}</strong><p>${esc(x.regionalManagerName)} · ${esc(x.areaHeadName)}</p><div class="np-tags">${npPriorityTag(x.priorityLevel)}<span class="np-tag">${fa(x.visits7)} بازدید / ۷ روز</span>${String(x.locationStatus||'OK')!=='OK'?'<span class="np-tag red">GPS فروشگاه</span>':''}</div></article>`).join('')||'<div style="padding:12px;color:var(--muted)">فروشگاه پرریسکی ثبت نشده است.</div>';
-}
-
-
-function openTodayHeads(mode){
-  const d=state.performance||{};let arr=(d.areaHeads||[]).slice();
-  if(mode==='WITH_PLAN')arr=arr.filter(h=>Number(h.todayPlanned||0)>0);
-  else if(mode==='NO_PLAN')arr=arr.filter(h=>String(h.todayState)==='NO_PLAN');
-  else if(mode==='NOT_STARTED')arr=arr.filter(h=>String(h.todayState)==='NOT_STARTED');
-  arr.sort((a,b)=>String(a.executiveName||'').localeCompare(String(b.executiveName||''),'fa')||String(a.regionalManagerName||'').localeCompare(String(b.regionalManagerName||''),'fa')||String(a.fullName||'').localeCompare(String(b.fullName||''),'fa'));
-  const title=mode==='WITH_PLAN'?'رؤسای ناحیه دارای برنامه امروز':mode==='NO_PLAN'?'رؤسای ناحیه بدون برنامه امروز':'رؤسای ناحیه دارای برنامه که شروع نکرده‌اند';
-  el('drawerTitle').textContent=title;el('drawerSub').textContent=`${fa(arr.length)} رئیس ناحیه · وضعیت امروز`;
-  el('drawerBody').innerHTML=`<div class="npv43-drawer-list">${arr.map(h=>`<article class="npv43-drawer-row"><strong>${esc(h.fullName)}</strong><span>مدیر اجرایی: ${esc(h.executiveName||'—')}<br>مدیر منطقه: ${esc(h.regionalManagerName||'—')} · برنامه امروز: ${fa(h.todayPlanned||0)} · تکمیل: ${fa(h.todayCompleted||0)}</span><div class="actions"><button class="btn ghost" onclick="openPerformanceHead(decodeURIComponent('${npArg(h.userId)}'))">فروشگاه‌ها</button></div></article>`).join('')||'<div style="color:var(--muted);padding:10px">موردی وجود ندارد.</div>'}</div>`;
-  el('performanceDrawer').classList.add('open');
-}
-
-function openUnvisitedStores(scope,id){
-  const d=state.performance||{};let arr=(d.unvisitedStores||[]).slice();let title='فروشگاه‌های بازدیدنشده در بازه';
-  if(scope==='EXECUTIVE'){arr=arr.filter(x=>String(x.executiveKey)===String(id));const e=(d.executives||[]).find(x=>String(x.executiveKey)===String(id));if(e)title+=' · '+e.fullName;}
-  else if(scope==='REGION'){arr=arr.filter(x=>String(x.regionalUserId)===String(id));const m=(d.managers||[]).find(x=>String(x.regionalUserId)===String(id));if(m)title+=' · '+m.fullName;}
-  else if(scope==='HEAD'){arr=arr.filter(x=>String(x.areaHeadUserId)===String(id));const h=(d.areaHeads||[]).find(x=>String(x.userId)===String(id));if(h)title+=' · '+h.fullName;}
-  arr.sort((a,b)=>String(a.regionalManagerName||'').localeCompare(String(b.regionalManagerName||''),'fa')||String(a.areaHeadName||'').localeCompare(String(b.areaHeadName||''),'fa')||String(a.storeCode||'').localeCompare(String(b.storeCode||''),'fa'));
-  el('drawerTitle').textContent=title;el('drawerSub').textContent=`${fa(arr.length)} فروشگاه بدون بازدید تکمیل‌شده در آخرین ${fa(d.periodDays||30)} روز`;
-  let lastGroup='';
-  el('drawerBody').innerHTML=arr.map(x=>{const group=`${x.regionalManagerName||'—'}|${x.areaHeadName||'—'}`;let head='';if(group!==lastGroup){lastGroup=group;head=`<div class="npv43-drawer-group">مدیر منطقه: ${esc(x.regionalManagerName||'—')} · رئیس ناحیه: ${esc(x.areaHeadName||'—')}</div>`;}return head+`<article class="npv43-drawer-row"><strong>${esc(x.storeCode)} · ${esc(x.storeName)}</strong><span>مدیر اجرایی: ${esc(x.executiveName||'—')}<br>آخرین بازدید: ${x.lastVisit?fmtDate(x.lastVisit):'بدون سابقه'}${Number(x.daysSinceLastVisit||0)<999?' · '+fa(x.daysSinceLastVisit)+' روز قبل':''}</span></article>`;}).join('')||'<div style="color:var(--muted);padding:10px">همه فروشگاه‌های این محدوده در بازه انتخابی حداقل یک بازدید تکمیل‌شده داشته‌اند.</div>';
-  el('performanceDrawer').classList.add('open');
-}
-
-function openPerformanceRegion(id){
-  const m=(state.performance?.managers||[]).find(x=>String(x.regionalUserId)===String(id));if(!m)return;state.performanceManager=m;
-  const heads=(state.performance?.areaHeads||[]).filter(h=>String(h.regionalUserId)===String(id));
-  el('drawerTitle').textContent='منطقه · '+m.fullName;el('drawerSub').textContent=`${m.executiveName||'—'} · RMS ${fa(m.score)} · ${m.statusLabel}`;
-  el('drawerBody').innerHTML=`<div class="head-card"><div class="mini"><div><b>${pct(m.completionRate)}</b><span>تحقق Route</span></div><div><b>${pct(m.coverage10)}</b><span>پوشش ۱۰روزه</span></div><div><b>${pct(m.slaHealthRate??m.within14Rate)}</b><span>SLA 14</span></div><div><b>${pct(m.headConsistency)}</b><span>ثبات رؤسا</span></div><div><b>${fa(m.overdue14Count||0)}</b><span>۱۴+ روز</span></div><div><b>${fa(m.criticalHeads||0)}</b><span>رئیس بحرانی</span></div><div><b>${m.portfolioHealthScore===null||m.portfolioHealthScore===undefined?'—':fa(m.portfolioHealthScore)}</b><span>SOS منطقه</span></div><div><b>${fa(m.pendingGps)}</b><span>GPS Pending</span></div></div><p style="font-size:.65rem;color:var(--muted);line-height:1.8">${esc((m.reasons||[]).join(' · ')||'وضعیت منطقه پایدار است.')}</p></div>
-    ${heads.map(h=>`<article class="head-card"><div class="head-card-top"><div><strong>${esc(h.fullName)}</strong><p>${fa(h.storeCount)} فروشگاه · ${npTodayFa(h.todayState)} · آخرین فعالیت ${fmtDate(h.lastActivity)}</p></div><button class="btn ghost" onclick="openPerformanceHead(decodeURIComponent('${npArg(h.userId)}'))">فروشگاه‌ها</button></div><div class="mini"><div><b>${fa(h.score)}</b><span>AES</span></div><div><b>${pct(h.completionRate)}</b><span>تحقق</span></div><div><b>${pct(h.coverage10)}</b><span>پوشش ۱۰روزه</span></div><div><b>${fa(h.overdue14Count||0)}</b><span>۱۴+ روز</span></div></div></article>`).join('')||'<div style="color:var(--muted)">رئیس ناحیه‌ای یافت نشد.</div>'}`;
-  el('performanceDrawer').classList.add('open');
-}
-async function openPerformanceHead(id){
-  const h=(state.performance?.areaHeads||[]).find(x=>String(x.userId)===String(id));if(h)state.performanceManager=(state.performance?.managers||[]).find(x=>String(x.regionalUserId)===String(h.regionalUserId))||state.performanceManager;
-  loading(true,'در حال دریافت فروشگاه‌های رئیس ناحیه...');
-  try{
-    const r=await DMAuth.apiPost('adminNationalAreaHeadDetail',{areaHeadUserId:id,periodDays:state.performancePeriodDays},60000);if(!r.success)throw new Error(r.message||'خطا');
-    el('drawerTitle').textContent='رئیس ناحیه · '+r.areaHeadName;el('drawerSub').textContent=`${r.regionalManagerName} · ${fa(r.stores.length)} فروشگاه${h?' · AES '+fa(h.score):''}`;
-    el('drawerBody').innerHTML=`${h?`<div class="head-card"><div class="mini"><div><b>${pct(h.completionRate)}</b><span>تحقق</span></div><div><b>${pct(h.coverage10)}</b><span>پوشش ۱۰روزه</span></div><div><b>${pct(h.slaHealthRate??h.within14Rate)}</b><span>SLA 14</span></div><div><b>${pct(h.executionIntegrity)}</b><span>انضباط اجرا</span></div><div><b>${fa(h.planned)}</b><span>برنامه</span></div><div><b>${fa(h.completedTotal)}</b><span>تکمیل</span></div><div><b>${fa(h.overdue14Count||0)}</b><span>۱۴+ روز</span></div><div><b>${h.portfolioHealthScore===null||h.portfolioHealthScore===undefined?'—':fa(h.portfolioHealthScore)}</b><span>SOS فروشگاه‌ها</span></div></div></div>`:''}
-      <button class="btn ghost" style="margin-bottom:10px" onclick="openPerformanceRegion(decodeURIComponent('${npArg(r.regionalUserId)}'))">بازگشت به منطقه</button>
-      ${(r.stores||[]).map(x=>`<article class="store-card"><div class="store-card-top"><div><strong>${esc(x.storeCode)} · ${esc(x.storeName)}</strong><p>${esc(x.priorityLabel||'')} · ${fa(x.visits7)} بازدید در ۷ روز · آخرین بازدید ${fmtDate(x.lastVisit)}</p></div><div>${npPriorityTag(x.priorityLevel)}</div></div><div class="np-tags" style="margin-top:8px">${x.plannedToday?`<span class="np-tag blue">Route #${fa(x.sequenceNo)}</span>`:'<span class="np-tag">بدون Route امروز</span>'}${x.operationalScore===null||x.operationalScore===undefined?'<span class="np-tag">SOS بدون داده</span>':`<span class="np-tag blue">SOS ${fa(x.operationalScore)}</span>`}${x.operationalCritical?'<span class="np-tag red">Operational Critical</span>':''}${x.visitStatus==='IN_PROGRESS'?'<span class="np-tag blue">در حال بازدید</span>':''}${(x.visitStatus==='WAITING_LOCATION_APPROVAL'||x.visitStatus==='WAITING_LOCATION_CORRECTION')?'<span class="np-tag yellow">GPS Pending</span>':''}${String(x.locationStatus||'OK')!=='OK'?'<span class="np-tag red">مختصات نیازمند بررسی</span>':''}${Number(x.lastPeriodVisitIssues||0)>0?`<span class="np-tag red">${fa(x.lastPeriodVisitIssues)} مورد چک‌لیست</span>`:''}</div></article>`).join('')}`;
-    el('performanceDrawer').classList.add('open');
-  }catch(e){toast(e.message||'خطا در دریافت اطلاعات','error');}finally{loading(false);}
-}
-function closePerformanceDrawer(){el('performanceDrawer').classList.remove('open');}
-
+function renderOverview(){const d=state.data,s=d.summary||{},o=d.operations||{},ses=d.sessions||{};sUsersActive.textContent=s.usersActive??0;sSessions.textContent=s.activeSessions??0;sGpsIssues.textContent=s.gpsIssues??0;sErrors.textContent=s.errors24h??0;sStores.textContent=s.storesTotal??0;oRoutes.textContent=o.routesToday??0;oVisits.textContent=o.visitsToday??0;oCompleted.textContent=o.completedToday??0;oPending.textContent=o.pendingGps??0;const rate=o.visitsToday?Math.round((o.completedToday/o.visitsToday)*100):0;completionRate.textContent=rate+'%';completionBar.style.width=Math.min(100,rate)+'%';serverTime.textContent='Backend V'+d.version+' · '+fmtDate(d.serverTime);const db=d.database||{};dbGrid.innerHTML=Object.keys(db).map(k=>`<div class="db-box"><strong>${db[k]}</strong><span>${esc(k)}</span></div>`).join('');sessionGrid.innerHTML=`<div class="db-box"><strong>${ses.active||0}</strong><span>Active</span></div><div class="db-box"><strong>${ses.expiringSoon||0}</strong><span>انقضا تا 2 ساعت</span></div><div class="db-box"><strong>${ses.total||0}</strong><span>کل Session</span></div><div class="db-box"><strong>${ses.oldestActiveHours||0}</strong><span>قدیمی‌ترین Active (ساعت)</span></div>`;}
+function roleFa(r){return {SYSTEM_ADMIN:'مدیر سامانه',EXECUTIVE_MANAGER:'مدیر اجرایی',REGIONAL_MANAGER:'مدیر منطقه',AREA_HEAD:'رئیس ناحیه'}[r]||r;}
+function renderUsers(){const d=state.data;if(!d)return;const q=(document.getElementById('userSearch')?.value||'').trim().toLowerCase(),rf=document.getElementById('roleFilter')?.value||'ALL';let arr=(d.users||[]).filter(u=>{if(rf!=='ALL'&&u.role!==rf)return false;const hay=[u.fullName,u.username,u.roleFa,u.role,u.regionalManagerName,u.executiveName].join(' ').toLowerCase();return !q||hay.includes(q);});usersCount.textContent=`${arr.length} کاربر از ${d.users.length}`;usersBody.innerHTML=arr.map(u=>{const locked=u.lockedUntil&&new Date(u.lockedUntil)>new Date();return `<tr><td><strong>${esc(u.fullName)}</strong><br><span style="color:var(--muted)">${esc(u.username)} · ${esc(u.userId)}</span></td><td>${esc(roleFa(u.role))}</td><td>${u.active?'<span class="badge green">فعال</span>':'<span class="badge red">غیرفعال</span>'}</td><td><span class="badge ${u.activeSessions?'blue':'gray'}">${u.activeSessions} Session</span></td><td>${fmtDate(u.lastLogin)}</td><td>${locked?'<span class="badge amber">قفل تا '+fmtDate(u.lockedUntil)+'</span>':'—'}</td><td><div class="actions"><button class="btn ${u.active?'danger':'green'}" onclick="userActive('${esc(u.userId)}',${!u.active})">${u.active?'غیرفعال':'فعال'}</button><button class="btn ghost" onclick="userCommand('${esc(u.userId)}','FORCE_LOGOUT')" ${u.activeSessions?'':'disabled'}>خروج اجباری</button><button class="btn ghost" onclick="userCommand('${esc(u.userId)}','UNLOCK')" ${locked||u.failedAttempts?'':'disabled'}>بازکردن قفل</button></div></td></tr>`;}).join('')||'<tr><td colspan="7">کاربری پیدا نشد.</td></tr>';}
+async function userActive(id,active){if(!confirm(active?'این کاربر فعال شود؟':'این کاربر غیرفعال و Sessionهایش بسته شود؟'))return;await userApi({userId:id,command:'SET_ACTIVE',active:String(active)});}async function userCommand(id,command){if(command==='FORCE_LOGOUT'&&!confirm('تمام Sessionهای فعال این کاربر بسته شود؟'))return;await userApi({userId:id,command});}async function userApi(p){window.DMAdminFast?.markDirty?.();loading(true,'در حال اعمال تغییر کاربر...');try{const r=await DMAuth.apiPost('adminUserCommand',p,30000);if(!r.success)throw new Error(r.message);toast(r.message,'success');await loadAll();}catch(e){toast(e.message,'error');}finally{loading(false);}}
+function renderSettings(){const d=state.data;if(!d)return;const groups={};(d.settings||[]).forEach(s=>(groups[s.group]||(groups[s.group]=[])).push(s));let html='';Object.keys(groups).forEach(g=>{html+=`<div class="group-title">${esc(g)}</div>`;groups[g].forEach(s=>{html+=`<div class="setting"><label>${esc(s.key)}</label><small>${esc(s.description)}</small><input type="number" step="any" data-setting="${esc(s.key)}" min="${s.min}" max="${s.max}" value="${esc(s.value)}"><div style="font-size:.6rem;color:var(--muted);margin-top:5px">محدوده: ${s.min} تا ${s.max}</div></div>`;});});settingsGrid.innerHTML=html;}
+async function saveSettings(){window.DMAdminFast?.markDirty?.();const obj={};document.querySelectorAll('[data-setting]').forEach(i=>obj[i.dataset.setting]=Number(i.value));if(!confirm('تنظیمات جدید ذخیره شود؟ تغییرات بلافاصله روی رفتار سامانه اثر می‌گذارند.'))return;loading(true,'در حال ذخیره تنظیمات...');try{const r=await DMAuth.apiPost('adminUpdateSettings',{settingsJson:JSON.stringify(obj)},30000);if(!r.success)throw new Error(r.message);toast(r.message,'success');await loadAll();}catch(e){toast(e.message,'error');}finally{loading(false);}}
+function gpsStatusFa(s){return {OK:'OK',REVIEW_NEARBY:'نیازمند بازبینی',REVIEW_CRITICAL:'بحرانی'}[s]||s;}
+function renderGps(){const d=state.data;if(!d)return;const q=(document.getElementById('gpsSearch')?.value||'').trim().toLowerCase();const arr=(d.gpsStores||[]).filter(s=>!q||[s.storeCode,s.storeName,s.regionalManagerName,s.areaHeadName].join(' ').toLowerCase().includes(q));gpsCount.textContent=`${arr.length} فروشگاه نیازمند بررسی`;gpsGrid.innerHTML=arr.map(s=>`<div class="gps-item"><h4>${esc(s.storeCode)} · ${esc(s.storeName)}</h4><p>${esc(s.regionalManagerName)} ← ${esc(s.areaHeadName)}</p><div class="gps-meta"><span class="badge ${s.locationStatus==='REVIEW_CRITICAL'?'red':'amber'}">${esc(gpsStatusFa(s.locationStatus))}</span>${s.invalid?'<span class="badge red">مختصات نامعتبر</span>':''}<span class="badge gray">Lat: ${esc(s.lat)}</span><span class="badge gray">Lng: ${esc(s.lng)}</span></div><button class="btn ghost" onclick="openGps('${esc(s.storeCode)}')">ویرایش مختصات</button></div>`).join('')||'<div style="padding:20px;color:var(--muted)">موردی برای بررسی وجود ندارد.</div>';}
+function openGps(code){const s=(state.data.gpsStores||[]).find(x=>x.storeCode===code);if(!s)return;state.editStore=s;gpsModalName.textContent=s.storeCode+' · '+s.storeName;editLat.value=s.lat;editLng.value=s.lng;editStatus.value=s.locationStatus||'REVIEW_CRITICAL';gpsModal.classList.remove('hidden');}function closeGpsModal(){gpsModal.classList.add('hidden');state.editStore=null;}
+async function saveGpsStore(){window.DMAdminFast?.markDirty?.();const s=state.editStore;if(!s)return;loading(true,'در حال ذخیره مختصات...');try{const r=await DMAuth.apiPost('adminUpdateStoreLocation',{storeCode:s.storeCode,lat:editLat.value,lng:editLng.value,locationStatus:editStatus.value},30000);if(!r.success)throw new Error(r.message);toast(r.message,'success');closeGpsModal();await loadAll();}catch(e){toast(e.message,'error');}finally{loading(false);}}
+function renderErrors(){const d=state.data;if(!d)return;const arr=d.errors||[];errorsCount.textContent=`${arr.length} خطای اخیر`;errorsBody.innerHTML=arr.map(e=>`<tr><td>${fmtDate(e.occurredAt)}</td><td><span class="badge gray">${esc(e.action||'—')}</span></td><td><strong>${esc(e.message)}</strong></td><td>${esc(e.requestId||'—')}</td><td title="${esc(e.details)}" style="max-width:320px;overflow:hidden;text-overflow:ellipsis">${esc(e.details||'—')}</td></tr>`).join('')||'<tr><td colspan="5"><span class="badge green">خطای ثبت‌شده‌ای وجود ندارد</span></td></tr>';}
+async function maintenance(command){window.DMAdminFast?.markDirty?.();if(!confirm('این عملیات نگهداری اجرا شود؟'))return;loading(true,'در حال اجرای عملیات نگهداری...');try{const r=await DMAuth.apiPost('adminMaintenance',{command},45000);if(!r.success)throw new Error(r.message);toast(r.message,'success');await loadAll();}catch(e){toast(e.message,'error');}finally{loading(false);}}
+window.DMZeroCacheV2?.installSmartRefreshButton?.();
+(function scheduleAdminHousekeeping(){
+  const run=()=>Promise.resolve(window.DMZeroCacheV2?.prepareForApp?.()).catch(()=>{});
+  if('requestIdleCallback' in window)setTimeout(()=>requestIdleCallback(run,{timeout:2500}),5000);
+  else setTimeout(run,6500);
+})();
 init().catch(e=>{loading(false);toast(e.message||'خطای غیرمنتظره','error');});
 </script>
 </body>
