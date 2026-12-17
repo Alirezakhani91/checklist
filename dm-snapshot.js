@@ -3,7 +3,7 @@
 
   const VERSION = 'SNAPSHOT-PROD-01';
   const PREFIX = 'dmSnapshot:prod:v1:areahead:';
-  const MAX_AGE_MS = 18 * 60 * 60 * 1000;
+  const MAX_AGE_MS = 42 * 60 * 60 * 1000;
 
   const WRITE_ACTIONS = new Set([
     'saveWeekRoutes','setRoutePlanningMode','setAreaHeadDayStatus','setAreaHeadLeave',
@@ -53,10 +53,21 @@
       if(!Number.isFinite(age) || age<0 || age>MAX_AGE_MS){
         localStorage.removeItem(key(uid)); return null;
       }
-      if(String(x.day||'')!==tehranDay()){
-        localStorage.removeItem(key(uid)); return null;
-      }
-      return {data:x.data, ageMs:age, savedAt:Number(x.t||0), dirty:!!x.dirty};
+      const currentDay=tehranDay();
+      const snapshotDay=String(x.day||'');
+      const crossDay=snapshotDay!==currentDay;
+      // IMPORTANT:
+      // Do not delete yesterday's last-known-good snapshot at the day boundary.
+      // It may be used only as a read-only first paint while today's truth is fetched.
+      return {
+        data:x.data,
+        ageMs:age,
+        savedAt:Number(x.t||0),
+        dirty:!!x.dirty,
+        crossDay:crossDay,
+        snapshotDay:snapshotDay,
+        currentDay:currentDay
+      };
     }catch(_){ return null; }
   }
 
