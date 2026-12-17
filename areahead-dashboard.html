@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b5001d">
 <!-- Daily Market Area Head Dashboard V26 Checklist Operational Update + V25.2 GPS -->
+<!-- ZERO-WAIT NATIONAL HOTFIX 01: cross-day LKG + request governor + single-flight -->
 <title>رئیس ناحیه | چک لیست دیلی مارکت</title>
 
 <style>
@@ -940,6 +941,33 @@ button{cursor:pointer}
   border:1px solid #f0dfad;
 }
 
+
+/* Zero-Wait National Hotfix 01: stale/cold truth guard */
+#dm-truth-guard{
+  position:fixed;right:14px;left:14px;top:12px;z-index:999997;
+  display:none;align-items:center;justify-content:center;gap:8px;
+  padding:10px 14px;border-radius:16px;
+  background:rgba(20,25,34,.94);color:#fff;
+  box-shadow:0 10px 32px rgba(17,24,39,.20);
+  font-size:.69rem;font-weight:800;backdrop-filter:blur(10px);
+}
+#dm-truth-guard.show{display:flex}
+#dm-truth-guard .dot{
+  width:8px;height:8px;border-radius:50%;background:#ff3858;
+  box-shadow:0 0 0 5px rgba(255,56,88,.12)
+}
+body.dm-truth-pending .content button,
+body.dm-truth-pending .content input,
+body.dm-truth-pending .content select,
+body.dm-truth-pending .content textarea{
+  pointer-events:none!important;
+  opacity:.58!important;
+}
+body.dm-truth-pending .content{cursor:progress}
+@media(max-width:700px){
+  #dm-truth-guard{top:8px;right:8px;left:8px;font-size:.61rem;padding:9px 11px}
+}
+
 </style>
 
 <style id="dm-firstpaint-style">
@@ -1000,6 +1028,7 @@ button{cursor:pointer}
 </head>
 
 <body>
+<div id="dm-truth-guard"><span class="dot"></span><span id="dm-truth-guard-text">در حال همگام‌سازی برنامه امروز…</span></div>
 <div class="loading" id="loading">
   <div class="loading-card"><div class="spinner"></div><strong id="loadingText">در حال دریافت برنامه امروز...</strong></div>
 </div>
@@ -1270,6 +1299,65 @@ function applyAreaHeadBootstrap(res, meta={}){
   return true;
 }
 
+
+let __dmBootstrapPromise=null;
+let __dmRecoveryTimer=null;
+let __dmRecoveryAttempt=0;
+
+function userSpreadDelay_(maxMs=7000){
+  const uid=String(state.user?.userId||window.DMAuth?.getUser?.()?.userId||'');
+  let h=2166136261;
+  for(let i=0;i<uid.length;i++){
+    h^=uid.charCodeAt(i);
+    h=Math.imul(h,16777619);
+  }
+  return Math.abs(h>>>0)%Math.max(1,maxMs);
+}
+
+function setTruthPending_(on,text){
+  document.body.classList.toggle('dm-truth-pending',!!on);
+  const el=document.getElementById('dm-truth-guard');
+  const txt=document.getElementById('dm-truth-guard-text');
+  if(txt&&text)txt.textContent=text;
+  if(el)el.classList.toggle('show',!!on);
+  window.__dmTruthPending=!!on;
+}
+
+function isAuthFailure_(resOrErr){
+  const code=String(resOrErr?.code||'').toUpperCase();
+  const msg=String(resOrErr?.message||resOrErr||'').toUpperCase();
+  return /SESSION|AUTH|TOKEN|USER_INACTIVE|UNAUTHORIZED/.test(code+' '+msg);
+}
+
+function handleAuthFailure_(){
+  try{window.DMPassportV4?.clear?.();}catch(_){}
+  try{DMAuth.clearAuth();}catch(_){}
+  location.replace('index.html');
+}
+
+function scheduleRecoveryRetry_(){
+  if(__dmRecoveryTimer||!state.user)return;
+  __dmRecoveryAttempt=Math.min(__dmRecoveryAttempt+1,5);
+  const base=[5000,9000,16000,28000,45000][__dmRecoveryAttempt-1]||45000;
+  const spread=userSpreadDelay_(3500);
+  __dmRecoveryTimer=setTimeout(async()=>{
+    __dmRecoveryTimer=null;
+    if(!navigator.onLine){
+      scheduleRecoveryRetry_();
+      return;
+    }
+    try{await loadData(true,true);}catch(_){}
+  },base+spread);
+}
+
+window.addEventListener('online',()=>{
+  if(window.__dmTruthPending){
+    clearTimeout(__dmRecoveryTimer);
+    __dmRecoveryTimer=null;
+    setTimeout(()=>loadData(true,true),300+userSpreadDelay_(1800));
+  }
+});
+
 function hydrateAreaHeadSnapshot(){
   try{
     const hit=window.DMSnapshotV4?.read?.(state.user?.userId);
@@ -1277,12 +1365,19 @@ function hydrateAreaHeadSnapshot(){
       window.__dmZwSnapshot = hit;
       applyAreaHeadBootstrap(hit.data,{source:'snapshot',persist:false});
       setLoading(false);
+
       const mins=Math.max(0,Math.floor((hit.ageMs||0)/60000));
-      window.DMSnapshotV4?.status?.(
-        hit.dirty ? '⚡ نمایش فوری • همگام‌سازی تغییرات…' :
-        (mins<1?'⚡ نمایش فوری':'⚡ نمایش فوری • '+mins+' دقیقه قبل'),
-        false
-      );
+      if(hit.crossDay){
+        setTruthPending_(true,'نمایش آخرین وضعیت ذخیره‌شده • در حال دریافت برنامه امروز…');
+        window.DMSnapshotV4?.status?.('⚡ ورود فوری • برنامه امروز در حال همگام‌سازی',false);
+      }else{
+        setTruthPending_(false);
+        window.DMSnapshotV4?.status?.(
+          hit.dirty ? '⚡ نمایش فوری • همگام‌سازی تغییرات…' :
+          (mins<1?'⚡ نمایش فوری':'⚡ نمایش فوری • '+mins+' دقیقه قبل'),
+          false
+        );
+      }
       return true;
     }
   }catch(_){}
@@ -1311,60 +1406,25 @@ function paintUser_(u){
   document.getElementById('topUserText').textContent=(u.fullName||'رئیس ناحیه')+' · '+(u.regionalManagerName||'');
 }
 
-async function validateSessionBackground_(){
-  try{
-    const auth=await DMAuth.validateSession('AREA_HEAD');
-    if(!auth?.ok){
-      window.DMPassportV4?.clear?.();
-      DMAuth.clearAuth();
-      location.replace('index.html');
-      return false;
-    }
-    paintUser_(auth.user);
-    window.DMPassportV4?.mark?.(auth);
-    return true;
-  }catch(e){
-    console.warn('[ZeroWait V4 validate background]',e);
-    return false;
-  }
-}
-
-async function syncVisitStateFast_(){
-  try{
-    const r=await DMAuth.apiPost('areaHeadVisitState',{},15000);
-    if(!r?.success||!state.data)return;
-    const before=String(state.data?.openVisit?.visitId||'')+'|'+String(state.data?.openVisit?.visitStatus||'');
-    const after=String(r?.openVisit?.visitId||'')+'|'+String(r?.openVisit?.visitStatus||'');
-    if(before!==after){
-      state.data.openVisit=r.openVisit||null;
-      renderActive();
-      schedulePendingPoll();
-      // A real operational state change deserves a fresh background bootstrap.
-      setTimeout(()=>loadData(true,true),50);
-    }
-  }catch(e){
-    console.warn('[ZeroWait V4 visit heartbeat]',e);
-  }
-}
-
 function scheduleTruthSync_(){
-  const hit=window.__dmZwSnapshot;
+  const hit=window.__dmZwSnapshot||null;
   const age=Number(hit?.ageMs||Infinity);
   const dirty=!!hit?.dirty;
+  const crossDay=!!hit?.crossDay;
 
-  // Lightweight operational truth first.
-  setTimeout(syncVisitStateFast_,250);
+  // One and only one initial server truth request.
+  // Cross-day refreshes are deliberately spread across users to prevent a national thundering herd.
+  const delay=
+    crossDay ? (350+userSpreadDelay_(7000)) :
+    dirty ? 350 :
+    age < 60*1000 ? 15000 :
+    age < 5*60*1000 ? 5000 :
+    1200;
 
-  // Full truth sync is never blocking.
-  const run=()=>loadData(true,dirty);
-  const delay =
-    dirty ? 250 :
-    age < 60*1000 ? 12000 :
-    age < 5*60*1000 ? 3500 :
-    500;
+  const run=()=>loadData(true,dirty||crossDay);
 
   if('requestIdleCallback' in window){
-    setTimeout(()=>requestIdleCallback(run,{timeout:2500}),delay);
+    setTimeout(()=>requestIdleCallback(run,{timeout:2200}),delay);
   }else{
     setTimeout(run,delay);
   }
@@ -1372,72 +1432,101 @@ function scheduleTruthSync_(){
 
 async function init(){
   const localUser=window.DMAuth?.getUser?.()||null;
-  const passport=window.DMPassportV4?.read?.('AREA_HEAD');
 
-  // ZERO-WAIT path: local identity + same-day snapshot => paint before any network call.
-  if(localUser && String(localUser.role||'')==='AREA_HEAD'){
-    paintUser_(localUser);
-    window.DMSnapshotV4?.installWriteInvalidation?.();
-
-    const instant=hydrateAreaHeadSnapshot() || hydrateAreaHeadInstant();
-    if(instant){
-      // Network can no longer block first paint.
-      setLoading(false);
-      scheduleTruthSync_();
-
-      // Passport valid: validation is deliberately deferred.
-      setTimeout(validateSessionBackground_, passport ? 1800 : 80);
-      return;
-    }
-  }
-
-  // First device/day: use conventional safe path once.
-  const auth=await DMAuth.validateSession('AREA_HEAD');
-  if(!auth.ok){
-    window.DMPassportV4?.clear?.();
-    DMAuth.clearAuth();
+  if(!localUser || String(localUser.role||'')!=='AREA_HEAD'){
     location.replace('index.html');
     return;
   }
-  paintUser_(auth.user);
-  window.DMPassportV4?.mark?.(auth);
+
+  paintUser_(localUser);
   window.DMSnapshotV4?.installWriteInvalidation?.();
 
-  const instant=hydrateAreaHeadInstant();
-  await loadData(instant,false);
+  const snapshot=hydrateAreaHeadSnapshot();
+  const instant=snapshot?true:hydrateAreaHeadInstant();
+
+  if(instant){
+    setLoading(false);
+    scheduleTruthSync_();
+    return;
+  }
+
+  // No snapshot on this device: never keep the user behind a full-screen loader.
+  // Show the app shell immediately, keep operational controls read-only,
+  // and spread first-day cold loads across users.
+  setLoading(false);
+  setTruthPending_(true,'در حال دریافت برنامه امروز…');
+  window.DMSnapshotV4?.status?.('در حال آماده‌سازی اولین ورود امروز',false);
+
+  const delay=250+userSpreadDelay_(4500);
+  await new Promise(r=>setTimeout(r,delay));
+  await loadData(true,false);
 }
 
 async function loadData(silent=false,forceFresh=false){
-  let loadingTimer=null;
+  if(__dmBootstrapPromise)return __dmBootstrapPromise;
 
-  if(!silent){
-    loadingTimer=setTimeout(()=>setLoading(true,'در حال دریافت برنامه امروز...'),220);
-  }
+  __dmBootstrapPromise=(async()=>{
+    let loadingTimer=null;
 
-  try{
-    const params=forceFresh?{forceFresh:'true'}:{};
-    const started=performance.now();
-    const res=await DMAuth.apiPost('areaHeadBootstrap',params,40000);
-    if(!res.success)throw new Error(res.message||'دریافت برنامه ناموفق بود.');
-
-    applyAreaHeadBootstrap(res,{source:'network'});
-    const ms=Math.round(performance.now()-started);
-
-    if(silent){
-      window.DMSnapshotV4?.status?.(`✓ اطلاعات تازه شد • ${ms}ms`,true);
+    // Full-screen loading is only allowed when explicitly requested AND no shell is visible.
+    if(!silent && !state.data){
+      loadingTimer=setTimeout(()=>setLoading(true,'در حال دریافت برنامه امروز...'),900);
     }
-  }catch(e){
-    // If a valid snapshot is already on screen, don't replace the experience with a blocking failure.
-    if(state.data){
-      window.DMSnapshotV4?.status?.('نسخه ذخیره‌شده نمایش داده می‌شود',false);
-      console.warn('[Snapshot V3 background refresh]',e);
-    }else{
-      toast(e.message||'خطا در دریافت اطلاعات','error');
+
+    try{
+      const params=forceFresh?{forceFresh:'true'}:{};
+      const started=performance.now();
+      const res=await DMAuth.apiPost('areaHeadBootstrap',params,40000);
+
+      if(!res?.success){
+        if(isAuthFailure_(res)){
+          handleAuthFailure_();
+          return null;
+        }
+        throw Object.assign(new Error(res?.message||'دریافت برنامه ناموفق بود.'),{code:res?.code||''});
+      }
+
+      applyAreaHeadBootstrap(res,{source:'network'});
+      setTruthPending_(false);
+      __dmRecoveryAttempt=0;
+      if(__dmRecoveryTimer){
+        clearTimeout(__dmRecoveryTimer);
+        __dmRecoveryTimer=null;
+      }
+
+      const ms=Math.round(performance.now()-started);
+      window.DMPassportV4?.mark?.({
+        user:res.user||state.user,
+        expiresAt:localStorage.getItem('dmSessionExpiresAt')||''
+      });
+      window.DMSnapshotV4?.status?.(`✓ اطلاعات امروز تازه شد • ${ms}ms`,true);
+      return res;
+    }catch(e){
+      if(isAuthFailure_(e)){
+        handleAuthFailure_();
+        return null;
+      }
+
+      // Never trap the country behind a modal. Keep last-known-good view and self-heal.
+      setLoading(false);
+      if(state.data){
+        setTruthPending_(true,'ارتباط با سرور کند است • آخرین وضعیت نمایش داده شده و تلاش مجدد خودکار است');
+        window.DMSnapshotV4?.status?.('سرور شلوغ است • تلاش مجدد خودکار',false);
+      }else{
+        setTruthPending_(true,'ارتباط با سرور کند است • تلاش مجدد خودکار…');
+        toast('سامانه در حال بازیابی ارتباط است؛ نیاز به Refresh یا پاک‌کردن Cache نیست.','');
+      }
+      console.warn('[ZeroWait National Hotfix bootstrap]',e);
+      scheduleRecoveryRetry_();
+      return null;
+    }finally{
+      if(loadingTimer)clearTimeout(loadingTimer);
+      if(!silent)setLoading(false);
+      __dmBootstrapPromise=null;
     }
-  } finally{
-    if(loadingTimer)clearTimeout(loadingTimer);
-    if(!silent)setLoading(false);
-  }
+  })();
+
+  return __dmBootstrapPromise;
 }
 
 function renderAll(){
@@ -2317,7 +2406,12 @@ async function reloadData(){await loadData(false,true);}
 
 
 DMInstant.on('areaHeadBootstrap',(res)=>{
-  applyAreaHeadBootstrap(res);
+  if(!res||!res.success)return;
+  // Only accept data that represents today's authoritative server date.
+  const today=window.DMSnapshotV4?.day?.();
+  if(res.serverDateIso && today && String(res.serverDateIso)!==String(today))return;
+  applyAreaHeadBootstrap(res,{source:'network'});
+  setTruthPending_(false);
 });
 
 window.DMZeroCacheV2?.installSmartRefreshButton?.();
@@ -2326,9 +2420,9 @@ window.DMZeroCacheV2?.installSmartRefreshButton?.();
 (function scheduleZeroWaitHousekeeping(){
   const run=()=>Promise.resolve(window.DMZeroCacheV2?.prepareForApp?.()).catch(()=>{});
   if('requestIdleCallback' in window) {
-    setTimeout(()=>requestIdleCallback(run,{timeout:2500}),4500);
+    setTimeout(()=>requestIdleCallback(run,{timeout:2500}),15000);
   } else {
-    setTimeout(run,6000);
+    setTimeout(run,18000);
   }
 })();
 
