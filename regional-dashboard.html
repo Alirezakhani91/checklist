@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b4001b">
 <!-- Daily Market Regional Dashboard V32.1 Opening Name-Only + V32 Day Status + V29 Performance Excel Export + V27 TURBO -->
+<!-- REGIONAL MANAGER SINGLE-LANE HOTFIX: no fan-out prewarm -->
 <title>مدیر منطقه | چک لیست دیلی مارکت</title>
 <!-- V51 ROUTE INSTANT: predictive Area Head warmup + smart session snapshots + non-blocking safe save -->
 <style>
@@ -250,6 +251,11 @@ button,input,select{font:inherit} button{cursor:pointer}.hidden{display:none!imp
 <link rel="dns-prefetch" href="//script.google.com">
 </head>
 <body>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  try{document.getElementById('loadingScreen')?.classList.add('hidden');}catch(_){}
+});
+</script>
 <div class="loading-screen" id="loadingScreen"><div class="loader-card"><div class="spinner"></div><strong>در حال دریافت اطلاعات منطقه...</strong></div></div>
 <div class="app">
   <aside class="sidebar">
@@ -669,9 +675,9 @@ button,input,select{font:inherit} button{cursor:pointer}.hidden{display:none!imp
 <div class="toast-wrap" id="toastWrap"></div>
 <script src="app-config.js"></script>
 <script src="auth-client.js"></script>
-<script src="dm-passport.js?v=2026.12.16-ZW-MANAGERS-01"></script>
-<script src="dm-boot.js?v=2026.12.16-ZW-MANAGERS-01"></script>
-<script src="dm-regional-snapshot.js?v=2026.12.16-ZW-MANAGERS-01"></script>
+<script src="dm-passport.js?v=2026.12.19-RM-SINGLE-LANE-01"></script>
+<script src="dm-boot.js?v=2026.12.19-RM-SINGLE-LANE-01"></script>
+<script src="dm-regional-snapshot.js?v=2026.12.19-RM-SINGLE-LANE-01"></script>
 
 <script id="dm-firstpaint-script">
 (function(){
@@ -832,18 +838,11 @@ function routeSnapshotFromCurrentState(){
   };
 }
 function scheduleRouteWarmup(){
-  const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-  if(conn&&(conn.saveData||/2g/.test(String(conn.effectiveType||''))))return;
-  const generation=++state.routeWarmGeneration,week=String(state.weekStartIso||'');
-  const ids=(state.areaHeads||[]).map(x=>String(x.userId||'').trim()).filter(Boolean).filter(id=>id!==String(state.areaHeadId||'').trim());
-  ids.forEach((id,index)=>{
-    const delay=120+Math.min(index,8)*180+Math.max(0,index-8)*450;
-    setTimeout(()=>{
-      if(generation!==state.routeWarmGeneration||week!==String(state.weekStartIso||''))return;
-      if(routeSnapshotGet(id,week,ROUTE_SNAPSHOT_FRESH_MS))return;
-      try{window.DMInstant?.prefetch?.('regionalBootstrap',{weekStartIso:week,areaHeadUserId:id},35000);}catch(_){}
-    },delay);
-  });
+  // RM SINGLE-LANE HOTFIX:
+  // Do not prefetch every Area Head. On real regional accounts this creates
+  // a burst of regionalBootstrap requests and competes with the dashboard itself.
+  state.routeWarmGeneration++;
+  return;
 }
 async function refreshRouteSnapshotInBackground(areaHeadId,weekStartIso=state.weekStartIso){
   const id=String(areaHeadId||'').trim(),week=String(weekStartIso||'');if(!id||!week)return;
@@ -948,21 +947,23 @@ function scheduleRegionalTruthSync_(){
   const age=Number(hit?.ageMs||Infinity);
   const dirty=!!hit?.dirty;
 
-  const run=()=>loadBootstrap('',true,dirty);
+  // One primary regionalBootstrap only. Secondary reads wait until the main sync is done.
+  const run=async()=>{
+    await loadBootstrap('',true,dirty);
+    setTimeout(()=>loadApprovalBadge(),1800);
+  };
+
   const delay=
-    dirty?300:
-    age<60*1000?10000:
-    age<5*60*1000?3000:
-    500;
+    dirty?700:
+    age<60*1000?12000:
+    age<5*60*1000?4500:
+    1200;
 
   if('requestIdleCallback' in window){
-    setTimeout(()=>requestIdleCallback(run,{timeout:2500}),delay);
+    setTimeout(()=>requestIdleCallback(run,{timeout:3000}),delay);
   }else{
     setTimeout(run,delay);
   }
-
-  // GPS badge stays non-blocking.
-  setTimeout(()=>loadApprovalBadge(),500);
 }
 
 async function init(){
@@ -980,9 +981,8 @@ async function init(){
 
     if(instant){
       setLoading(false);
-      scheduleRouteWarmup();
       scheduleRegionalTruthSync_();
-      setTimeout(validateRegionalSessionBackground_,passport?1800:80);
+      setTimeout(validateRegionalSessionBackground_,passport?12000:7000);
       return;
     }
   }
@@ -1000,9 +1000,14 @@ async function init(){
   window.DMRegionalSnapshot?.installWriteInvalidation?.();
 
   const instant=hydrateRegionalInstant();
-  await loadBootstrap('',instant,false);
-  scheduleRouteWarmup();
-  loadApprovalBadge();
+  setLoading(false);
+  if(instant){
+    scheduleRegionalTruthSync_();
+  }else{
+    window.DMRegionalSnapshot?.status?.('در حال دریافت اطلاعات منطقه…',false);
+    await loadBootstrap('',true,false);
+    setTimeout(()=>loadApprovalBadge(),1800);
+  }
 }
 
 async function loadBootstrap(areaHeadId,silent=false,forceFresh=false){
@@ -1026,7 +1031,6 @@ async function loadBootstrap(areaHeadId,silent=false,forceFresh=false){
     // Never let a background refresh overwrite unsaved Route edits.
     if(state.dirty&&!forceFresh&&requestedId===String(state.areaHeadId||'').trim())return;
     if(!applyRegionalBootstrap(res,requestedId))throw new Error('اطلاعات رئیس ناحیه انتخاب‌شده با پاسخ سرور همخوانی ندارد. صفحه را بروزرسانی کنید.');
-    scheduleRouteWarmup();
   }catch(e){toast(e.message||'خطا در دریافت اطلاعات','error');}
   finally{
     if(loadingTimer)clearTimeout(loadingTimer);
