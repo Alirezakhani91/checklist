@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b4001b">
 <!-- Daily Market Regional Dashboard V32.1 Opening Name-Only + V32 Day Status + V29 Performance Excel Export + V27 TURBO -->
-<!-- REGIONAL MANAGER SINGLE-LANE HOTFIX: no fan-out prewarm -->
+<!-- REGIONAL MANAGER WRITE-PRIORITY HOTFIX: save is VIP, safe idempotent retry -->
 <title>مدیر منطقه | چک لیست دیلی مارکت</title>
 <!-- V51 ROUTE INSTANT: predictive Area Head warmup + smart session snapshots + non-blocking safe save -->
 <style>
@@ -845,6 +845,7 @@ function scheduleRouteWarmup(){
   return;
 }
 async function refreshRouteSnapshotInBackground(areaHeadId,weekStartIso=state.weekStartIso){
+  if(state.routeSaving)return;
   const id=String(areaHeadId||'').trim(),week=String(weekStartIso||'');if(!id||!week)return;
   try{
     const res=await DMAuth.apiPost('regionalBootstrap',{weekStartIso:week,areaHeadUserId:id},35000);
@@ -925,6 +926,10 @@ function hydrateRegionalPersistent_(){
 }
 
 async function validateRegionalSessionBackground_(){
+  if(state.routeSaving){
+    setTimeout(validateRegionalSessionBackground_,5000);
+    return true;
+  }
   try{
     const auth=await DMAuth.validateSession('REGIONAL_MANAGER');
     if(!auth?.ok){
@@ -949,8 +954,12 @@ function scheduleRegionalTruthSync_(){
 
   // One primary regionalBootstrap only. Secondary reads wait until the main sync is done.
   const run=async()=>{
+    if(state.routeSaving){
+      setTimeout(run,3500);
+      return;
+    }
     await loadBootstrap('',true,dirty);
-    setTimeout(()=>loadApprovalBadge(),1800);
+    if(!state.routeSaving)setTimeout(()=>loadApprovalBadge(),1800);
   };
 
   const delay=
@@ -1011,6 +1020,7 @@ async function init(){
 }
 
 async function loadBootstrap(areaHeadId,silent=false,forceFresh=false){
+  if(state.routeSaving&&silent)return null;
   const requestedId=String(areaHeadId||state.areaHeadId||'').trim();
   const seq=++state.bootstrapSeq;
   let servedSnapshot=false,loadingTimer=null;
@@ -1405,46 +1415,161 @@ async function suggestRoutes(){
 
 async function saveWeek(){
   if(!state.areaHeadId||state.routeSaving)return;
-  if(!managerCanEditRoutes()){toast('برای ویرایش Route ابتدا مسیر‌بندی را به مدیر منطقه برگردانید.','error');return;}
+  if(!managerCanEditRoutes()){
+    toast('برای ویرایش Route ابتدا مسیر‌بندی را به مدیر منطقه برگردانید.','error');
+    return;
+  }
 
   const plan=routeCurrentPlan();
-  const max=Number(state.settings.smartMaxStops||6),heavy=plan.filter((x,i)=>!dayIsUnavailable(state.days[i])&&x.storeCodes.length>max).length;
+  const max=Number(state.settings.smartMaxStops||6);
+  const heavy=plan.filter((x,i)=>!dayIsUnavailable(state.days[i])&&x.storeCodes.length>max).length;
+
   if(heavy&&!confirm(`در ${heavy} روز بیش از سقف پیشنهادی ${max} فروشگاه وجود دارد. زمان و فاصله را بررسی کن. با همین برنامه ثبت شود؟`))return;
   if((state.smartSuggestion?.capacityConflicts||[]).length&&!confirm('Smart Route تعارض ظرفیت/SLA گزارش کرده است. اگر این موارد را دستی تعیین تکلیف نکرده‌ای ممکن است پوشش کامل نباشد. با برنامه فعلی ثبت شود؟'))return;
 
   const savedArea=String(state.areaHeadId||'').trim();
   const savedWeek=String(state.weekStartIso||'');
-  const savedSource=state.sourceType;
+  const savedSource=String(state.sourceType||'MANUAL');
   const savedPlanJson=routePlanSignature(plan);
   const saveSeq=++state.routeSaveSeq;
   const btn=document.getElementById('saveBtn');
 
-  state.routeSaving=true;renderSaveState();
-  if(btn){btn.disabled=true;btn.dataset.oldText=btn.textContent;btn.textContent='در حال ثبت امن…';}
-  window.DMInstant?.status?.('ثبت برنامه در پس‌زمینه');
+  // WRITE PRIORITY:
+  // invalidate any pending visual bootstrap result and stop speculative work.
+  state.routeSaving=true;
+  state.bootstrapSeq++;
+  state.routeWarmGeneration++;
+  renderSaveState();
+
+  if(btn){
+    btn.disabled=true;
+    btn.dataset.oldText=btn.textContent;
+    btn.textContent='در حال ثبت…';
+  }
+
+  setLoading(true,'در حال ثبت برنامه هفتگی...');
+  window.DMInstant?.status?.('اولویت با ثبت برنامه');
+
+  const requestId='RMROUTE-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+  const payload={
+    areaHeadUserId:savedArea,
+    weekStartIso:savedWeek,
+    sourceType:savedSource,
+    planJson:savedPlanJson,
+    requestId:requestId
+  };
+
+  function permanentSaveFailure(res){
+    const code=String(res?.code||'').toUpperCase();
+    const msg=String(res?.message||'');
+    return (
+      code==='ROUTING_DELEGATED' ||
+      code==='INVALID_PLAN' ||
+      code==='INVALID_PLAN_WEEK' ||
+      code==='SELF_ROUTING_NOT_ALLOWED' ||
+      /متعلق به این رئیس ناحیه نیست/.test(msg) ||
+      /مسیر‌بندی این رئیس ناحیه به خودش واگذار شده/.test(msg)
+    );
+  }
+
+  async function sendSave(){
+    return await DMAuth.apiPost('saveWeekRoutes',payload,65000);
+  }
 
   try{
-    const res=await DMAuth.apiPost('saveWeekRoutes',{areaHeadUserId:savedArea,weekStartIso:savedWeek,sourceType:savedSource,planJson:savedPlanJson},50000);
-    if(!res.success)throw new Error(res.message||'ثبت برنامه ناموفق بود.');
+    let res;
+    let firstError=null;
 
-    const sameContext=String(state.areaHeadId||'').trim()===savedArea&&String(state.weekStartIso||'')===savedWeek;
-    const samePlan=sameContext&&routePlanSignature(routeCurrentPlan())===savedPlanJson;
+    try{
+      res=await sendSave();
+    }catch(e){
+      firstError=e;
+    }
+
+    // Retry once only for a transient transport/server/lock failure.
+    // Same requestId makes this idempotent on the backend.
+    if(
+      (!res && firstError) ||
+      (res && res.success===false && !permanentSaveFailure(res))
+    ){
+      window.DMInstant?.status?.('سرور شلوغ است • تلاش مجدد امن');
+      await new Promise(r=>setTimeout(r,1400));
+
+      try{
+        const retry=await sendSave();
+        if(retry)res=retry;
+      }catch(e2){
+        if(!firstError)firstError=e2;
+      }
+    }
+
+    if(!res){
+      throw firstError||new Error('پاسخی از سرور برای ثبت برنامه دریافت نشد.');
+    }
+
+    if(!res.success){
+      if(String(res.code||'').toUpperCase()==='ROUTING_DELEGATED'){
+        state.planningMode='AREA_HEAD';
+        const row=state.areaHeads.find(a=>String(a.userId||'').trim()===savedArea);
+        if(row)row.planningMode='AREA_HEAD';
+        renderAreaHeads();
+        renderPlanningMode();
+      }
+      const err=new Error(res.message||'ثبت برنامه ناموفق بود.');
+      err.code=res.code||'';
+      throw err;
+    }
+
+    const sameContext=
+      String(state.areaHeadId||'').trim()===savedArea &&
+      String(state.weekStartIso||'')===savedWeek;
+
+    const samePlan=
+      sameContext &&
+      routePlanSignature(routeCurrentPlan())===savedPlanJson;
+
     if(samePlan){
       state.dirty=false;
       routeSnapshotPut(routeSnapshotFromCurrentState(),savedArea,savedWeek);
     }
 
-    toast(samePlan?(res.message||'برنامه ثبت شد.'):'نسخه‌ای که روی آن کلیک کردی ثبت شد؛ تغییرات جدیدتر هنوز ذخیره نشده‌اند.','success');
-    window.DMInstant?.status?.('برنامه روی سرور ثبت شد',true,1100);
+    toast(
+      samePlan
+        ? (res.message||'برنامه هفتگی با موفقیت ثبت شد.')
+        : 'برنامه‌ای که روی دکمه ثبت کلیک کردی ذخیره شد؛ تغییرات جدیدتر هنوز ذخیره نشده‌اند.',
+      'success'
+    );
 
-    // Reconcile route ids/statuses silently. Never block the manager with a second bootstrap.
-    setTimeout(()=>refreshRouteSnapshotInBackground(savedArea,savedWeek),120);
+    window.DMInstant?.status?.('✓ برنامه روی سرور ثبت شد',true,1800);
+
+    // Reconcile only after the write lane is released.
+    setTimeout(()=>{
+      if(!state.routeSaving)refreshRouteSnapshotInBackground(savedArea,savedWeek);
+    },1800);
+
   }catch(e){
-    toast(e.message||'خطا در ثبت برنامه','error');
-    window.DMInstant?.status?.('ثبت انجام نشد');
+    const msg=String(e?.message||'خطا در ثبت برنامه');
+
+    // Keep unsaved edits intact. Do not silently reload/overwrite manager work.
+    toast(msg,'error');
+
+    // Make the REAL backend reason visible instead of generic "ثبت انجام نشد".
+    window.DMInstant?.status?.('ثبت نشد: '+msg,false,6000);
+
+    if(/متعلق به این رئیس ناحیه نیست/.test(msg)){
+      toast('اطلاعات تخصیص فروشگاه تغییر کرده است؛ تغییرات شما حذف نشده. ابتدا «لغو تغییرات» را بزن و Route را دوباره از سرور بگیر.','error');
+    }
   }finally{
     if(saveSeq===state.routeSaveSeq)state.routeSaving=false;
-    if(btn){btn.disabled=!managerCanEditRoutes();btn.textContent=btn.dataset.oldText||'ثبت برنامه هفته';delete btn.dataset.oldText;}
+
+    setLoading(false);
+
+    if(btn){
+      btn.disabled=!managerCanEditRoutes();
+      btn.textContent=btn.dataset.oldText||'ثبت برنامه هفته';
+      delete btn.dataset.oldText;
+    }
+
     renderSaveState();
   }
 }
@@ -1937,6 +2062,7 @@ async function reloadCurrentView(){
 }
 
 async function loadApprovalBadge(){
+  if(state.routeSaving)return;
   try{
     const r=await DMAuth.apiPost('regionalGpsCenter',{summaryOnly:true,approvalStatus:'PENDING',correctionStatus:'PENDING'},18000);
     if(r?.success){
