@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- 2026.12.19-ADMIN-RESTORE-02 -->
+<!-- 2026.12.19-ADMIN-RESTORE-03 -->
 <title>کنترل سنتر سامانه | دیلی مارکت</title>
 <style>
 @font-face{font-family:Vazir;src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2") format("woff2");font-display:swap;font-weight:400}
@@ -47,6 +47,22 @@
 @media(max-width:1200px){.kpi6{grid-template-columns:repeat(3,1fr)}.entity-grid{grid-template-columns:repeat(2,1fr)}.store-toolbar{grid-template-columns:1fr 1fr}.store-toolbar .search{grid-column:1/-1}.store-summary{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.kpi6{grid-template-columns:1fr 1fr}.national-score{grid-template-columns:1fr}.national-split{grid-template-columns:1fr}.entity-grid{grid-template-columns:1fr}.store-toolbar{grid-template-columns:1fr}.store-summary{grid-template-columns:1fr 1fr}.form-grid3{grid-template-columns:1fr}.import-summary{grid-template-columns:1fr 1fr}.mobile-nav{grid-template-columns:repeat(8,1fr)}.mobile-nav button{font-size:.52rem}}
 
+
+/* ADMIN RESTORE 03 — Regional Managers + Area Heads */
+.people-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.people-summary .stat{padding:14px}
+.people-toolbar{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:center;padding:14px 18px}
+.person-name strong{display:block}.person-name span{display:block;color:var(--muted);font-size:.62rem;margin-top:3px}
+.hierarchy-warn{display:inline-flex;align-items:center;gap:5px;color:#a71028;font-size:.62rem;font-weight:800;margin-top:5px}
+.credentials-box{border:1px solid #dfe4eb;background:#f8fafc;border-radius:14px;padding:14px;direction:ltr;text-align:left;font-family:monospace}
+.credentials-box div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #dfe4eb}.credentials-box div:last-child{border-bottom:0}
+.credentials-box span{color:#667085}.credentials-box strong{color:#101828;user-select:all}
+.deps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.deps-grid .db-box{padding:10px}
+.danger-note{border:1px solid #f3c1ca;background:#fff3f5;color:#8f1025;border-radius:12px;padding:10px;font-size:.68rem;line-height:1.9}
+@media(max-width:1100px){.people-toolbar{grid-template-columns:1fr 1fr}.people-toolbar .search{grid-column:1/-1}.people-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.people-toolbar{grid-template-columns:1fr}.people-summary{grid-template-columns:1fr 1fr}.deps-grid{grid-template-columns:1fr 1fr}.mobile-nav{grid-template-columns:repeat(9,1fr)}}
+
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -63,6 +79,9 @@
 
     <button data-tab="national" onclick="showTab('national',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>عملکرد کل کشور</button>
     <button data-tab="stores" onclick="showTab('stores',this)"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M7 10h.01M12 10h.01M17 10h.01"/></svg>مدیریت فروشگاه‌ها</button>
+
+    <button data-tab="regionals" onclick="showTab('regionals',this)"><svg viewBox="0 0 24 24"><path d="M4 20v-9l8-5 8 5v9M8 20v-5h8v5M6 9V5h4v2"/></svg>مدیریت مدیران مناطق</button>
+    <button data-tab="areaheads" onclick="showTab('areaheads',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M4 12h3M17 12h3"/></svg>مدیریت رؤسای ناحیه</button>
     <button data-tab="users" onclick="showTab('users',this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 11a3 3 0 0 0 0-6M19 20a5 5 0 0 0-3-4.6"/></svg>کاربران و Session</button>
     <button data-tab="settings" onclick="showTab('settings',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-4v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V3h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>تنظیمات</button>
     <button data-tab="gps" onclick="showTab('gps',this)"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>مختصات فروشگاه‌ها</button>
@@ -194,6 +213,71 @@
       </div>
     </section>
 
+
+    <section class="tabs-pane" id="pane-regionals">
+      <div class="hero">
+        <div><h2>مدیریت مدیران مناطق</h2><p>ساخت، ویرایش، جابه‌جایی زیرمجموعه و خروج ایمن از ساختار.</p></div>
+        <div class="actions"><button class="btn red" onclick="openRegionalEditor()">+ مدیر منطقه جدید</button></div>
+      </div>
+      <div id="regionalsLoading" class="lazy-empty"><strong>اطلاعات مدیران مناطق هنوز دریافت نشده است.</strong><span>این بخش فقط هنگام ورود Load می‌شود.</span></div>
+      <div id="regionalsContent" class="hidden">
+        <div class="people-summary">
+          <div class="stat"><div class="num" id="rgTotal">—</div><div class="lab">کل مدیران مناطق</div></div>
+          <div class="stat good"><div class="num" id="rgActive">—</div><div class="lab">فعال</div></div>
+          <div class="stat"><div class="num" id="rgStores">—</div><div class="lab">فروشگاه فعال</div></div>
+          <div class="stat warn"><div class="num" id="rgConflicts">—</div><div class="lab">Hierarchy Conflict</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>مدیران مناطق</h3><p id="regionalCount">—</p></div></div>
+          <div class="people-toolbar">
+            <input class="search" id="regionalSearch" placeholder="نام، کد کاربری یا مدیر اجرایی..." oninput="renderRegionals()">
+            <select class="filter" id="regionalStatusFilter" onchange="renderRegionals()"><option value="ALL">همه وضعیت‌ها</option><option value="ACTIVE">فعال</option><option value="INACTIVE">غیرفعال</option></select>
+            <select class="filter" id="regionalExecFilter" onchange="renderRegionals()"><option value="ALL">همه مدیران اجرایی</option></select>
+            <button class="btn ghost" onclick="loadRegionals(true)">بروزرسانی</button>
+          </div>
+          <div class="table-wrap"><table class="table"><thead><tr><th>مدیر منطقه</th><th>مدیر اجرایی</th><th>فروشگاه فعال</th><th>رئیس ناحیه</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="regionalsBody"></tbody></table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>تاریخچه تغییرات مدیران مناطق</h3><p>آخرین عملیات ساخت، ویرایش و آرشیو</p></div></div>
+          <div class="change-list" id="regionalHistory"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabs-pane" id="pane-areaheads">
+      <div class="hero">
+        <div><h2>مدیریت رؤسای ناحیه</h2><p>مدیریت حساب، منطقه بالادست، فروشگاه‌های زیرمجموعه و خروج ایمن از ساختار.</p></div>
+        <div class="actions"><button class="btn red" onclick="openAreaHeadEditor()">+ رئیس ناحیه جدید</button></div>
+      </div>
+      <div id="areaHeadsLoading" class="lazy-empty"><strong>اطلاعات رؤسای ناحیه هنوز دریافت نشده است.</strong><span>این بخش فقط هنگام ورود Load می‌شود.</span></div>
+      <div id="areaHeadsContent" class="hidden">
+        <div class="people-summary">
+          <div class="stat"><div class="num" id="ahTotal">—</div><div class="lab">کل رؤسای ناحیه</div></div>
+          <div class="stat good"><div class="num" id="ahActive">—</div><div class="lab">فعال</div></div>
+          <div class="stat"><div class="num" id="ahStores">—</div><div class="lab">فروشگاه فعال</div></div>
+          <div class="stat warn"><div class="num" id="ahConflicts">—</div><div class="lab">Hierarchy Conflict</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>رؤسای ناحیه</h3><p id="areaHeadCount">—</p></div></div>
+          <div class="people-toolbar">
+            <input class="search" id="areaHeadSearch" placeholder="نام، کد کاربری یا مدیر منطقه..." oninput="renderAreaHeadsAdmin()">
+            <select class="filter" id="areaHeadStatusFilter" onchange="renderAreaHeadsAdmin()"><option value="ALL">همه وضعیت‌ها</option><option value="ACTIVE">فعال</option><option value="INACTIVE">غیرفعال</option></select>
+            <select class="filter" id="areaHeadRegionalFilter" onchange="renderAreaHeadsAdmin()"><option value="ALL">همه مناطق</option></select>
+            <button class="btn ghost" onclick="loadAreaHeadsAdmin(true)">بروزرسانی</button>
+          </div>
+          <div class="table-wrap"><table class="table"><thead><tr><th>رئیس ناحیه</th><th>مدیر منطقه</th><th>مدیر اجرایی</th><th>فروشگاه فعال</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="areaHeadsAdminBody"></tbody></table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>تاریخچه تغییرات رؤسای ناحیه</h3><p>آخرین عملیات ساخت، ویرایش، انتقال و آرشیو</p></div></div>
+          <div class="change-list" id="areaHeadHistory"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="tabs-pane" id="pane-users">
       <div class="hero"><div><h2>کاربران و Sessionها</h2><p>فعال/غیرفعال‌کردن، بازکردن قفل ورود و خروج اجباری کاربر.</p></div></div>
       <div class="card"><div class="card-head"><div><h3>کاربران سامانه</h3><p id="usersCount">—</p></div><div class="actions"><input class="search" id="userSearch" placeholder="جستجوی نام، کد کاربری یا نقش..." oninput="renderUsers()"><select class="filter" id="roleFilter" onchange="renderUsers()"><option value="ALL">همه نقش‌ها</option><option value="SYSTEM_ADMIN">مدیر سامانه</option><option value="EXECUTIVE_MANAGER">مدیر اجرایی</option><option value="REGIONAL_MANAGER">مدیر منطقه</option><option value="AREA_HEAD">رئیس ناحیه</option></select></div></div><div class="table-wrap"><table class="table"><thead><tr><th>کاربر</th><th>نقش</th><th>وضعیت</th><th>Session</th><th>آخرین ورود</th><th>قفل ورود</th><th>عملیات</th></tr></thead><tbody id="usersBody"></tbody></table></div></div>
@@ -225,6 +309,9 @@
 
     <button data-mob="national" onclick="showTab('national',this,true)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18"/></svg>کشور</button>
     <button data-mob="stores" onclick="showTab('stores',this,true)"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6"/></svg>فروشگاه</button>
+
+    <button data-mob="regionals" onclick="showTab('regionals',this,true)"><svg viewBox="0 0 24 24"><path d="M4 20v-9l8-5 8 5v9M8 20v-5h8v5"/></svg>مناطق</button>
+    <button data-mob="areaheads" onclick="showTab('areaheads',this,true)"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg>رؤسا</button>
     <button data-mob="users" onclick="showTab('users',this,true)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/></svg>کاربران</button>
     <button data-mob="settings" onclick="showTab('settings',this,true)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>تنظیمات</button>
     <button data-mob="gps" onclick="showTab('gps',this,true)"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/></svg>GPS</button>
@@ -279,6 +366,65 @@
   </div>
 </div>
 
+
+<div class="modal hidden" id="regionalModal" onclick="if(event.target===this)closeRegionalEditor()">
+  <div class="modal-card wide">
+    <div class="modal-head"><div><strong id="regionalModalTitle">مدیر منطقه</strong><div id="regionalModalSub" style="color:var(--muted);font-size:.68rem;margin-top:4px">Regional Manager</div></div><button class="btn ghost" onclick="closeRegionalEditor()">×</button></div>
+    <div class="modal-body scroll">
+      <div class="form-grid3">
+        <label>نام و نام خانوادگی<input id="rgName"></label>
+        <label>کد کاربری<input id="rgUsername" inputmode="numeric" placeholder="در ایجاد جدید می‌تواند خالی باشد"></label>
+        <label>شماره تماس<input id="rgPhone"></label>
+        <label>مدیر اجرایی<select id="rgExecutive"></select></label>
+        <label>رمز جدید<input id="rgPassword" inputmode="numeric" placeholder="برای حفظ رمز فعلی خالی بگذار"></label>
+        <label>شناسه کاربر<input id="rgUserId" disabled></label>
+      </div>
+      <div class="import-help" style="margin-top:14px">اگر مدیر اجرایی مدیر منطقه تغییر کند، ساختار فروشگاه‌ها و رؤسای ناحیه زیرمجموعه در Backend همگام می‌شود. تغییر Username یا Password، Sessionهای فعلی آن کاربر را باطل می‌کند.</div>
+    </div>
+    <div class="modal-foot"><button class="btn ghost" onclick="closeRegionalEditor()">انصراف</button><button class="btn red" id="regionalSaveBtn" onclick="saveRegionalManager()">ذخیره</button></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="areaHeadModal" onclick="if(event.target===this)closeAreaHeadEditor()">
+  <div class="modal-card wide">
+    <div class="modal-head"><div><strong id="areaHeadModalTitle">رئیس ناحیه</strong><div id="areaHeadModalSub" style="color:var(--muted);font-size:.68rem;margin-top:4px">Area Head</div></div><button class="btn ghost" onclick="closeAreaHeadEditor()">×</button></div>
+    <div class="modal-body scroll">
+      <div class="form-grid3">
+        <label>نام و نام خانوادگی<input id="ahName"></label>
+        <label>کد کاربری<input id="ahUsername" inputmode="numeric" placeholder="در ایجاد جدید می‌تواند خالی باشد"></label>
+        <label>شماره تماس<input id="ahPhone"></label>
+        <label>مدیر منطقه<select id="ahRegional"></select></label>
+        <label>رمز جدید<input id="ahPassword" inputmode="numeric" placeholder="برای حفظ رمز فعلی خالی بگذار"></label>
+        <label>شناسه کاربر<input id="ahUserId" disabled></label>
+      </div>
+      <div class="import-help" style="margin-top:14px">انتقال رئیس ناحیه به منطقه دیگر فقط وقتی مجاز است که Visit باز یا GPS Pending نداشته باشد. فروشگاه‌ها و Routeهای آینده مرتبط به‌صورت کنترل‌شده همگام می‌شوند.</div>
+    </div>
+    <div class="modal-foot"><button class="btn ghost" onclick="closeAreaHeadEditor()">انصراف</button><button class="btn red" id="areaHeadSaveBtn" onclick="saveAreaHeadAdmin()">ذخیره</button></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="archiveModal" onclick="if(event.target===this)closeArchiveModal()">
+  <div class="modal-card wide">
+    <div class="modal-head"><div><strong id="archiveTitle">خروج از ساختار فعال</strong><div id="archiveSub" style="color:var(--muted);font-size:.68rem;margin-top:4px"></div></div><button class="btn ghost" onclick="closeArchiveModal()">×</button></div>
+    <div class="modal-body scroll">
+      <div class="danger-note" id="archiveWarning"></div>
+      <div class="deps-grid" id="archiveDeps"></div>
+      <label id="archiveReplacementWrap" style="display:block;font-size:.68rem;font-weight:800">جایگزین
+        <select id="archiveReplacement" style="width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:5px;background:#fff"></select>
+      </label>
+    </div>
+    <div class="modal-foot"><button class="btn ghost" onclick="closeArchiveModal()">انصراف</button><button class="btn red" id="archiveConfirmBtn" onclick="confirmArchive()">تایید خروج از ساختار</button></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="credentialsModal" onclick="if(event.target===this)closeCredentialsModal()">
+  <div class="modal-card">
+    <div class="modal-head"><div><strong>اطلاعات ورود</strong><div style="color:var(--muted);font-size:.68rem;margin-top:4px">این اطلاعات را در جای امن تحویل کاربر بده</div></div><button class="btn ghost" onclick="closeCredentialsModal()">×</button></div>
+    <div class="modal-body"><div class="credentials-box" id="credentialsBox"></div></div>
+    <div class="modal-foot"><button class="btn red" onclick="closeCredentialsModal()">بستن</button></div>
+  </div>
+</div>
+
 <div class="toast-wrap" id="toastWrap"></div>
 <script src="app-config.js"></script>
 <script src="auth-client.js"></script>
@@ -290,7 +436,10 @@ const state={
   data:null,currentTab:'overview',editStore:null,fullLoaded:false,loadingPromise:null,overviewSnapshot:false,
   national:null,nationalLoaded:false,nationalLoading:false,
   storeMaster:null,storeMasterLoaded:false,storeMasterLoading:false,storeEditing:null,
-  storeImportRows:null,storeImportPreview:null
+  storeImportRows:null,storeImportPreview:null,
+  regionals:null,regionalsLoaded:false,regionalsLoading:false,regionalEditing:null,
+  areaHeadsAdmin:null,areaHeadsLoaded:false,areaHeadsLoading:false,areaHeadEditing:null,
+  archiveContext:null
 };
 let storeMasterPage=1;
 const STORE_PAGE_SIZE=100;
@@ -428,6 +577,8 @@ function showTab(tab,btn,mobile=false){
     overview:['سلامت و کنترل سامانه','پایش Backend، کاربران، دیتابیس و تنظیمات عملیاتی'],
     national:['عملکرد کل کشور','Country Command Center · عملکرد ملی، مناطق و رؤسای ناحیه'],
     stores:['مدیریت فروشگاه‌ها','Store Master · ساختار مالکیت، مختصات و وضعیت فروشگاه‌ها'],
+    regionals:['مدیریت مدیران مناطق','ساخت، ویرایش و خروج ایمن مدیران مناطق از ساختار'],
+    areaheads:['مدیریت رؤسای ناحیه','مدیریت حساب، منطقه بالادست و فروشگاه‌های زیرمجموعه'],
     users:['کاربران و Sessionها','کنترل دسترسی و نشست‌های فعال'],
     settings:['تنظیمات سامانه','مدیریت پارامترهای عملیاتی بدون تغییر کد'],
     gps:['کنترل مختصات فروشگاه‌ها','بازبینی و اصلاح GPS فروشگاه‌ها'],
@@ -446,6 +597,14 @@ function showTab(tab,btn,mobile=false){
     ensureStoreMaster();
     return;
   }
+  if(tab==='regionals'){
+    ensureRegionals();
+    return;
+  }
+  if(tab==='areaheads'){
+    ensureAreaHeadsAdmin();
+    return;
+  }
   if(tab!=='overview'&&!state.fullLoaded){
     loadAll(false).catch(()=>{});
   }
@@ -454,9 +613,210 @@ function showTab(tab,btn,mobile=false){
 function refreshCurrentTab(){
   if(state.currentTab==='national')return loadNationalPerformance(true);
   if(state.currentTab==='stores')return loadStoreMaster(true);
+  if(state.currentTab==='regionals')return loadRegionals(true);
+  if(state.currentTab==='areaheads')return loadAreaHeadsAdmin(true);
   return loadAll(false).catch(()=>{});
 }
 
+
+
+/* ============================
+   REGIONAL MANAGER ADMIN — LAZY
+   ============================ */
+async function ensureRegionals(){if(state.regionalsLoaded){renderRegionalsAll();return;}await loadRegionals(false);}
+async function loadRegionals(force=false){
+  if(state.regionalsLoading)return;
+  state.regionalsLoading=true;
+  const box=document.getElementById('regionalsLoading'),content=document.getElementById('regionalsContent');
+  if(box){box.classList.remove('hidden');box.innerHTML='<strong>در حال دریافت مدیران مناطق…</strong><span>فقط برای همین بخش.</span>';}
+  content?.classList.add('hidden');
+  try{
+    const r=await DMAuth.apiPost('adminRegionalManagersBootstrap',{forceFresh:force?'true':''},65000);
+    if(!r?.success)throw new Error(r?.message||'دریافت مدیران مناطق ناموفق بود.');
+    state.regionals=r;state.regionalsLoaded=true;renderRegionalsAll();
+  }catch(e){
+    if(box)box.innerHTML=`<strong>دریافت اطلاعات ناموفق بود</strong><span>${esc(e.message||'خطای سرور')}</span><div style="margin-top:12px"><button class="btn red" onclick="loadRegionals(true)">تلاش مجدد</button></div>`;
+  }finally{state.regionalsLoading=false;}
+}
+function renderRegionalsAll(){
+  const d=state.regionals;if(!d)return;
+  regionalsLoading.classList.add('hidden');regionalsContent.classList.remove('hidden');
+  const arr=d.managers||[];
+  rgTotal.textContent=arr.length;rgActive.textContent=arr.filter(x=>x.active).length;
+  rgStores.textContent=arr.reduce((s,x)=>s+Number(x.storesActive||0),0);
+  rgConflicts.textContent=arr.filter(x=>x.hierarchyConflict).length;
+  regionalExecFilter.innerHTML='<option value="ALL">همه مدیران اجرایی</option>'+(d.executives||[]).map(x=>`<option value="${esc(x.userId)}">${esc(x.fullName)}</option>`).join('');
+  renderRegionals();
+  regionalHistory.innerHTML=(d.history||[]).map(x=>`<div class="change-row"><div><strong>${esc(x.action)} · ${esc(x.fullName||x.userId)}</strong><span>${esc(x.executiveName||'')} · ${Number(x.storesAffected||0)} فروشگاه · ${Number(x.areaHeadsAffected||0)} رئیس ناحیه</span></div><span>${fmtDate(x.changedAt)}</span></div>`).join('')||'<div class="lazy-empty">تاریخچه‌ای وجود ندارد.</div>';
+}
+function renderRegionals(){
+  const d=state.regionals;if(!d)return;
+  const q=(regionalSearch.value||'').trim().toLowerCase(),sf=regionalStatusFilter.value,ef=regionalExecFilter.value;
+  const arr=(d.managers||[]).filter(x=>{
+    if(q&&![x.fullName,x.username,x.executiveName,x.phone].join(' ').toLowerCase().includes(q))return false;
+    if(sf==='ACTIVE'&&!x.active)return false;if(sf==='INACTIVE'&&x.active)return false;
+    if(ef!=='ALL'&&String(x.executiveUserId)!==ef)return false;
+    return true;
+  });
+  regionalCount.textContent=`${arr.length} مدیر منطقه`;
+  regionalsBody.innerHTML=arr.map(x=>`<tr>
+    <td class="person-name"><strong>${esc(x.fullName)}</strong><span>${esc(x.username||'—')} · ${esc(x.phone||'بدون شماره')}</span>${x.hierarchyConflict?'<span class="hierarchy-warn">⚠ ناسازگاری ساختار</span>':''}</td>
+    <td>${esc(x.executiveName||'—')}</td><td>${Number(x.storesActive||0)} / ${Number(x.storesTotal||0)}</td><td>${Number(x.areaHeads||0)}</td>
+    <td>${x.active?'<span class="badge green">فعال</span>':'<span class="badge gray">غیرفعال</span>'}</td>
+    <td><div class="actions"><button class="btn ghost" onclick="openRegionalEditor('${esc(x.userId)}')">ویرایش</button>${x.active?`<button class="btn ghost" onclick="previewArchive('REGIONAL','${esc(x.userId)}')">خروج از ساختار</button>`:''}</div></td>
+  </tr>`).join('')||'<tr><td colspan="6">مدیر منطقه‌ای پیدا نشد.</td></tr>';
+}
+function openRegionalEditor(userId=''){
+  if(!state.regionalsLoaded){toast('ابتدا اطلاعات مدیران مناطق را دریافت کنید.','error');return;}
+  const x=(state.regionals.managers||[]).find(a=>String(a.userId)===String(userId))||null;
+  state.regionalEditing=x?JSON.parse(JSON.stringify(x)):null;
+  regionalModalTitle.textContent=x?'ویرایش مدیر منطقه':'مدیر منطقه جدید';
+  regionalModalSub.textContent=x?`${x.fullName} · ${x.userId}`:'حساب جدید Regional Manager';
+  rgName.value=x?.fullName||'';rgUsername.value=x?.username||'';rgPhone.value=x?.phone||'';rgPassword.value='';rgUserId.value=x?.userId||'';
+  rgExecutive.innerHTML='<option value="">— مدیر اجرایی —</option>'+(state.regionals.executives||[]).map(e=>`<option value="${esc(e.userId)}" ${String(e.userId)===String(x?.executiveUserId||'')?'selected':''}>${esc(e.fullName)}</option>`).join('');
+  regionalModal.classList.remove('hidden');
+}
+function closeRegionalEditor(){regionalModal.classList.add('hidden');state.regionalEditing=null;}
+async function saveRegionalManager(){
+  const p={userId:rgUserId.value||'',fullName:rgName.value.trim(),username:rgUsername.value.trim(),phone:rgPhone.value.trim(),password:rgPassword.value.trim(),executiveUserId:rgExecutive.value||''};
+  if(!p.fullName||!p.executiveUserId){toast('نام مدیر منطقه و مدیر اجرایی الزامی است.','error');return;}
+  regionalSaveBtn.disabled=true;loading(true,'در حال ذخیره مدیر منطقه...');
+  try{
+    window.DMAdminFast?.markDirty?.();
+    const r=await DMAuth.apiPost('adminRegionalManagerUpsert',p,70000);
+    if(!r?.success)throw new Error(r?.message||'ذخیره مدیر منطقه ناموفق بود.');
+    toast(r.message||'ذخیره شد.','success');closeRegionalEditor();
+    if(r.credentials)showCredentials(r.credentials);
+    state.regionalsLoaded=false;state.areaHeadsLoaded=false;state.storeMasterLoaded=false;
+    await loadRegionals(true);
+  }catch(e){toast(e.message||'خطا در ذخیره مدیر منطقه','error');}
+  finally{loading(false);regionalSaveBtn.disabled=false;}
+}
+
+/* ============================
+   AREA HEAD ADMIN — LAZY
+   ============================ */
+async function ensureAreaHeadsAdmin(){if(state.areaHeadsLoaded){renderAreaHeadsAdminAll();return;}await loadAreaHeadsAdmin(false);}
+async function loadAreaHeadsAdmin(force=false){
+  if(state.areaHeadsLoading)return;
+  state.areaHeadsLoading=true;
+  const box=document.getElementById('areaHeadsLoading'),content=document.getElementById('areaHeadsContent');
+  if(box){box.classList.remove('hidden');box.innerHTML='<strong>در حال دریافت رؤسای ناحیه…</strong><span>فقط برای همین بخش.</span>';}
+  content?.classList.add('hidden');
+  try{
+    const r=await DMAuth.apiPost('adminAreaHeadsBootstrap',{forceFresh:force?'true':''},65000);
+    if(!r?.success)throw new Error(r?.message||'دریافت رؤسای ناحیه ناموفق بود.');
+    state.areaHeadsAdmin=r;state.areaHeadsLoaded=true;renderAreaHeadsAdminAll();
+  }catch(e){
+    if(box)box.innerHTML=`<strong>دریافت اطلاعات ناموفق بود</strong><span>${esc(e.message||'خطای سرور')}</span><div style="margin-top:12px"><button class="btn red" onclick="loadAreaHeadsAdmin(true)">تلاش مجدد</button></div>`;
+  }finally{state.areaHeadsLoading=false;}
+}
+function renderAreaHeadsAdminAll(){
+  const d=state.areaHeadsAdmin;if(!d)return;
+  areaHeadsLoading.classList.add('hidden');areaHeadsContent.classList.remove('hidden');
+  const arr=d.areaHeads||[];
+  ahTotal.textContent=arr.length;ahActive.textContent=arr.filter(x=>x.active).length;
+  ahStores.textContent=arr.reduce((s,x)=>s+Number(x.storesActive||0),0);
+  ahConflicts.textContent=arr.filter(x=>x.hierarchyConflict).length;
+  areaHeadRegionalFilter.innerHTML='<option value="ALL">همه مناطق</option>'+(d.regionalManagers||[]).map(x=>`<option value="${esc(x.userId)}">${esc(x.fullName)}</option>`).join('');
+  renderAreaHeadsAdmin();
+  areaHeadHistory.innerHTML=(d.history||[]).map(x=>`<div class="change-row"><div><strong>${esc(x.action)} · ${esc(x.fullName||x.userId)}</strong><span>${esc(x.regionalManagerName||'')} · ${esc(x.executiveName||'')} · ${Number(x.storesAffected||0)} فروشگاه</span></div><span>${fmtDate(x.changedAt)}</span></div>`).join('')||'<div class="lazy-empty">تاریخچه‌ای وجود ندارد.</div>';
+}
+function renderAreaHeadsAdmin(){
+  const d=state.areaHeadsAdmin;if(!d)return;
+  const q=(areaHeadSearch.value||'').trim().toLowerCase(),sf=areaHeadStatusFilter.value,rf=areaHeadRegionalFilter.value;
+  const arr=(d.areaHeads||[]).filter(x=>{
+    if(q&&![x.fullName,x.username,x.regionalManagerName,x.executiveName,x.phone].join(' ').toLowerCase().includes(q))return false;
+    if(sf==='ACTIVE'&&!x.active)return false;if(sf==='INACTIVE'&&x.active)return false;
+    if(rf!=='ALL'&&String(x.regionalUserId)!==rf)return false;
+    return true;
+  });
+  areaHeadCount.textContent=`${arr.length} رئیس ناحیه`;
+  areaHeadsAdminBody.innerHTML=arr.map(x=>`<tr>
+    <td class="person-name"><strong>${esc(x.fullName)}</strong><span>${esc(x.username||'—')} · ${esc(x.phone||'بدون شماره')}</span>${x.hierarchyConflict?'<span class="hierarchy-warn">⚠ ناسازگاری ساختار</span>':''}</td>
+    <td>${esc(x.regionalManagerName||'—')}</td><td>${esc(x.executiveName||'—')}</td><td>${Number(x.storesActive||0)} / ${Number(x.storesTotal||0)}</td>
+    <td>${x.active?'<span class="badge green">فعال</span>':'<span class="badge gray">غیرفعال</span>'}</td>
+    <td><div class="actions"><button class="btn ghost" onclick="openAreaHeadEditor('${esc(x.userId)}')">ویرایش</button>${x.active?`<button class="btn ghost" onclick="previewArchive('AREA_HEAD','${esc(x.userId)}')">خروج از ساختار</button>`:''}</div></td>
+  </tr>`).join('')||'<tr><td colspan="6">رئیس ناحیه‌ای پیدا نشد.</td></tr>';
+}
+function openAreaHeadEditor(userId=''){
+  if(!state.areaHeadsLoaded){toast('ابتدا اطلاعات رؤسای ناحیه را دریافت کنید.','error');return;}
+  const x=(state.areaHeadsAdmin.areaHeads||[]).find(a=>String(a.userId)===String(userId))||null;
+  state.areaHeadEditing=x?JSON.parse(JSON.stringify(x)):null;
+  areaHeadModalTitle.textContent=x?'ویرایش رئیس ناحیه':'رئیس ناحیه جدید';
+  areaHeadModalSub.textContent=x?`${x.fullName} · ${x.userId}`:'حساب جدید Area Head';
+  ahName.value=x?.fullName||'';ahUsername.value=x?.username||'';ahPhone.value=x?.phone||'';ahPassword.value='';ahUserId.value=x?.userId||'';
+  ahRegional.innerHTML='<option value="">— مدیر منطقه —</option>'+(state.areaHeadsAdmin.regionalManagers||[]).map(r=>`<option value="${esc(r.userId)}" ${String(r.userId)===String(x?.regionalUserId||'')?'selected':''}>${esc(r.fullName)} · ${esc(r.executiveName||'')}</option>`).join('');
+  areaHeadModal.classList.remove('hidden');
+}
+function closeAreaHeadEditor(){areaHeadModal.classList.add('hidden');state.areaHeadEditing=null;}
+async function saveAreaHeadAdmin(){
+  const p={userId:ahUserId.value||'',fullName:ahName.value.trim(),username:ahUsername.value.trim(),phone:ahPhone.value.trim(),password:ahPassword.value.trim(),regionalUserId:ahRegional.value||''};
+  if(!p.fullName||!p.regionalUserId){toast('نام رئیس ناحیه و مدیر منطقه الزامی است.','error');return;}
+  areaHeadSaveBtn.disabled=true;loading(true,'در حال ذخیره رئیس ناحیه...');
+  try{
+    window.DMAdminFast?.markDirty?.();
+    const r=await DMAuth.apiPost('adminAreaHeadUpsert',p,70000);
+    if(!r?.success)throw new Error(r?.message||'ذخیره رئیس ناحیه ناموفق بود.');
+    toast(r.message||'ذخیره شد.','success');closeAreaHeadEditor();
+    if(r.credentials)showCredentials(r.credentials);
+    state.areaHeadsLoaded=false;state.storeMasterLoaded=false;state.regionalsLoaded=false;
+    await loadAreaHeadsAdmin(true);
+  }catch(e){toast(e.message||'خطا در ذخیره رئیس ناحیه','error');}
+  finally{loading(false);areaHeadSaveBtn.disabled=false;}
+}
+
+/* ============================
+   SAFE ARCHIVE / REPLACEMENT
+   ============================ */
+async function previewArchive(type,userId){
+  loading(true,'در حال بررسی وابستگی‌ها...');
+  try{
+    const action=type==='REGIONAL'?'adminRegionalManagerDeletePreview':'adminAreaHeadDeletePreview';
+    const r=await DMAuth.apiPost(action,{userId},65000);
+    if(!r?.success)throw new Error(r?.message||'بررسی وابستگی‌ها ناموفق بود.');
+    const deps=r.dependencies||{};
+    const person=type==='REGIONAL'?r.manager:r.areaHead;
+    state.archiveContext={type,userId,preview:r};
+    archiveTitle.textContent=type==='REGIONAL'?'خروج مدیر منطقه از ساختار فعال':'خروج رئیس ناحیه از ساختار فعال';
+    archiveSub.textContent=`${person?.fullName||userId} · ${userId}`;
+    archiveWarning.textContent=deps.blocked
+      ? 'این کاربر در حال حاضر Visit باز یا GPS Pending دارد و Backend اجازه آرشیو نمی‌دهد. ابتدا موارد باز تعیین تکلیف شوند.'
+      : (Number(deps.storesTotal||0)>0?'این کاربر فروشگاه زیرمجموعه دارد؛ انتخاب جایگزین الزامی است و فروشگاه‌ها به جایگزین منتقل می‌شوند.':'این کاربر فروشگاه زیرمجموعه ندارد و می‌تواند از ساختار فعال خارج شود.');
+    archiveDeps.innerHTML=[
+      ['فروشگاه',deps.storesTotal||0],['فعال',deps.storesActive||0],['Route آینده',deps.futureRoutes||0],['Visit باز',deps.openVisits||0],['GPS Pending',deps.pendingGps||0]
+    ].map(x=>`<div class="db-box"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
+    const reps=r.replacements||[];
+    archiveReplacement.innerHTML='<option value="">— بدون جایگزین —</option>'+reps.map(x=>`<option value="${esc(x.userId)}">${esc(x.fullName)}${x.regionalManagerName?' · '+esc(x.regionalManagerName):''}</option>`).join('');
+    archiveReplacementWrap.style.display=Number(deps.storesTotal||0)>0?'block':'none';
+    archiveConfirmBtn.disabled=!!deps.blocked;
+    archiveModal.classList.remove('hidden');
+  }catch(e){toast(e.message||'خطا در بررسی وابستگی‌ها','error');}
+  finally{loading(false);}
+}
+function closeArchiveModal(){archiveModal.classList.add('hidden');state.archiveContext=null;}
+async function confirmArchive(){
+  const c=state.archiveContext;if(!c)return;
+  const deps=c.preview?.dependencies||{},replacementId=archiveReplacement.value||'';
+  if(Number(deps.storesTotal||0)>0&&!replacementId){toast('برای این کاربر انتخاب جایگزین الزامی است.','error');return;}
+  if(!confirm('خروج این کاربر از ساختار فعال تایید شود؟'))return;
+  archiveConfirmBtn.disabled=true;loading(true,'در حال اعمال تغییر ساختار...');
+  try{
+    window.DMAdminFast?.markDirty?.();
+    const action=c.type==='REGIONAL'?'adminRegionalManagerArchive':'adminAreaHeadArchive';
+    const r=await DMAuth.apiPost(action,{userId:c.userId,replacementUserId:replacementId},80000);
+    if(!r?.success)throw new Error(r?.message||'عملیات ناموفق بود.');
+    toast(r.message||'کاربر از ساختار فعال خارج شد.','success');closeArchiveModal();
+    state.regionalsLoaded=false;state.areaHeadsLoaded=false;state.storeMasterLoaded=false;
+    if(c.type==='REGIONAL')await loadRegionals(true);else await loadAreaHeadsAdmin(true);
+  }catch(e){toast(e.message||'خطا در تغییر ساختار','error');}
+  finally{loading(false);archiveConfirmBtn.disabled=false;}
+}
+function showCredentials(c){
+  credentialsBox.innerHTML=`<div><span>User ID</span><strong>${esc(c.userId||'')}</strong></div><div><span>Username</span><strong>${esc(c.username||'')}</strong></div><div><span>Password</span><strong>${esc(c.password||'')}</strong></div>`;
+  credentialsModal.classList.remove('hidden');
+}
+function closeCredentialsModal(){credentialsModal.classList.add('hidden');}
 
 /* ============================
    NATIONAL PERFORMANCE — LAZY
