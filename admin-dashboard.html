@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- 2026.12.19-ADMIN-RESTORE-03 -->
+<!-- 2026.12.26-ADMIN-V88-STORE-EXCEL -->
 <title>کنترل سنتر سامانه | دیلی مارکت</title>
 <style>
 @font-face{font-family:Vazir;src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2") format("woff2");font-display:swap;font-weight:400}
@@ -36,14 +36,15 @@
 .national-split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .queue{display:grid;gap:9px;padding:15px}.queue-item{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}.sev{width:9px;height:9px;border-radius:50%;margin-top:5px}.sev.CRITICAL{background:#bd1730}.sev.ATTENTION{background:#df6c16}.sev.WATCH{background:#c98b00}.sev.GOOD{background:#148557}.queue-item strong{display:block;font-size:.74rem}.queue-item span{display:block;color:var(--muted);font-size:.64rem;line-height:1.75;margin-top:3px}
 .lazy-empty{padding:42px 20px;text-align:center;color:var(--muted)}.lazy-empty strong{display:block;color:var(--ink);font-size:.9rem;margin-bottom:6px}
-.store-toolbar{display:grid;grid-template-columns:2fr repeat(3,minmax(150px,1fr)) auto;gap:8px;align-items:center}
+.store-toolbar{display:grid;grid-template-columns:minmax(210px,2fr) minmax(190px,1.4fr) repeat(3,minmax(125px,1fr)) auto;gap:8px;align-items:center}.store-toolbar .search,.store-toolbar .filter{width:100%;min-width:0}.store-file-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.store-file-row input{min-width:0;max-width:100%;font-size:.75rem}.store-file-meta{overflow-wrap:anywhere;font-size:.72rem;color:var(--muted)}
 .store-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}.store-summary .stat{padding:14px}
 .pagination{display:flex;justify-content:center;align-items:center;gap:8px;padding:14px}.pagination span{font-size:.68rem;color:var(--muted)}
 .change-list{display:grid;gap:8px;padding:14px}.change-row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px}.change-row strong{font-size:.7rem}.change-row span{font-size:.62rem;color:var(--muted)}
 .modal-card.wide{width:min(920px,100%)}.modal-card.xwide{width:min(1100px,100%)}.modal-body.scroll{max-height:72vh;overflow:auto}
 .form-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form-grid3 label{font-size:.68rem;font-weight:800}.form-grid3 input,.form-grid3 select,.form-grid3 textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:5px;background:#fff}.checkline{display:flex;align-items:center;gap:8px;margin-top:24px}.checkline input{width:auto;margin:0}
 .import-help{font-size:.66rem;color:var(--muted);line-height:1.9;background:#f8f9fb;border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:10px}.import-area{width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;padding:12px;font:12px/1.8 monospace;direction:ltr;text-align:left}
-.import-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.import-summary .db-box{padding:10px}
+.import-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}.import-summary .db-box{padding:10px}
+@media(min-width:1201px) and (max-width:1380px){.store-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.store-toolbar .search{grid-column:auto}}
 @media(max-width:1200px){.kpi6{grid-template-columns:repeat(3,1fr)}.entity-grid{grid-template-columns:repeat(2,1fr)}.store-toolbar{grid-template-columns:1fr 1fr}.store-toolbar .search{grid-column:1/-1}.store-summary{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.kpi6{grid-template-columns:1fr 1fr}.national-score{grid-template-columns:1fr}.national-split{grid-template-columns:1fr}.entity-grid{grid-template-columns:1fr}.store-toolbar{grid-template-columns:1fr}.store-summary{grid-template-columns:1fr 1fr}.form-grid3{grid-template-columns:1fr}.import-summary{grid-template-columns:1fr 1fr}.mobile-nav{grid-template-columns:repeat(8,1fr)}.mobile-nav button{font-size:.52rem}}
 
@@ -181,13 +182,13 @@
     <section class="tabs-pane" id="pane-stores">
       <div class="hero">
         <div><h2>مدیریت فروشگاه‌ها</h2><p>Store Master · مالکیت سلسله‌مراتبی، مختصات، وضعیت و تغییرات فروشگاه.</p></div>
-        <div class="actions"><button class="btn ghost" onclick="openStoreImport()">Import گروهی</button><button class="btn red" onclick="openStoreEditor()">+ فروشگاه جدید</button></div>
+        <div class="actions"><button class="btn green" id="storeExportBtn" onclick="exportStoreMasterExcel()" disabled title="دریافت تمام نتایج فیلتر، نه فقط صفحه جاری">↓ خروجی Excel</button><button class="btn ghost" onclick="openStoreImport()">Import Excel</button><button class="btn red" onclick="openStoreEditor()">+ فروشگاه جدید</button></div>
       </div>
       <div id="storesLoading" class="lazy-empty"><strong>Master فروشگاه‌ها هنوز دریافت نشده است.</strong><span>این داده فقط هنگام ورود به همین بخش Load می‌شود.</span></div>
       <div id="storesContent" class="hidden">
         <div class="store-summary">
           <div class="stat"><div class="num" id="smTotal">—</div><div class="lab">کل فروشگاه‌ها</div></div>
-          <div class="stat good"><div class="num" id="smActive">—</div><div class="lab">فعال</div></div>
+          <div class="stat good"><div class="num" id="smActiveCountV88">—</div><div class="lab">فعال</div></div>
           <div class="stat bad"><div class="num" id="smInactive">—</div><div class="lab">غیرفعال</div></div>
           <div class="stat warn"><div class="num" id="smGpsIssues">—</div><div class="lab">GPS نیازمند بررسی</div></div>
           <div class="stat"><div class="num" id="smUnassigned">—</div><div class="lab">بدون تخصیص کامل</div></div>
@@ -197,6 +198,7 @@
           <div class="card-head"><div><h3>Store Master</h3><p id="storeMasterCount">—</p></div></div>
           <div style="padding:14px 18px" class="store-toolbar">
             <input class="search" id="storeMasterSearch" placeholder="کد، نام، مدیر منطقه یا رئیس ناحیه..." oninput="storeMasterPage=1;renderStoreMaster()">
+            <select class="filter" id="storeAreaHeadFilter" aria-label="فیلتر رئیس ناحیه" onchange="storeMasterPage=1;renderStoreMaster()"><option value="ALL">همه رؤسای ناحیه</option></select>
             <select class="filter" id="storeActiveFilter" onchange="storeMasterPage=1;renderStoreMaster()"><option value="ALL">همه وضعیت‌ها</option><option value="ACTIVE">فعال</option><option value="INACTIVE">غیرفعال</option></select>
             <select class="filter" id="storeGpsFilter" onchange="storeMasterPage=1;renderStoreMaster()"><option value="ALL">همه GPS</option><option value="OK">OK</option><option value="ISSUE">نیازمند بررسی</option></select>
             <select class="filter" id="storeAssignmentFilter" onchange="storeMasterPage=1;renderStoreMaster()"><option value="ALL">همه تخصیص‌ها</option><option value="COMPLETE">تخصیص کامل</option><option value="INCOMPLETE">ناقص</option></select>
@@ -347,18 +349,19 @@
 
 <div class="modal hidden" id="storeImportModal" onclick="if(event.target===this)closeStoreImport()">
   <div class="modal-card xwide">
-    <div class="modal-head"><div><strong>Import گروهی فروشگاه‌ها</strong><div style="color:var(--muted);font-size:.68rem;margin-top:4px">Paste مستقیم از Excel / CSV</div></div><button class="btn ghost" onclick="closeStoreImport()">×</button></div>
+    <div class="modal-head"><div><strong>Import گروهی فروشگاه‌ها</strong><div style="color:var(--muted);font-size:.68rem;margin-top:4px">فایل Excel یا CSV · پیش‌نمایش قبل از اعمال</div></div><button class="btn ghost" onclick="closeStoreImport()">×</button></div>
     <div class="modal-body scroll">
       <div class="import-help">
         ردیف اول باید Header باشد. ستون‌های پیشنهادی:
         <b>storeCode, storeName, executiveRef, regionalRef, areaHeadRef, openingDate, lat, lng, locationStatus, active</b>.
-        می‌توانی جدول را مستقیم از Excel کپی و Paste کنی.
+        فایل خروجی Excel را ویرایش و همین‌جا بارگذاری کنید. کد فروشگاه را تغییر ندهید. در خروجی سامانه فقط ستون‌های تغییرکرده اعمال می‌شوند؛ فروشگاه‌های حذف‌شده از فایل غیرفعال نمی‌شوند. Paste مستقیم از Excel نیز قابل استفاده است.
       </div>
-      <textarea class="import-area" id="storeImportText" placeholder="storeCode	storeName	executiveRef	regionalRef	areaHeadRef	openingDate	lat	lng	locationStatus	active"></textarea>
-      <label class="checkline"><input type="checkbox" id="storeImportDeactivate"> فروشگاه‌های فعالی که در فایل نیستند غیرفعال شوند (با احتیاط)</label>
-      <div class="actions" style="margin-top:12px"><button class="btn ghost" onclick="previewStoreImport()">پیش‌نمایش Import</button></div>
+      <div class="store-file-row"><input id="storeImportFile" type="file" accept=".xlsx,.csv,.tsv,.txt" onchange="handleStoreImportFileV88(event)" aria-label="انتخاب فایل Excel یا CSV"><span class="store-file-meta" id="storeImportFileMeta">هنوز فایلی انتخاب نشده است.</span></div>
+      <textarea class="import-area" id="storeImportText" oninput="storeImportTextChangedV88()" placeholder="storeCode	storeName	executiveRef	regionalRef	areaHeadRef	openingDate	lat	lng	locationStatus	active"></textarea>
+      <label class="checkline"><input type="checkbox" id="storeImportDeactivate" onchange="storeImportOptionChangedV88()"> غیرفعال‌کردن فروشگاه‌های خارج از فایل (فقط Import عادی و فایل کامل کشور؛ با احتیاط)</label>
+      <div class="actions" style="margin-top:12px"><button class="btn ghost" id="storeImportPreviewBtn" onclick="previewStoreImport()">پیش‌نمایش Import</button></div>
       <div id="storeImportPreview" class="hidden">
-        <div class="import-summary" id="storeImportSummary"></div>
+        <div class="import-summary" id="storeImportSummary"></div><p id="storeImportPreviewLimitV88" style="font-size:.7rem;color:var(--muted)"></p>
         <div class="table-wrap"><table class="table"><thead><tr><th>ردیف</th><th>کد</th><th>نام</th><th>وضعیت</th><th>تغییرات / خطا</th></tr></thead><tbody id="storeImportBody"></tbody></table></div>
       </div>
     </div>
@@ -964,7 +967,8 @@ function renderStoreMasterAll(){
   const active=arr.filter(x=>x.active).length;
   const gps=arr.filter(x=>String(x.locationStatus||'OK')!=='OK').length;
   const unassigned=arr.filter(x=>!x.executiveUserId||!x.regionalUserId||!x.areaHeadUserId).length;
-  smTotal.textContent=arr.length;smActive.textContent=active;smInactive.textContent=arr.length-active;smGpsIssues.textContent=gps;smUnassigned.textContent=unassigned;
+  smTotal.textContent=arr.length;document.getElementById("smActiveCountV88").textContent=active;smInactive.textContent=arr.length-active;smGpsIssues.textContent=gps;smUnassigned.textContent=unassigned;
+  refreshStoreAreaHeadFilterV88();
   renderStoreMaster();
   storeChanges.innerHTML=(d.recentChanges||[]).slice(0,30).map(x=>`<div class="change-row"><div><strong>${esc(x.action||'CHANGE')} · ${esc(x.storeCode||'')}</strong><span>${esc(x.changedFields||'')}</span></div><span>${fmtDate(x.changedAt)}</span></div>`).join('')||'<div class="lazy-empty">تغییر ثبت‌شده‌ای وجود ندارد.</div>';
 }
@@ -974,7 +978,11 @@ function filteredStores(){
   const af=document.getElementById('storeActiveFilter')?.value||'ALL';
   const gf=document.getElementById('storeGpsFilter')?.value||'ALL';
   const hf=document.getElementById('storeAssignmentFilter')?.value||'ALL';
+  const head=document.getElementById('storeAreaHeadFilter')?.value||'ALL';
   return (d.stores||[]).filter(s=>{
+    const headId=String(s.areaHeadUserId||'').trim();
+    if(head==='__UNASSIGNED__'&&headId)return false;
+    if(head!=='ALL'&&head!=='__UNASSIGNED__'&&headId!==head)return false;
     if(q&&![s.storeCode,s.storeName,s.executiveName,s.regionalManagerName,s.areaHeadName].join(' ').toLowerCase().includes(q))return false;
     if(af==='ACTIVE'&&!s.active)return false;if(af==='INACTIVE'&&s.active)return false;
     const issue=String(s.locationStatus||'OK')!=='OK';
@@ -990,6 +998,7 @@ function renderStoreMaster(){
   storeMasterPage=Math.min(Math.max(1,storeMasterPage),pages);
   const start=(storeMasterPage-1)*STORE_PAGE_SIZE;
   const rows=arr.slice(start,start+STORE_PAGE_SIZE);
+  document.getElementById('storeExportBtn').disabled=!arr.length;
   storeMasterCount.textContent=`${arr.length} فروشگاه از ${(state.storeMaster?.stores||[]).length}`;
   storePageInfo.textContent=`صفحه ${storeMasterPage} از ${pages}`;
   storeMasterBody.innerHTML=rows.map(s=>`<tr>
@@ -1054,58 +1063,319 @@ async function saveStoreMaster(){
   finally{loading(false);btn.disabled=false;}
 }
 
-/* Import from pasted Excel/CSV */
-function openStoreImport(){state.storeImportRows=null;state.storeImportPreview=null;storeImportText.value='';storeImportDeactivate.checked=false;storeImportPreview.classList.add('hidden');storeImportApplyBtn.disabled=true;storeImportModal.classList.remove('hidden');}
-function closeStoreImport(){storeImportModal.classList.add('hidden');}
-function splitImportLine(line,delimiter){return line.split(delimiter).map(x=>x.trim());}
+/* Self-contained OOXML (.xlsx) reader/writer. No external CDN or server upload. */
+const StoreExcelV88 = (() => {
+  const te=new TextEncoder(),td=new TextDecoder('utf-8'), NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const XML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
+  function crc32(a){let c=0xffffffff;for(const b of a)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+  function xml(s){return String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+  function buf(n){return {a:new Uint8Array(n),v:null};}
+  function dv(a){return new DataView(a.buffer,a.byteOffset,a.byteLength);}
+  function zip(files){
+    const parts=[],central=[];let offset=0,centralSize=0;
+    for(const [name,value] of Object.entries(files)){
+      const n=te.encode(name),data=te.encode(value),crc=crc32(data);
+      const h=new Uint8Array(30+n.length),v=dv(h);
+      v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,33,true);
+      v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);h.set(n,30);
+      const c=new Uint8Array(46+n.length),w=dv(c);
+      w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x800,true);w.setUint16(14,33,true);
+      w.setUint32(16,crc,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);c.set(n,46);
+      parts.push(h,data);central.push(c);offset+=h.length+data.length;centralSize+=c.length;
+    }
+    const e=new Uint8Array(22),v=dv(e);
+    v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);
+    return new Blob([...parts,...central,e],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  async function unzip(buffer){
+    const a=buffer instanceof Uint8Array?buffer:new Uint8Array(buffer),v=dv(a);
+    if(a.length>20*1024*1024||a.length<22)throw new Error('حجم یا ساختار فایل Excel معتبر نیست (حداکثر ۲۰ مگابایت).');
+    let e=-1;for(let i=a.length-22;i>=Math.max(0,a.length-65557);i--)if(v.getUint32(i,true)===0x06054b50&&i+22+v.getUint16(i+20,true)===a.length){e=i;break;}
+    if(e<0)throw new Error('فایل XLSX سالم نیست. فایل را با فرمت Excel Workbook ذخیره کنید.');
+    const count=v.getUint16(e+10,true),dirSize=v.getUint32(e+12,true),start=v.getUint32(e+16,true);
+    if(v.getUint16(e+4,true)!==0||v.getUint16(e+6,true)!==0||count>4096||start+dirSize>e)throw new Error('ساختار ZIP فایل پشتیبانی نمی‌شود.');
+    const index=new Map();let p=start,total=0;
+    for(let i=0;i<count;i++){
+      if(p+46>e||v.getUint32(p,true)!==0x02014b50)throw new Error('فهرست فایل Excel ناقص است.');
+      const flags=v.getUint16(p+8,true),method=v.getUint16(p+10,true),crc=v.getUint32(p+16,true),comp=v.getUint32(p+20,true),size=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);
+      if(p+46+nl+xl+cl>e||off+30>start||v.getUint32(off,true)!==0x04034b50||(flags&1))throw new Error('فایل Excel رمزگذاری شده یا ناقص است.');
+      const name=td.decode(a.subarray(p+46,p+46+nl));
+      const dataOff=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true);
+      if(dataOff+comp>start||size>32*1024*1024)throw new Error('حجم داده Excel بیش از حد مجاز است.');
+      total+=size;if(total>100*1024*1024)throw new Error('حجم بازشده Excel بیش از حد مجاز است.');
+      if(index.has(name))throw new Error('فایل Excel دارای ورودی تکراری است.');
+      index.set(name,{method,crc,comp,size,dataOff});p+=46+nl+xl+cl;
+    }
+    return {has:name=>index.has(name),async text(name,optional=false){
+      const o=index.get(name);if(!o){if(optional)return null;throw new Error('بخش ضروری Excel یافت نشد: '+name);}
+      let bytes=a.subarray(o.dataOff,o.dataOff+o.comp);
+      if(o.method===8){
+        if(typeof DecompressionStream==='undefined')throw new Error('این مرورگر از خواندن XLSX پشتیبانی نمی‌کند؛ Chrome/Edge جدید یا CSV استفاده کنید.');
+        let size=0;const chunks=[];const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        const reader=stream.getReader();
+        try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>o.size||size>32*1024*1024){await reader.cancel();throw new Error('حجم بازشده Excel نامعتبر است.');}chunks.push(value);}}finally{reader.releaseLock();}
+        bytes=new Uint8Array(size);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length;}
+      }else if(o.method!==0)throw new Error('نوع فشرده‌سازی فایل Excel پشتیبانی نمی‌شود.');
+      if(bytes.length!==o.size||crc32(bytes)!==o.crc)throw new Error('داده فایل Excel آسیب دیده است.');
+      return td.decode(bytes);
+    }};
+  }
+  function letters(n){let out='';for(n++;n>0;n=Math.floor((n-1)/26))out=String.fromCharCode(65+(n-1)%26)+out;return out;}
+  function colIndex(ref){const m=/^([A-Z]+)\d+$/i.exec(ref||'');if(!m)return -1;let i=0;for(const c of m[1].toUpperCase())i=i*26+c.charCodeAt(0)-64;return i-1;}
+  function sheetXml(rows,widths,options={}){
+    const max=Math.max(1,...rows.map(r=>r.length)),end=letters(max-1)+Math.max(1,rows.length);
+    const cols=Array.from({length:max},(_,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(widths?.[i]||20)+'" customWidth="1"/>').join('');
+    const body=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>{
+      const ref=letters(j)+(i+1),style=i===0?' s="1"':'';
+      if(typeof v==='number'&&Number.isFinite(v))return '<c r="'+ref+'"'+style+'><v>'+v+'</v></c>';
+      if(typeof v==='boolean')return '<c r="'+ref+'" t="b"'+style+'><v>'+(v?1:0)+'</v></c>';
+      return '<c r="'+ref+'" t="inlineStr"'+style+'><is><t xml:space="preserve">'+xml(v)+'</t></is></c>';
+    }).join('')+'</row>').join('');
+    return XML+'<worksheet xmlns="'+NS+'"><dimension ref="A1:'+end+'"/><sheetViews><sheetView workbookViewId="0" rightToLeft="1">'+(options.freeze?'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>':'')+'</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/><cols>'+cols+'</cols><sheetData>'+body+'</sheetData>'+(options.filter&&rows.length>1?'<autoFilter ref="A1:'+end+'"/>':'')+'</worksheet>';
+  }
+  function write(sheets){
+    const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+    const files={
+      '[Content_Types].xml':XML+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>',
+      '_rels/.rels':XML+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+      'xl/workbook.xml':XML+'<workbook xmlns="'+NS+'" xmlns:r="'+rel+'"><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.name)+'" sheetId="'+(i+1)+'"'+(s.hidden?' state="hidden"':'')+' r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>',
+      'xl/_rels/workbook.xml.rels':XML+'<Relationships xmlns="'+pkg+'">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>',
+      'xl/styles.xml':XML+'<styleSheet xmlns="'+NS+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC90022"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+    };
+    sheets.forEach((s,i)=>files['xl/worksheets/sheet'+(i+1)+'.xml']=sheetXml(s.rows,s.widths,s));
+    return zip(files);
+  }
+  function parseXml(text){if(/<!DOCTYPE|<!ENTITY/i.test(text))throw new Error('XML فایل Excel نامعتبر است.');const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw new Error('XML فایل Excel نامعتبر است.');return doc;}
+  const els=(x,name)=>Array.from(x.getElementsByTagNameNS('*',name));
+  const child=(x,name)=>Array.from(x.children).find(c=>c.localName===name);
+  function targetPath(t){if(!t||/^[a-z]+:/i.test(t))throw new Error('مسیر شیت Excel معتبر نیست.');const segments=(t.startsWith('/')?t.slice(1):'xl/'+t).split('/'),out=[];for(const seg of segments){if(seg==='..')out.pop();else if(seg&&seg!=='.')out.push(seg);}return out.join('/');}
+  async function read(buffer){
+    const z=await unzip(buffer),wb=parseXml(await z.text('xl/workbook.xml')),rels=parseXml(await z.text('xl/_rels/workbook.xml.rels'));
+    const relsMap=new Map(els(rels,'Relationship').map(r=>[r.getAttribute('Id'),r.getAttribute('Target')]));
+    const sharedText=await z.text('xl/sharedStrings.xml',true);
+    const shared=sharedText?els(parseXml(sharedText),'si').map(x=>els(x,'t').map(t=>t.textContent).join('')):[];
+    const defs=els(wb,'sheet').map(s=>({name:s.getAttribute('name'),id:s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id'),hidden:s.getAttribute('state')==='hidden'||s.getAttribute('state')==='veryHidden'}));
+    if(!defs.length)throw new Error('فایل Excel هیچ شیتی ندارد.');
+    const props=els(wb,'workbookPr')[0],date1904=!!props&&['1','true'].includes(props.getAttribute('date1904'));
+    async function readSheet(s){
+      const doc=parseXml(await z.text(targetPath(relsMap.get(s.id)))),rows=[];let maxCols=0;
+      const rs=els(doc,'row');if(rs.length>5200)throw new Error('حداکثر ۵۰۰۰ ردیف داده در هر Import مجاز است.');
+      for(const row of rs){
+        const cells=Array.from(row.children).filter(x=>x.localName==='c'),r=[];let pos=0;
+        for(const c of cells){
+          const col=colIndex(c.getAttribute('r'));pos=col>=0?col:pos;
+          if(pos>=200)throw new Error('تعداد ستون‌های Excel بیش از حد مجاز است.');
+          if(child(c,'f'))throw new Error('در شیت '+s.name+' فرمول وجود دارد. ابتدا با Paste Values فرمول‌ها را به مقدار تبدیل کنید.');
+          const typ=c.getAttribute('t'),val=child(c,'v')?.textContent??'';let value='';
+          if(typ==='inlineStr')value=els(c,'t').map(x=>x.textContent).join('');
+          else if(typ==='s'){const ix=Number(val);if(!Number.isInteger(ix)||ix<0||ix>=shared.length)throw new Error('رشته ذخیره‌شده Excel نامعتبر است.');value=shared[ix];}
+          else if(typ==='e')throw new Error('یک سلول Excel دارای خطاست.');
+          else if(typ==='b')value=val==='1'?'TRUE':'FALSE';
+          else if(typ==='str'||typ==='d')value=val;
+          else if(val!=='')value=Number.isFinite(Number(val))?Number(val):val;
+          r[pos++]=value;maxCols=Math.max(maxCols,pos);
+        }
+        if(r.some(x=>x!==''&&x!==undefined))rows.push(r);
+      }
+      return rows.map(r=>Array.from({length:maxCols},(_,i)=>r[i]??''));
+    }
+    const data=defs.find(s=>s.name.toUpperCase()==='STORES')||defs.find(s=>!s.hidden&&s.name.toUpperCase()!=='USERS')||defs[0];
+    const original=defs.find(s=>s.name.toUpperCase()==='_DM_ORIGINAL');
+    const rows=await readSheet(data),baseline=original?await readSheet(original):null;
+    function dates(matrix){if(!matrix?.length)return;const ix=matrix[0].findIndex(x=>String(x).replace(/[_\s]/g,'').toLowerCase()==='openingdate');if(ix<0)return;for(let i=1;i<matrix.length;i++){const raw=matrix[i][ix];if(typeof raw==='number'&&raw>=1&&raw<=2958465){const base=Date.UTC(date1904?1904:1899,date1904?0:11,date1904?1:30);const date=new Date(base+Math.floor(raw)*86400000);if(Number.isFinite(date.getTime()))matrix[i][ix]=date.toISOString().slice(0,10);}}}
+    dates(rows);dates(baseline);
+    return {rows,baseline,sheetName:data.name};
+  }
+  return {write,read};
+})();
+
+/* V88 — Store Master Excel round-trip and safe preview */
+const STORE_EXCEL_FIELDS=['storeCode','storeName','executiveRef','regionalRef','areaHeadRef','openingDate','lat','lng','locationStatus','active'];
+const STORE_REFERENCE_FIELDS=['executiveName','regionalManagerName','areaHeadName','nearestStoreCode','nearestStoreDistanceM','locationNote'];
+let storeImportBaselineV88=null,storeImportRevisionV88=0,storeImportValidatedV88=null,storeImportFileBusyV88=false,storeImportApplyBusyV88=false,storeImportPreviewBusyV88=false;
+function refreshStoreAreaHeadFilterV88(){
+  const sel=document.getElementById('storeAreaHeadFilter');if(!sel)return;
+  const previous=sel.value||'ALL',d=state.storeMaster||{},heads=new Map();
+  (d.users?.areaHeads||[]).forEach(u=>{
+    const id=String(u.userId||'').trim();if(id)heads.set(id,{id,name:String(u.fullName||u.username||id),inactive:u.active===false});
+  });
+  (d.stores||[]).forEach(s=>{const id=String(s.areaHeadUserId||'').trim();if(id&&!heads.has(id))heads.set(id,{id,name:String(s.areaHeadName||id),inactive:false});});
+  const options=[...heads.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa')||a.id.localeCompare(b.id));
+  sel.innerHTML='<option value="ALL">همه رؤسای ناحیه</option><option value="__UNASSIGNED__">بدون رئیس ناحیه</option>'+options.map(h=>'<option value="'+esc(h.id)+'">'+esc(h.name+' · '+h.id+(h.inactive?' · غیرفعال':''))+'</option>').join('');
+  sel.value=[...sel.options].some(o=>o.value===previous)?previous:'ALL';
+}
+function storeMasterExcelRowV88(s){
+  const n=x=>x==null?'':x;
+  return [String(n(s.storeCode)),String(n(s.storeName)),String(n(s.executiveUserId)),String(n(s.regionalUserId)),String(n(s.areaHeadUserId)),String(n(s.openingDate)),n(s.lat),n(s.lng),String(n(s.locationStatus)),s.active?'TRUE':'FALSE',String(n(s.executiveName)),String(n(s.regionalManagerName)),String(n(s.areaHeadName)),String(n(s.nearestStoreCode)),n(s.nearestStoreDistanceM),String(n(s.locationNote))];
+}
+function exportStoreMasterExcel(){
+  if(!state.storeMasterLoaded||state.storeMasterLoading){toast('ابتدا اطلاعات فروشگاه‌ها را دریافت کنید.','error');return;}
+  const stores=filteredStores();
+  if(!stores.length){toast('در فیلتر فعلی فروشگاهی برای خروجی وجود ندارد.','error');return;}
+  try{
+    const rows=stores.map(storeMasterExcelRowV88);
+    const users=[['role','userId','fullName','regionalUserId','executiveUserId','active']];
+    const directory=state.storeMaster?.users||{};
+    [['executives','EXECUTIVE_MANAGER'],['regionals','REGIONAL_MANAGER'],['areaHeads','AREA_HEAD']].forEach(([key,role])=>{
+      (directory[key]||[]).forEach(u=>users.push([role,String(u.userId||''),String(u.fullName||u.username||''),String(u.regionalUserId||''),String(u.executiveUserId||''),u.active===false?'FALSE':'TRUE']));
+    });
+    const blob=StoreExcelV88.write([
+      {name:'STORES',rows:[[...STORE_EXCEL_FIELDS,...STORE_REFERENCE_FIELDS],...rows],widths:[17,42,18,18,18,25,16,16,23,14,32,32,32,18,18,42],freeze:true,filter:true},
+      {name:'USERS',rows:users,widths:[25,18,36,19,19,14],freeze:true,filter:true},
+      {name:'GUIDE',rows:[['ستون / موضوع','راهنما'],['storeCode','شناسه یکتا؛ کد فروشگاه را تغییر ندهید.'],['storeName','نام فروشگاه'],['executiveRef / regionalRef / areaHeadRef','شناسه کاربر یا نام دقیق؛ برای انتخاب شناسه به شیت USERS مراجعه کنید.'],['openingDate','تاریخ افتتاح؛ به صورت متن یا تاریخ Excel'],['lat / lng','عرض و طول جغرافیایی؛ برای تغییر مختصات هر دو ستون را حفظ کنید.'],['locationStatus','OK / REVIEW_NEARBY / REVIEW_CRITICAL؛ کنترل نهایی وضعیت GPS با سامانه است.'],['active','TRUE یا FALSE (فعال / غیرفعال)'],['ستون‌های نام مدیران و نزدیک‌ترین فروشگاه','اطلاعات مرجع؛ فقط ستون‌های اصلی قابل اعمال هستند.'],['Import','فقط تغییرات نسبت به خروجی اولیه ارسال می‌شوند؛ فروشگاه‌های حذف‌شده از فایل غیرفعال نمی‌شوند.'],['_DM_ORIGINAL','شیت مخفی مرجع مقایسه؛ تغییر داده نشود.']],widths:[43,100]},
+      {name:'_DM_ORIGINAL',hidden:true,rows:[STORE_EXCEL_FIELDS,...rows.map(r=>r.slice(0,STORE_EXCEL_FIELDS.length))]}
+    ]);
+    const link=document.createElement('a'),url=URL.createObjectURL(blob);
+    const stamp=new Date().toISOString().slice(0,10),head=document.getElementById('storeAreaHeadFilter')?.value||'ALL';
+    link.href=url;link.download='DailyMarket_Stores_'+(head==='ALL'?'Filtered':head.replace(/[^a-zA-Z0-9_-]/g,''))+'_'+stamp+'.xlsx';
+    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    toast('خروجی Excel شامل '+stores.length+' فروشگاه آماده شد.','success');
+  }catch(e){toast(e.message||'خطا در ساخت فایل Excel','error');}
+}
 function normalizeImportHeader(h){
-  const k=String(h||'').trim().replace(/\s+/g,'').toLowerCase();
-  const map={
-    storecode:'storeCode',store_code:'storeCode','کدفروشگاه':'storeCode',
-    storename:'storeName',store_name:'storeName','نامفروشگاه':'storeName',
-    executiveref:'executiveRef',executive:'executiveRef','مدیراجرایی':'executiveRef',
-    regionalref:'regionalRef',regional:'regionalRef','مدیرمنطقه':'regionalRef',
-    areaheadref:'areaHeadRef',areahead:'areaHeadRef','رئیسناحیه':'areaHeadRef',
-    openingdate:'openingDate','تاریخافتتاح':'openingDate',
-    lat:'lat',latitude:'lat',lng:'lng',longitude:'lng',
-    locationstatus:'locationStatus',active:'active','فعال':'active'
-  };
-  return map[k]||h.trim();
+  const k=String(h??'').replace(/^\uFEFF/,'').trim().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s_\u200c-]+/g,'').toLowerCase();
+  const map={storecode:'storeCode','کدفروشگاه':'storeCode',storename:'storeName','نامفروشگاه':'storeName',executiveref:'executiveRef',executive:'executiveRef',executiveuserid:'executiveRef','مدیراجرایی':'executiveRef',regionalref:'regionalRef',regional:'regionalRef',regionalmanager:'regionalRef',regionaluserid:'regionalRef','مدیرمنطقه':'regionalRef',areaheadref:'areaHeadRef',areahead:'areaHeadRef',areaheaduserid:'areaHeadRef','رئیسناحیه':'areaHeadRef','رییسناحیه':'areaHeadRef',openingdate:'openingDate','تاریخافتتاح':'openingDate',lat:'lat',latitude:'lat',lng:'lng',longitude:'lng',locationstatus:'locationStatus',active:'active','فعال':'active'};
+  return map[k]||null;
+}
+function parseStoreDelimitedV88(text){
+  text=String(text??'').replace(/^\uFEFF/,'');if(!text.trim())throw new Error('داده‌ای برای Import وارد نشده است.');
+  const first=text.split(/\r?\n/,1)[0],delimiter=first.includes('\t')?'\t':first.includes(';')&&!first.includes(',')?';':',';
+  const rows=[];let row=[],cell='',quoted=false,started=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else quoted=false;}else cell+=c;continue;}
+    if(c==='"'&&!started&&!cell){quoted=true;started=true;continue;}
+    if(c===delimiter){row.push(cell);cell='';started=false;continue;}
+    if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()!==''))rows.push(row);row=[];cell='';started=false;continue;}
+    cell+=c;started=true;
+  }
+  if(quoted)throw new Error('علامت نقل‌قول در فایل CSV/TSV کامل نیست.');
+  row.push(cell);if(row.some(x=>x.trim()!==''))rows.push(row);
+  return rows;
+}
+function matrixToStoreRowsV88(matrix){
+  if(!Array.isArray(matrix)||matrix.length<2)throw new Error('حداقل Header و یک ردیف داده لازم است.');
+  const headers=matrix[0].map(normalizeImportHeader),seen=new Set();
+  for(const key of headers){if(key){if(seen.has(key))throw new Error('ستون «'+key+'» در فایل تکراری است.');seen.add(key);}}
+  if(!seen.has('storeCode'))throw new Error('ستون storeCode (کد فروشگاه) در فایل وجود ندارد.');
+  const rows=[];
+  matrix.slice(1).forEach((line,i)=>{
+    if(!line.some(v=>String(v??'').trim()))return;
+    const r={};headers.forEach((key,j)=>{if(key)r[key]=String(line[j]??'').trim();});
+    if(!r.storeCode)throw new Error('کد فروشگاه در ردیف '+(i+2)+' خالی است.');
+    rows.push(r);
+  });
+  if(!rows.length)throw new Error('ردیف فروشگاه برای Import پیدا نشد.');
+  if(rows.length>5000)throw new Error('حداکثر ۵۰۰۰ ردیف در هر Import مجاز است.');
+  const codes=new Set();for(const r of rows){if(codes.has(r.storeCode))throw new Error('کد فروشگاه '+r.storeCode+' در فایل تکراری است.');codes.add(r.storeCode);}
+  return rows;
+}
+function canonicalStoreValueV88(k,value){
+  let s=String(value??'').trim();
+  if(k==='active'){const v=s.toLowerCase();if(['true','1','yes','y','active','فعال','بله'].includes(v))return 'TRUE';if(['false','0','no','n','inactive','غیرفعال','غيرفعال','خیر'].includes(v))return 'FALSE';}
+  if((k==='lat'||k==='lng')&&s!==''&&Number.isFinite(Number(s)))return String(Number(s));
+  if(k==='locationStatus')return s.toUpperCase();
+  return s;
+}
+function diffStoreImportV88(rows,baseline){
+  if(!baseline)return rows;
+  const before=new Map(baseline.map(r=>[r.storeCode,r])),out=[];
+  for(const now of rows){
+    const old=before.get(now.storeCode);if(!old)throw new Error('کد '+now.storeCode+' در خروجی اولیه نیست. کد فروشگاه را تغییر ندهید؛ برای افزودن فروشگاه از Import عادی استفاده کنید.');
+    const patch={storeCode:now.storeCode};
+    for(const k of STORE_EXCEL_FIELDS.slice(1)){
+      if(Object.hasOwn(now,k)&&canonicalStoreValueV88(k,now[k])!==canonicalStoreValueV88(k,old[k]))patch[k]=now[k];
+    }
+    if(Object.hasOwn(patch,'lat')||Object.hasOwn(patch,'lng')){
+      patch.lat=Object.hasOwn(now,'lat')?now.lat:old.lat;patch.lng=Object.hasOwn(now,'lng')?now.lng:old.lng;
+      if((!patch.lat)!==(!patch.lng))throw new Error('برای فروشگاه '+now.storeCode+' مختصات هر دو ستون باید معتبر یا هر دو خالی باشد.');
+    }
+    if(Object.keys(patch).length>1)out.push(patch);
+  }
+  return out;
+}
+function storeMatrixToTextV88(rows){
+  const q=x=>{const s=String(x??'');return /["\t\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  return rows.map(r=>r.map(q).join('\t')).join('\n');
+}
+function invalidateStoreImportV88(){
+  storeImportRevisionV88++;
+  storeImportValidatedV88=null;state.storeImportRows=null;state.storeImportPreview=null;
+  storeImportPreview.classList.add('hidden');storeImportApplyBtn.disabled=true;
+}
+function storeImportTextChangedV88(){invalidateStoreImportV88();}
+function storeImportOptionChangedV88(){invalidateStoreImportV88();}
+function openStoreImport(){
+  if(storeImportApplyBusyV88)return;
+  storeImportBaselineV88=null;storeImportText.value='';storeImportFile.value='';storeImportFileMeta.textContent='هنوز فایلی انتخاب نشده است.';
+  storeImportDeactivate.checked=false;storeImportDeactivate.disabled=false;invalidateStoreImportV88();storeImportModal.classList.remove('hidden');
+}
+function closeStoreImport(){if(storeImportApplyBusyV88)return;invalidateStoreImportV88();storeImportModal.classList.add('hidden');}
+async function handleStoreImportFileV88(event){
+  const file=event.target.files?.[0];if(!file)return;
+  if(storeImportApplyBusyV88||storeImportFileBusyV88||storeImportPreviewBusyV88){event.target.value='';return;}
+  storeImportFileBusyV88=true;storeImportBaselineV88=null;storeImportDeactivate.checked=false;storeImportDeactivate.disabled=false;storeImportText.value='';
+  invalidateStoreImportV88();const rev=storeImportRevisionV88;storeImportFileMeta.textContent=file.name+' · در حال خواندن...';storeImportPreviewBtn.disabled=true;
+  try{
+    if(file.size>20*1024*1024)throw new Error('حداکثر حجم فایل ۲۰ مگابایت است.');
+    let matrix,baseline=null;
+    if(/\.xlsx$/i.test(file.name)){const data=await StoreExcelV88.read(await file.arrayBuffer());matrix=data.rows;if(data.baseline)baseline=matrixToStoreRowsV88(data.baseline);}
+    else if(/\.(csv|tsv|txt)$/i.test(file.name))matrix=parseStoreDelimitedV88(await file.text());
+    else throw new Error('فایل را با فرمت .xlsx یا .csv ذخیره کنید.');
+    const full=matrixToStoreRowsV88(matrix);
+    if(rev!==storeImportRevisionV88)return;
+    storeImportBaselineV88=baseline;
+    storeImportText.value=storeMatrixToTextV88(matrix);
+    if(baseline){storeImportDeactivate.checked=false;storeImportDeactivate.disabled=true;}
+    storeImportFileMeta.textContent=file.name+' · '+full.length+' ردیف'+(baseline?' · خروجی Master، فقط تغییرات اعمال می‌شوند':' · آماده پیش‌نمایش');
+  }catch(e){if(rev===storeImportRevisionV88){storeImportFileMeta.textContent='خواندن فایل ناموفق بود.';toast(e.message||'خطا در خواندن Excel','error');}}
+  finally{storeImportFileBusyV88=false;storeImportPreviewBtn.disabled=false;}
 }
 function parseStoreImportText(){
-  const text=String(storeImportText.value||'').trim();if(!text)throw new Error('داده‌ای برای Import وارد نشده است.');
-  const lines=text.split(/\r?\n/).filter(x=>x.trim());if(lines.length<2)throw new Error('حداقل Header و یک ردیف داده لازم است.');
-  const delim=lines[0].includes('\t')?'\t':',';
-  const headers=splitImportLine(lines[0],delim).map(normalizeImportHeader);
-  return lines.slice(1).map(line=>{const cells=splitImportLine(line,delim);const o={};headers.forEach((h,i)=>o[h]=cells[i]??'');return o;});
+  const rows=matrixToStoreRowsV88(parseStoreDelimitedV88(storeImportText.value));
+  if(!storeImportBaselineV88)return rows;
+  return diffStoreImportV88(rows,storeImportBaselineV88);
 }
 async function previewStoreImport(){
+  if(storeImportFileBusyV88||storeImportApplyBusyV88||storeImportPreviewBusyV88)return;
+  invalidateStoreImportV88();const rev=storeImportRevisionV88;
+  storeImportPreviewBusyV88=true;storeImportPreviewBtn.disabled=true;
   try{
-    const rows=parseStoreImportText();state.storeImportRows=rows;
+    const rows=parseStoreImportText(),deactivate=!!storeImportDeactivate.checked&&!storeImportBaselineV88;
+    if(!rows.length){toast('در فایل Excel تغییری نسبت به خروجی اولیه وجود ندارد.','success');return;}
     loading(true,'در حال بررسی Import...');
-    const r=await DMAuth.apiPost('adminStoreImportPreview',{rowsJson:JSON.stringify(rows),deactivateMissing:String(storeImportDeactivate.checked)},70000);
+    const r=await DMAuth.apiPost('adminStoreImportPreview',{rowsJson:JSON.stringify(rows),deactivateMissing:String(deactivate)},70000);
+    if(rev!==storeImportRevisionV88)return;
     if(!r?.success)throw new Error(r?.message||'پیش‌نمایش Import ناموفق بود.');
-    state.storeImportPreview=r;
+    state.storeImportRows=rows;state.storeImportPreview=r;
     const s=r.summary||{};
-    storeImportSummary.innerHTML=[['ردیف',s.rows||0],['جدید',s.newCount||0],['بروزرسانی',s.updateCount||0],['بدون تغییر',s.noChangeCount||0],['خطا',s.errorCount||0]].map(x=>`<div class="db-box"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('');
-    storeImportBody.innerHTML=(r.preview||[]).slice(0,150).map(x=>`<tr><td>${x.index}</td><td>${esc(x.storeCode)}</td><td>${esc(x.storeName)}</td><td><span class="badge ${x.status==='ERROR'?'red':x.status==='NEW'?'green':x.status==='UPDATE'?'blue':'gray'}">${esc(x.status)}</span></td><td>${esc((x.errors||[]).join(' | ')||(x.changedFields||[]).join(', ')||'—')}</td></tr>`).join('');
+    storeImportSummary.innerHTML=[['ردیف ارسالی',s.rows??rows.length],['جدید',s.newCount||0],['بروزرسانی',s.updateCount||0],['بدون تغییر',s.noChangeCount||0],['غیرفعال‌سازی',s.deactivateCount||0],['خطا',s.errorCount||0]].map(x=>'<div class="db-box"><strong>'+esc(x[1])+'</strong><span>'+esc(x[0])+'</span></div>').join('');
+    const priority={ERROR:0,DEACTIVATE:1,UPDATE:2,NEW:3,NO_CHANGE:4}, all=r.preview||[];
+    const ordered=all.slice().sort((a,b)=>(priority[a.status]??5)-(priority[b.status]??5));
+    const labels={ERROR:'خطا',DEACTIVATE:'غیرفعال‌سازی',UPDATE:'بروزرسانی',NEW:'جدید',NO_CHANGE:'بدون تغییر'};
+    storeImportBody.innerHTML=ordered.slice(0,150).map(x=>'<tr><td>'+esc(x.index)+'</td><td>'+esc(x.storeCode)+'</td><td>'+esc(x.storeName)+'</td><td><span class="badge '+(x.status==='ERROR'||x.status==='DEACTIVATE'?'red':x.status==='NEW'?'green':x.status==='UPDATE'?'blue':'gray')+'">'+esc(labels[x.status]||x.status)+'</span></td><td>'+esc((x.errors||[]).join(' | ')||(x.changedFields||[]).join(', ')||'—')+'</td></tr>').join('');
+    storeImportPreviewLimitV88.textContent=all.length>150?'نمایش ۱۵۰ ردیف اول با اولویت خطا و تغییر از '+all.length+' ردیف؛ خلاصه بالا شامل تمام ردیف‌هاست.':'';
     storeImportPreview.classList.remove('hidden');
-    storeImportApplyBtn.disabled=Number(s.errorCount||0)>0;
-  }catch(e){toast(e.message||'خطا در Import','error');}
-  finally{loading(false);}
+    const changes=Number(s.newCount||0)+Number(s.updateCount||0)+Number(s.deactivateCount||0);
+    if(Number(s.errorCount||0)===0&&changes>0){storeImportValidatedV88={rows:JSON.stringify(rows),deactivate,revision:rev,changes,deactivateCount:Number(s.deactivateCount||0)};storeImportApplyBtn.disabled=false;}
+    else if(!changes&&!Number(s.errorCount||0))toast('تغییری برای اعمال وجود ندارد.','success');
+  }catch(e){if(rev===storeImportRevisionV88)toast(e.message||'خطا در بررسی Import','error');}
+  finally{loading(false);storeImportPreviewBusyV88=false;storeImportPreviewBtn.disabled=false;}
 }
 async function applyStoreImport(){
-  if(!state.storeImportRows?.length)return;
-  if(!confirm('تغییرات Import روی Store Master اعمال شود؟'))return;
-  loading(true,'در حال اعمال Import...');
+  const checked=storeImportValidatedV88;
+  if(!checked||checked.revision!==storeImportRevisionV88||storeImportApplyBusyV88)return;
+  if(!confirm(checked.changes+' تغییر روی Master فروشگاه‌ها اعمال شود؟'+(checked.deactivateCount?'\nهشدار: '+checked.deactivateCount+' فروشگاه به دلیل نبودن در فایل غیرفعال خواهند شد.':'')))return;
+  storeImportApplyBusyV88=true;storeImportApplyBtn.disabled=true;loading(true,'در حال اعمال Import...');
   try{
     window.DMAdminFast?.markDirty?.();
-    const r=await DMAuth.apiPost('adminStoreBulkApply',{rowsJson:JSON.stringify(state.storeImportRows),deactivateMissing:String(storeImportDeactivate.checked)},90000);
+    const r=await DMAuth.apiPost('adminStoreBulkApply',{rowsJson:checked.rows,deactivateMissing:String(checked.deactivate)},90000);
     if(!r?.success)throw new Error(r?.message||'اعمال Import ناموفق بود.');
-    toast(r.message||'Import اعمال شد.','success');closeStoreImport();
+    toast(r.message||'Import اعمال شد.','success');storeImportApplyBusyV88=false;closeStoreImport();
     state.storeMasterLoaded=false;await loadStoreMaster(true);
-  }catch(e){toast(e.message||'خطا در اعمال Import','error');}
-  finally{loading(false);}
+  }catch(e){toast((e.message||'خطا در اعمال Import')+'؛ ابتدا اطلاعات را دوباره بررسی و Preview کنید.','error');invalidateStoreImportV88();}
+  finally{storeImportApplyBusyV88=false;loading(false);}
 }
 
 function renderOverview(){const d=state.data,s=d.summary||{},o=d.operations||{},ses=d.sessions||{};sUsersActive.textContent=s.usersActive??0;sSessions.textContent=s.activeSessions??0;sGpsIssues.textContent=s.gpsIssues??0;sErrors.textContent=s.errors24h??0;sStores.textContent=s.storesTotal??0;oRoutes.textContent=o.routesToday??0;oVisits.textContent=o.visitsToday??0;oCompleted.textContent=o.completedToday??0;oPending.textContent=o.pendingGps??0;const rate=o.visitsToday?Math.round((o.completedToday/o.visitsToday)*100):0;completionRate.textContent=rate+'%';completionBar.style.width=Math.min(100,rate)+'%';serverTime.textContent='Backend V'+d.version+' · '+fmtDate(d.serverTime);const db=d.database||{};dbGrid.innerHTML=Object.keys(db).map(k=>`<div class="db-box"><strong>${db[k]}</strong><span>${esc(k)}</span></div>`).join('');sessionGrid.innerHTML=`<div class="db-box"><strong>${ses.active||0}</strong><span>Active</span></div><div class="db-box"><strong>${ses.expiringSoon||0}</strong><span>انقضا تا 2 ساعت</span></div><div class="db-box"><strong>${ses.total||0}</strong><span>کل Session</span></div><div class="db-box"><strong>${ses.oldestActiveHours||0}</strong><span>قدیمی‌ترین Active (ساعت)</span></div>`;}
