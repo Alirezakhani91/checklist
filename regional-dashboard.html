@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#b4001b">
 <!-- Daily Market Regional Dashboard V32.1 Opening Name-Only + V32 Day Status + V29 Performance Excel Export + V27 TURBO -->
 <!-- REGIONAL MANAGER WRITE-PRIORITY HOTFIX: save is VIP, safe idempotent retry -->
+<!-- V83 NATIONWIDE GPS INBOX -->
+<!-- V84 REGIONAL NAVIGATION SAFE • based on V83 -->
 <title>مدیر منطقه | چک لیست دیلی مارکت</title>
 <!-- V51 ROUTE INSTANT: predictive Area Head warmup + smart session snapshots + non-blocking safe save -->
 <style>
@@ -249,6 +251,16 @@ button,input,select{font:inherit} button{cursor:pointer}.hidden{display:none!imp
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="dns-prefetch" href="//script.google.com">
+<style id="rm-v84-navigation-safe">
+#loadingScreen:not([data-rm-busy="1"]){display:none!important;pointer-events:none!important}
+#rmBootNoticeV84{margin:0 0 14px;padding:12px 15px;border:1px solid #dfe5ec;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.8rem;line-height:1.75;color:#374151}
+#rmBootNoticeV84[hidden]{display:none!important}
+#rmBootNoticeV84[data-mode="loading"]{border-color:#dae3f1;background:#f8faff}
+#rmBootNoticeV84[data-mode="error"]{border-color:#f0d7b4;background:#fff8ee;color:#8b4e14}
+#rmBootNoticeV84 .btn{flex:none;padding:7px 12px;font-size:.76rem}
+#routeView .planner[inert]{opacity:.60;pointer-events:none}
+@media(max-width:600px){#rmBootNoticeV84{align-items:flex-start;font-size:.75rem;padding:10px 12px;gap:8px}}
+</style>
 </head>
 <body>
 <script>
@@ -256,7 +268,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   try{document.getElementById('loadingScreen')?.classList.add('hidden');}catch(_){}
 });
 </script>
-<div class="loading-screen" id="loadingScreen"><div class="loader-card"><div class="spinner"></div><strong>در حال دریافت اطلاعات منطقه...</strong></div></div>
+<div class="loading-screen hidden" id="loadingScreen"><div class="loader-card"><div class="spinner"></div><strong>در حال دریافت اطلاعات منطقه...</strong></div></div>
 <div class="app">
   <aside class="sidebar">
     <div class="brand"><div class="brand-title">دیلی مارکت</div><div class="brand-sub">چک لیست · مدیریت بازدید</div></div>
@@ -267,7 +279,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <button class="nav-btn" id="navGps" onclick="switchView('gps')"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>تأیید GPS <span class="nav-count zero" id="gpsNavCount">0</span></button>
       <button class="nav-btn" id="navPerformance" onclick="switchView('performance')"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>گزارش عملکرد</button>
       <button class="nav-btn" id="navStoreHealth" onclick="switchView('health')"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M5 13v7h14v-7"/><path d="m8 12 2 2 5-5"/></svg>سلامت فروشگاه‌ها</button>
-      <button class="nav-btn" onclick="location.href='visit-history.html'"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/><path d="M4 4h16"/></svg>سوابق بازدید</button>
+      <button class="nav-btn" onclick="openVisitHistoryV84()"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/><path d="M4 4h16"/></svg>سوابق بازدید</button>
     </nav>
     <div class="side-foot"><button class="logout" onclick="DMAuth.logout()">خروج از حساب</button></div>
   </aside>
@@ -469,6 +481,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>
 
       <div id="routeView">
+      <div id="rmBootNoticeV84" role="status" aria-live="polite" data-mode="loading">
+        <span id="rmBootTextV84">در حال آماده‌سازی اطلاعات منطقه؛ سایر بخش‌های سامانه پس از بررسی نشست در دسترس هستند.</span>
+        <button id="rmBootRetryV84" type="button" class="btn btn-ghost" onclick="retryRegionalV84()" hidden>تلاش مجدد</button>
+      </div>
       <div class="welcome"><div><h2>برنامه‌ریزی بازدید رؤسای ناحیه</h2><p>Smart Route بر اساس SLA، چیدمان جغرافیایی، زمان واقعی بازدیدهای گذشته و کمترین جابه‌جایی مسیر را به‌صورت داینامیک می‌سازد.</p></div><span class="pill">تعداد بازدید روزانه داینامیک · حداکثر پیشنهادی ۶</span></div>
 
       <section class="stats">
@@ -478,7 +494,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="stat"><div><div class="num" id="statLocation">—</div><div class="label">مختصات نیازمند بررسی</div></div><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg></div></div>
       </section>
 
-      <section class="planner">
+      <section class="planner" inert aria-busy="true">
         <div class="planner-head">
           <div class="planner-title"><h3>Route Planner</h3><p>موتور V35 ابتدا SLA را پوشش می‌دهد، سپس فروشگاه‌ها را خوشه‌بندی و مسیر هر روز را بر اساس زمان و جغرافیا بهینه می‌کند.</p></div>
           <div class="controls">
@@ -566,6 +582,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           </div>
           <span class="gps-live"><span class="gps-live-dot"></span>متصل به درخواست‌های واقعی</span>
         </div>
+        <div id="gpsIntegrityNoticeV83" role="status" class="hidden" style="border:1px solid #f0ddb5;background:#fff7e7;color:#775715;border-radius:12px;padding:10px 14px;font-size:.75rem"></div>
         <div class="gps-mode-tabs">
           <button class="gps-mode-btn active" id="gpsModeApproval" onclick="switchGpsMode('approval')">تأیید حضور <span class="gps-mode-count" id="approvalModeCount">0</span></button>
           <button class="gps-mode-btn" id="gpsModeCorrection" onclick="switchGpsMode('correction')">اصلاح لوکیشن <span class="gps-mode-count" id="correctionModeCount">0</span></button>
@@ -615,10 +632,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     <nav class="mobile-bottom">
       <button class="mobile-nav active" id="mobileRouteNav" onclick="switchView('route')"><svg viewBox="0 0 24 24"><path d="M6 3v18M18 3v18M6 7h7a3 3 0 0 1 0 6H9a3 3 0 0 0-3 3"/></svg>Route</button>
       <button class="mobile-nav" id="mobileRegionalChecklistNav" onclick="switchView('regionalChecklist')"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>سؤالات</button>
-      <button class="mobile-nav" id="mobileGpsNav" onclick="switchView('gps')"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/></svg>GPS</button>
+      <button class="mobile-nav" id="mobileGpsNav" onclick="switchView('gps')"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/></svg>GPS <span id="gpsMobileCount" hidden style="font-size:.6rem;font-weight:900;color:#b4001b"></span></button>
       <button class="mobile-nav" id="mobilePerformanceNav" onclick="switchView('performance')"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>عملکرد</button>
       <button class="mobile-nav" id="mobileStoreHealthNav" onclick="switchView('health')"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M5 13v7h14v-7"/></svg>سلامت</button>
-      <button class="mobile-nav" onclick="location.href='visit-history.html'"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>سوابق</button>
+      <button class="mobile-nav" onclick="openVisitHistoryV84()"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>سوابق</button>
       <button class="mobile-nav" onclick="DMAuth.logout()"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M14 3h6v18h-6"/></svg>خروج</button>
     </nav>
   </main>
@@ -721,7 +738,10 @@ const state={
   corrections:[],correctionFilter:'PENDING',correctionSummary:{pending:0,approved:0,rejected:0},correctionDecisionId:'',
   routeLoaded:false,planningMode:'REGIONAL_MANAGER',cannotVisitNotices:[],bootstrapSeq:0,performance:null,performanceLoaded:false,performancePeriodDays:7,performanceRefreshTimer:null,performanceStorePage:1,performanceStorePageSize:20,performanceExportTouched:false,
   regionalChecklistLoaded:false,regionalChecklistData:null,rqFilter:'ACTIVE',healthData:null,healthLoaded:false,health360:null,
-  routeSnapshotMem:{},routeWarmGeneration:0,routeSaving:false,routeSaveSeq:0
+  routeSnapshotMem:{},routeWarmGeneration:0,routeSaving:false,routeSaveSeq:0,
+  gpsReadCount:0,gpsDecisionCount:0,gpsPollBusy:false,gpsPollTimer:null,gpsSignature:null,gpsDisplayedSignature:null,gpsReviewCount:0,
+  rmAuthReady:false,rmBooting:false,rmRouteKey:'',rmBootstrapCount:0,rmBootstrapKey:'',rmBootstrapPromise:null,rmBootstrapOwner:0,
+  rmModalDepth:0,rmTruthTimer:null,rmGpsEventsInstalled:false,rmReturnHydrated:false
 };
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -738,7 +758,112 @@ function distanceM(a,b){const R=6371000,rad=Math.PI/180,p1=Number(a.lat)*rad,p2=
 function distanceText(m){m=Number(m||0);if(!m)return '';return m<1000?`${Math.round(m)} متر`:`${(m/1000).toFixed(1)} کیلومتر`;}
 function initials(name){const p=String(name||'م').trim().split(/\s+/);return (p[0]?.[0]||'م')+(p[1]?.[0]||'');}
 function toast(msg,type=''){const w=document.getElementById('toastWrap'),el=document.createElement('div');el.className='toast '+type;el.textContent=msg;w.appendChild(el);setTimeout(()=>el.remove(),4200);}
-function setLoading(on,text){DMLoading.set(!!on,text||'', 'loadingScreen');}
+// V84: only an explicit user operation may show the blocking layer.
+// A background bootstrap cannot orphan it, and nested operations balance.
+function setLoading(on,text){
+  const el=document.getElementById('loadingScreen');
+  if(on){
+    state.rmModalDepth++;
+    if(el){el.dataset.rmBusy='1';el.classList.remove('hidden');}
+    try{window.DMLoading?.set?.(true,text||'','loadingScreen');}catch(e){console.warn('[V84 loading]',e);}
+    return;
+  }
+  state.rmModalDepth=Math.max(0,state.rmModalDepth-1);
+  if(state.rmModalDepth)return;
+  try{window.DMLoading?.set?.(false,'','loadingScreen');}catch(e){console.warn('[V84 loading]',e);}
+  finally{if(el){delete el.dataset.rmBusy;el.classList.add('hidden');}}
+}
+function rmReleaseUnownedOverlayV84(){
+  if(state.rmModalDepth)return;
+  const el=document.getElementById('loadingScreen');
+  if(el){delete el.dataset.rmBusy;el.classList.add('hidden');}
+}
+function rmUserIdV84(){return String(state.user?.userId||'').trim();}
+function rmContextKeyV84(id=state.areaHeadId,week=state.weekStartIso){
+  return JSON.stringify([rmUserIdV84(),String(week||''),String(id||'').trim()]);
+}
+function rmRouteReadyV84(){
+  return !!(state.rmAuthReady&&state.routeLoaded&&state.rmRouteKey===rmContextKeyV84());
+}
+function rmRouteGuardV84(){
+  const p=document.querySelector('#routeView .planner'),ready=rmRouteReadyV84();
+  if(p){p.inert=!ready;p.setAttribute('aria-busy',ready?'false':'true');}
+  return ready;
+}
+function rmRequireRouteV84(){
+  if(rmRouteGuardV84())return true;
+  toast('اطلاعات این رئیس ناحیه و هفته هنوز آماده نیست. پس از دریافت اطلاعات دوباره تلاش کنید.','error');
+  return false;
+}
+function rmNoticeV84(mode,message){
+  const box=document.getElementById('rmBootNoticeV84'),txt=document.getElementById('rmBootTextV84'),btn=document.getElementById('rmBootRetryV84');
+  if(!box||!txt||!btn)return;
+  box.hidden=mode==='ready';box.dataset.mode=mode;txt.textContent=message||'';
+  btn.hidden=mode!=='error';
+}
+function rmMarkContextPendingV84(){
+  state.routeLoaded=false;
+  rmRouteGuardV84();
+  rmNoticeV84('loading','در حال دریافت اطلاعات رئیس ناحیه و هفته انتخاب‌شده…');
+}
+function rmReadDeadlineV84(fn,ms,message){
+  let timer=null;
+  return Promise.race([
+    Promise.resolve().then(fn),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})
+  ]).finally(()=>{if(timer!==null)clearTimeout(timer);});
+}
+function rmCacheScopeV84(res,week,id=''){
+  const owner=String(res?.manager?.userId||'').trim();
+  return !!(res?.success&&rmUserIdV84()&&owner===rmUserIdV84()&&String(res.week?.startIso||'')===String(week||'')&&(!id||String(res.selectedAreaHead?.userId||'').trim()===String(id).trim()));
+}
+const RM_RETURN_MAX_AGE_V84=30*60*1000;
+function rmReturnKeyV84(){return 'dmRegionalReturnV84:'+rmUserIdV84();}
+function rmRememberServerV84(res){
+  const data=res?.manager?.userId?res:Object.assign({},res,{manager:Object.assign({},state.user,res?.manager)});
+  if(!rmCacheScopeV84(data,state.weekStartIso,state.areaHeadId))return;
+  try{sessionStorage.setItem(rmReturnKeyV84(),JSON.stringify({t:Date.now(),data}));}catch(e){console.debug('[V84 return snapshot storage]',e?.message||e);}
+}
+function rmReadReturnV84(){
+  if(!rmUserIdV84())return null;
+  try{
+    const hit=JSON.parse(sessionStorage.getItem(rmReturnKeyV84())||'null');
+    const age=Date.now()-Number(hit?.t||0);
+    if(!hit||age<0||age>RM_RETURN_MAX_AGE_V84)return null;
+    const week=String(hit.data?.week?.startIso||'');
+    if(!rmCacheScopeV84(hit.data,week))return null;
+    return hit;
+  }catch(_){return null;}
+}
+function openVisitHistoryV84(){
+  try{
+    if(rmRouteReadyV84())sessionStorage.setItem(rmReturnKeyV84()+':hint',JSON.stringify({t:Date.now(),week:state.weekStartIso,id:state.areaHeadId}));
+  }catch(_){}
+  location.href='visit-history.html';
+}
+function rmReturnHintV84(){
+  try{
+    const fromHistory=new URL(document.referrer||location.href,location.href).pathname.endsWith('/visit-history.html');
+    const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+    if(!fromHistory&&!back)return null;
+    const x=JSON.parse(sessionStorage.getItem(rmReturnKeyV84()+':hint')||'null');
+    if(x&&Date.now()-x.t>=0&&Date.now()-x.t<=RM_RETURN_MAX_AGE_V84&&/^\d{4}-\d{2}-\d{2}$/.test(x.week))return x;
+  }catch(_){}
+  return null;
+}
+function rmHydrateReturnV84(expectedId=''){
+  const hit=rmReadReturnV84();
+  if(!hit||!rmCacheScopeV84(hit.data,state.weekStartIso,expectedId))return false;
+  if(!applyRegionalBootstrap(hit.data,expectedId,'cache'))return false;
+  state.rmReturnHydrated=true;
+  return true;
+}
+async function retryRegionalV84(){
+  if(state.rmBooting||state.rmBootstrapCount||state.routeSaving||state.rmModalDepth)return;
+  if(state.dirty){toast('ابتدا تغییرات برنامه را ثبت یا لغو کنید.','error');return;}
+  if(!state.rmAuthReady){await init();if(state.rmAuthReady)startGpsPollingV83();return;}
+  await loadBootstrap(state.areaHeadId,true,true);
+}
 function markDirty(kind='MANUAL'){
   state.dirty=true;
   if(kind==='MANUAL'){
@@ -770,13 +895,13 @@ function renderSaveState(){
   el.innerHTML=state.dirty?'<span class="dirty-dot"></span><strong>تغییرات ذخیره نشده</strong> · بعد از ثبت، برنامه برای رئیس ناحیه قابل مشاهده خواهد بود.':'<strong>برنامه ذخیره شده است.</strong> هر تغییر جدید را دوباره ثبت کنید.';
 }
 
-const ROUTE_SNAPSHOT_VERSION='V51.0';
-const ROUTE_SNAPSHOT_PREFIX='dmRouteInstantV51:';
+const ROUTE_SNAPSHOT_VERSION='V84.0';
+const ROUTE_SNAPSHOT_PREFIX='dmRouteInstantV84:';
 const ROUTE_SNAPSHOT_FRESH_MS=5*60*1000;
 const ROUTE_SNAPSHOT_MAX_STALE_MS=6*60*60*1000;
 
 function routeClone(v){try{return JSON.parse(JSON.stringify(v));}catch(_){return v;}}
-function routeSnapshotKey(areaHeadId,weekStartIso=state.weekStartIso){return `${String(weekStartIso||'')}|${String(areaHeadId||'').trim()}`;}
+function routeSnapshotKey(areaHeadId,weekStartIso=state.weekStartIso){return JSON.stringify([rmUserIdV84(),String(weekStartIso||''),String(areaHeadId||'').trim()]);}
 function routeSnapshotStorageKey(key){return ROUTE_SNAPSHOT_PREFIX+key;}
 function routeSnapshotPrune(){
   try{
@@ -794,6 +919,7 @@ function routeSnapshotPut(res,areaHeadId,weekStartIso=state.weekStartIso){
   if(!resolved)return false;
   if(res.selectedAreaHead&&String(res.selectedAreaHead.userId||'').trim()!==resolved)return false;
   const week=String(weekStartIso||res.week?.startIso||state.weekStartIso||'');
+  if(!rmCacheScopeV84(res,week,resolved))return false;
   const key=routeSnapshotKey(resolved,week);
   const entry={v:ROUTE_SNAPSHOT_VERSION,t:Date.now(),data:routeClone(res)};
   state.routeSnapshotMem[key]=entry;
@@ -808,17 +934,17 @@ function routeSnapshotGet(areaHeadId,weekStartIso=state.weekStartIso,maxAgeMs=RO
     try{entry=JSON.parse(sessionStorage.getItem(routeSnapshotStorageKey(key))||'null');}catch(_){entry=null;}
     if(entry)state.routeSnapshotMem[key]=entry;
   }
-  if(entry&&entry.v===ROUTE_SNAPSHOT_VERSION&&entry.data?.success&&(now-Number(entry.t||0))<=maxAgeMs)return entry;
+  if(entry&&entry.v===ROUTE_SNAPSHOT_VERSION&&rmCacheScopeV84(entry.data,week,id)&&(now-Number(entry.t||0))>=0&&(now-Number(entry.t||0))<=maxAgeMs)return entry;
   try{
     const hit=window.DMInstant?.peek?.('regionalBootstrap',{weekStartIso:week,areaHeadUserId:id},maxAgeMs);
-    if(hit?.data?.success){routeSnapshotPut(hit.data,id,week);return state.routeSnapshotMem[key]||{v:ROUTE_SNAPSHOT_VERSION,t:Date.now(),data:hit.data};}
+    if(rmCacheScopeV84(hit?.data,week,id))return {v:ROUTE_SNAPSHOT_VERSION,t:now-Math.max(0,Number(hit.ageMs||0)),data:hit.data};
   }catch(_){}
   return null;
 }
 function routeSnapshotApply(areaHeadId,weekStartIso=state.weekStartIso){
   const hit=routeSnapshotGet(areaHeadId,weekStartIso);
   if(!hit?.data?.success)return false;
-  const ok=applyRegionalBootstrap(hit.data,String(areaHeadId||'').trim());
+  const ok=applyRegionalBootstrap(hit.data,String(areaHeadId||'').trim(),'cache');
   if(ok){
     const age=Date.now()-Number(hit.t||0);
     window.DMInstant?.status?.(age<=ROUTE_SNAPSHOT_FRESH_MS?'Route آماده شد':'Route فوری • بروزرسانی در پس‌زمینه',age<=ROUTE_SNAPSHOT_FRESH_MS,900);
@@ -845,27 +971,24 @@ function scheduleRouteWarmup(){
   return;
 }
 async function refreshRouteSnapshotInBackground(areaHeadId,weekStartIso=state.weekStartIso){
-  if(state.routeSaving)return;
-  const id=String(areaHeadId||'').trim(),week=String(weekStartIso||'');if(!id||!week)return;
-  try{
-    const res=await DMAuth.apiPost('regionalBootstrap',{weekStartIso:week,areaHeadUserId:id},35000);
-    if(!res?.success)return;
-    routeSnapshotPut(res,id,week);
-    if(String(state.areaHeadId||'').trim()===id&&String(state.weekStartIso||'')===week&&!state.dirty&&!state.routeSaving){
-      applyRegionalBootstrap(res,id);
-    }
-  }catch(e){console.warn('[V51 route refresh]',e);}
+  if(state.routeSaving||state.dirty||String(weekStartIso)!==String(state.weekStartIso)||String(areaHeadId)!==String(state.areaHeadId))return;
+  return loadBootstrap(areaHeadId,true,false);
 }
+
 function showRouteSwitchPlaceholder(areaHeadId){
   const head=(state.areaHeads||[]).find(a=>String(a.userId||'').trim()===String(areaHeadId||'').trim());
   const list=document.getElementById('routeList');if(list)list.innerHTML=`<div class=\"empty-route\" style=\"min-height:180px\"><div><strong>${esc(head?.fullName||'رئیس ناحیه')}</strong><span>اطلاعات این Route در پس‌زمینه در حال آماده‌سازی است؛ صفحه قفل نشده است.</span></div></div>`;
   const pool=document.getElementById('storeList');if(pool)pool.innerHTML='';
 }
 
-function applyRegionalBootstrap(res,requestedId=''){
-  if(!res||!res.success)return false;
+function applyRegionalBootstrap(res,requestedId='',source='server'){
+  if(!res||!res.success||!state.rmAuthReady)return false;
+  const owner=String(res.manager?.userId||'').trim();
+  if(owner&&owner!==rmUserIdV84())return false;
+  if(String(res.week?.startIso||'')!==String(state.weekStartIso))return false;
+  if(source==='cache'&&!rmCacheScopeV84(res,state.weekStartIso,requestedId))return false;
   if(requestedId&&String(res.selectedAreaHead?.userId||'').trim()!==String(requestedId).trim())return false;
-  if(res.manager)state.user=res.manager;
+  if(res.manager)state.user=Object.assign({},state.user,res.manager,{userId:rmUserIdV84(),role:'REGIONAL_MANAGER'});
   state.summary=res.summary||{};
   state.settings=res.settings||state.settings;
   state.areaHeads=res.areaHeads||[];
@@ -878,21 +1001,26 @@ function applyRegionalBootstrap(res,requestedId=''){
   state.days=(res.week?.days||[]).map((d,i)=>({dateIso:d.dateIso,items:(d.items||[]).map(item=>Object.assign({},state.storeMap[item.storeCode]||{},item)),routeId:d.routeId||'',status:d.status||'DRAFT',sourceType:d.sourceType||'',isUnavailable:!!(d.isUnavailable||d.isLeave),isLeave:!!d.isLeave,dayStatus:d.dayStatus||d.leave||null,leave:d.leave||d.dayStatus||null,smartMeta:d.smartMeta||null}));
   state.smartSuggestion=null;
   state.selectedDayIso=state.days.some(d=>d.dateIso===state.selectedDayIso)?state.selectedDayIso:(state.days[0]?.dateIso||'');
-  state.dirty=false;state.sourceType='MANUAL';state.routeLoaded=true;
+  state.dirty=false;state.sourceType='MANUAL';state.routeLoaded=false;state.rmRouteKey='';
   renderAll();
-  try{window.DMRegionalSnapshot?.write?.(res,state.user?.userId,state.weekStartIso);}catch(_){}
-  window.DMZeroCacheV2?.markReady?.('regional-bootstrap-ready');
+  state.routeLoaded=true;state.rmRouteKey=rmContextKeyV84();
+  rmRouteGuardV84();
+  if(source==='server'){
+    try{window.DMRegionalSnapshot?.write?.(res,state.user?.userId,state.weekStartIso);}catch(_){}
+    rmRememberServerV84(res);
+    rmNoticeV84('ready','');
+  }else{
+    rmNoticeV84('loading','آخرین اطلاعات ذخیره‌شده نمایش داده شده است؛ همگام‌سازی در پس‌زمینه انجام می‌شود.');
+  }
+  try{window.DMZeroCacheV2?.markReady?.('regional-bootstrap-ready');}catch(_){}
   return true;
 }
 
-function hydrateRegionalInstant(){
+function hydrateRegionalInstant(expectedId=''){
   try{
-    const params={weekStartIso:state.weekStartIso,areaHeadUserId:''};
+    const params={weekStartIso:state.weekStartIso,areaHeadUserId:expectedId};
     const hit=window.DMInstant?.peek?.('regionalBootstrap',params,6*60*60*1000);
-    if(hit?.data?.success&&applyRegionalBootstrap(hit.data,'')){
-      setLoading(false);
-      return true;
-    }
+    if(rmCacheScopeV84(hit?.data,state.weekStartIso,expectedId)&&applyRegionalBootstrap(hit.data,expectedId,'cache'))return true;
   }catch(_){}
   return false;
 }
@@ -907,18 +1035,11 @@ function paintRegionalUser_(u){
   document.getElementById('regionText').textContent=(u.regionalManagerName||u.fullName)+' · برنامه‌ریزی و مدیریت مسیر رؤسای ناحیه';
 }
 
-function hydrateRegionalPersistent_(){
+function hydrateRegionalPersistent_(expectedId=''){
   try{
-    const hit=window.DMRegionalSnapshot?.read?.(state.user?.userId,state.weekStartIso);
-    if(hit?.data?.success&&applyRegionalBootstrap(hit.data,'')){
+    const hit=window.DMRegionalSnapshot?.read?.(rmUserIdV84(),state.weekStartIso);
+    if(rmCacheScopeV84(hit?.data,state.weekStartIso,expectedId)&&applyRegionalBootstrap(hit.data,expectedId,'cache')){
       window.__dmRegionalPersistentHit=hit;
-      setLoading(false);
-      const mins=Math.max(0,Math.floor((hit.ageMs||0)/60000));
-      window.DMRegionalSnapshot?.status?.(
-        hit.dirty?'⚡ نمایش فوری • همگام‌سازی تغییرات…':
-        (mins<1?'⚡ نمایش فوری':'⚡ نمایش فوری • '+mins+' دقیقه قبل'),
-        false
-      );
       return true;
     }
   }catch(_){}
@@ -926,126 +1047,150 @@ function hydrateRegionalPersistent_(){
 }
 
 async function validateRegionalSessionBackground_(){
-  if(state.routeSaving){
-    setTimeout(validateRegionalSessionBackground_,5000);
-    return true;
-  }
+  if(state.routeSaving||state.rmModalDepth||state.rmBootstrapCount||document.hidden)return;
   try{
-    const auth=await DMAuth.validateSession('REGIONAL_MANAGER');
+    const auth=await rmReadDeadlineV84(()=>DMAuth.validateSession('REGIONAL_MANAGER'),12000,'پاسخ بررسی نشست در زمان مقرر دریافت نشد.');
     if(!auth?.ok){
-      window.DMPassportV4?.clear?.();
-      DMAuth.clearAuth();
-      location.replace('index.html');
+      // A transport failure is not proof of logout.
+      const why=String(auth?.reason||auth?.code||'').toUpperCase();
+      if(['NO_SESSION','SESSION_EXPIRED','SESSION_INVALID','USER_INACTIVE','WRONG_ROLE','INVALID_SESSION'].includes(why)){
+        window.DMPassportV4?.clear?.();DMAuth.clearAuth();location.replace('index.html');
+      }
       return false;
     }
-    paintRegionalUser_(auth.user);
+    const id=String(auth.user?.userId||'').trim();
+    if(id!==rmUserIdV84()){location.replace('index.html');return false;}
     window.DMPassportV4?.mark?.(auth);
     return true;
-  }catch(e){
-    console.warn('[Regional ZeroWait validate]',e);
-    return false;
-  }
+  }catch(e){console.warn('[V84 session check]',e);return false;}
 }
-
 function scheduleRegionalTruthSync_(){
-  const hit=window.__dmRegionalPersistentHit;
-  const age=Number(hit?.ageMs||Infinity);
-  const dirty=!!hit?.dirty;
-
-  // One primary regionalBootstrap only. Secondary reads wait until the main sync is done.
-  const run=async()=>{
-    if(state.routeSaving){
-      setTimeout(run,3500);
-      return;
+  if(state.rmTruthTimer!==null)clearTimeout(state.rmTruthTimer);
+  const scope=rmContextKeyV84(),id=state.areaHeadId;
+  state.rmTruthTimer=setTimeout(async()=>{
+    state.rmTruthTimer=null;
+    if(scope!==rmContextKeyV84())return;
+    if(state.dirty){rmNoticeV84('info','همگام‌سازی تا ثبت یا لغو تغییرات برنامه به تعویق افتاده است.');return;}
+    if(document.hidden||state.routeSaving||state.rmModalDepth)return;
+    await loadBootstrap(id,true,false);
+    if(!state.routeSaving&&!state.rmModalDepth&&!document.hidden){
+      setTimeout(()=>loadApprovalBadge(),1200);
+      setTimeout(()=>validateRegionalSessionBackground_(),2300);
     }
-    await loadBootstrap('',true,dirty);
-    if(!state.routeSaving)setTimeout(()=>loadApprovalBadge(),1800);
-  };
-
-  const delay=
-    dirty?700:
-    age<60*1000?12000:
-    age<5*60*1000?4500:
-    1200;
-
-  if('requestIdleCallback' in window){
-    setTimeout(()=>requestIdleCallback(run,{timeout:3000}),delay);
-  }else{
-    setTimeout(run,delay);
-  }
+  },700);
 }
-
+function rmLocalUserV84(){
+  try{
+    const u=window.DMAuth?.getUser?.();
+    if(!u||String(u.role)!=='REGIONAL_MANAGER'||!String(u.userId||'').trim())return null;
+    if(typeof window.DMAuth?.getToken==='function'&&!DMAuth.getToken())return null;
+    return u;
+  }catch(_){return null;}
+}
+function rmHydrateInitialV84(){
+  const hint=rmReturnHintV84();
+  if(hint){
+    state.weekStartIso=hint.week;
+    state.areaHeadId=String(hint.id||'').trim();
+  }
+  const id=state.areaHeadId;
+  if(rmHydrateReturnV84(id))return true;
+  if(id&&routeSnapshotApply(id,state.weekStartIso))return true;
+  if(hydrateRegionalPersistent_(id)||hydrateRegionalInstant(id))return true;
+  return false;
+}
 async function init(){
-  state.weekStartIso=iso(saturdayStart(new Date()));
-
-  const localUser=window.DMAuth?.getUser?.()||null;
-  const passport=window.DMPassportV4?.read?.('REGIONAL_MANAGER');
-
-  if(localUser&&String(localUser.role||'')==='REGIONAL_MANAGER'){
-    paintRegionalUser_(localUser);
-    window.DMRegionalSnapshot?.installWriteInvalidation?.();
-
-    const persistent=hydrateRegionalPersistent_();
-    const instant=persistent?true:hydrateRegionalInstant();
-
-    if(instant){
-      setLoading(false);
+  if(state.rmBooting)return;
+  state.rmBooting=true;
+  state.weekStartIso=state.weekStartIso||iso(saturdayStart(new Date()));
+  rmReleaseUnownedOverlayV84();
+  rmNoticeV84('loading','در حال بررسی نشست و آماده‌سازی اطلاعات منطقه…');
+  try{
+    const localUser=rmLocalUserV84();
+    if(localUser){
+      state.rmAuthReady=true;
+      paintRegionalUser_(localUser);
+      try{window.DMRegionalSnapshot?.installWriteInvalidation?.();}catch(_){}
+      if(rmHydrateInitialV84()){
+        scheduleRegionalTruthSync_();
+        return;
+      }
+    }
+    const auth=await rmReadDeadlineV84(()=>DMAuth.validateSession('REGIONAL_MANAGER'),12000,'پاسخ بررسی نشست دریافت نشد. دوباره تلاش کنید.');
+    if(!auth?.ok){
+      const why=String(auth?.reason||auth?.code||'').toUpperCase();
+      if(['NO_SESSION','SESSION_EXPIRED','SESSION_INVALID','USER_INACTIVE','WRONG_ROLE','INVALID_SESSION'].includes(why)){
+        window.DMPassportV4?.clear?.();DMAuth.clearAuth();location.replace('index.html');return;
+      }
+      throw new Error(auth?.message||'نشست هنوز تأیید نشده است. دوباره تلاش کنید.');
+    }
+    if(!auth.user||String(auth.user.role||'')!=='REGIONAL_MANAGER'||!String(auth.user.userId||'').trim()){
+      throw new Error('اطلاعات نشست مدیر منطقه معتبر نیست.');
+    }
+    state.rmAuthReady=true;
+    paintRegionalUser_(auth.user);
+    try{window.DMPassportV4?.mark?.(auth);window.DMRegionalSnapshot?.installWriteInvalidation?.();}catch(_){}
+    if(rmHydrateInitialV84()){
       scheduleRegionalTruthSync_();
-      setTimeout(validateRegionalSessionBackground_,passport?12000:7000);
       return;
     }
-  }
-
-  const auth=await DMAuth.validateSession('REGIONAL_MANAGER');
-  if(!auth.ok){
-    window.DMPassportV4?.clear?.();
-    DMAuth.clearAuth();
-    location.replace('index.html');
-    return;
-  }
-
-  paintRegionalUser_(auth.user);
-  window.DMPassportV4?.mark?.(auth);
-  window.DMRegionalSnapshot?.installWriteInvalidation?.();
-
-  const instant=hydrateRegionalInstant();
-  setLoading(false);
-  if(instant){
-    scheduleRegionalTruthSync_();
-  }else{
-    window.DMRegionalSnapshot?.status?.('در حال دریافت اطلاعات منطقه…',false);
-    await loadBootstrap('',true,false);
-    setTimeout(()=>loadApprovalBadge(),1800);
+    await loadBootstrap(state.areaHeadId,true,false);
+    if(state.routeLoaded)setTimeout(()=>loadApprovalBadge(),1200);
+  }catch(e){
+    state.rmAuthReady=false;
+    rmRouteGuardV84();
+    rmNoticeV84('error',e?.message||'دریافت اطلاعات اولیه ناموفق بود. دوباره تلاش کنید.');
+    console.warn('[V84 init]',e);
+  }finally{
+    state.rmBooting=false;
+    rmReleaseUnownedOverlayV84();
   }
 }
 
 async function loadBootstrap(areaHeadId,silent=false,forceFresh=false){
-  if(state.routeSaving&&silent)return null;
-  const requestedId=String(areaHeadId||state.areaHeadId||'').trim();
+  if(!state.rmAuthReady||state.routeSaving)return null;
+  const requestedId=String(areaHeadId||state.areaHeadId||'').trim(),week=String(state.weekStartIso||''),owner=rmUserIdV84();
+  const key=JSON.stringify([owner,week,requestedId,!!forceFresh]);
+  // Equivalent requests join the active promise instead of launching twice.
+  if(state.rmBootstrapKey===key&&state.rmBootstrapPromise)return state.rmBootstrapPromise;
   const seq=++state.bootstrapSeq;
-  let servedSnapshot=false,loadingTimer=null;
-
-  if(!forceFresh&&requestedId&&!state.dirty&&!state.routeSaving){
-    servedSnapshot=routeSnapshotApply(requestedId,state.weekStartIso);
-  }
-  if(!silent&&!servedSnapshot)loadingTimer=setTimeout(()=>setLoading(true,'در حال دریافت اطلاعات منطقه...'),220);
-
-  try{
-    const params={weekStartIso:state.weekStartIso,areaHeadUserId:requestedId};
-    if(forceFresh)params.forceFresh='true';
-    const res=await DMAuth.apiPost('regionalBootstrap',params,35000);
-    routeSnapshotPut(res,requestedId||res?.selectedAreaHead?.userId,state.weekStartIso);
-    if(seq!==state.bootstrapSeq)return;
-    if(!res.success)throw new Error(res.message||'دریافت اطلاعات ناموفق بود.');
-
-    // Never let a background refresh overwrite unsaved Route edits.
-    if(state.dirty&&!forceFresh&&requestedId===String(state.areaHeadId||'').trim())return;
-    if(!applyRegionalBootstrap(res,requestedId))throw new Error('اطلاعات رئیس ناحیه انتخاب‌شده با پاسخ سرور همخوانی ندارد. صفحه را بروزرسانی کنید.');
-  }catch(e){toast(e.message||'خطا در دریافت اطلاعات','error');}
-  finally{
-    if(loadingTimer)clearTimeout(loadingTimer);
-    if(seq===state.bootstrapSeq&&!silent&&!servedSnapshot)setLoading(false);
-  }
+  const savedSeq=state.routeSaveSeq;
+  if(!forceFresh&&requestedId&&!state.dirty&&!rmRouteReadyV84())routeSnapshotApply(requestedId,week);
+  const hasData=rmRouteReadyV84();
+  rmRouteGuardV84();
+  rmNoticeV84('loading',hasData?'آخرین اطلاعات معتبر این صفحه نمایش داده شده؛ در حال بروزرسانی…':'در حال دریافت اطلاعات منطقه؛ صفحه مسدود نیست.');
+  state.rmBootstrapCount++;
+  const current=()=>seq===state.bootstrapSeq&&owner===rmUserIdV84()&&week===String(state.weekStartIso)&&(!requestedId||requestedId===String(state.areaHeadId||'').trim())&&savedSeq===state.routeSaveSeq&&!state.routeSaving;
+  const run=(async()=>{
+    try{
+      // V50+ DMInstant explicitly supports this client-only cache bypass.
+      // Keep backend forceFresh reserved for a deliberate manual refresh.
+      const params={weekStartIso:week,areaHeadUserId:requestedId,_dmNoCache:true};
+      if(forceFresh)params.forceFresh='true';
+      const res=await rmReadDeadlineV84(()=>DMAuth.apiPost('regionalBootstrap',params,35000),22000,'پاسخ سرور هنوز دریافت نشده است.');
+      if(!current())return null;
+      if(!res?.success)throw new Error(res?.message||'دریافت اطلاعات ناموفق بود.');
+      if(state.dirty){rmNoticeV84('ready','');return null;}
+      if(!applyRegionalBootstrap(res,requestedId,'server'))throw new Error('پاسخ سرور با مدیر منطقه یا هفته انتخاب‌شده همخوانی ندارد.');
+      routeSnapshotPut(res,requestedId||res.selectedAreaHead?.userId,week);
+      return res;
+    }catch(e){
+      if(current()){
+        const text=(rmRouteReadyV84()?'اطلاعات قبلی حفظ شده است. ':'اطلاعات این مسیر هنوز آماده نیست. ')+(e?.message||'ارتباط با سرور برقرار نشد.')+' برای دریافت مجدد تلاش کنید.';
+        rmNoticeV84('error',text);
+        console.warn('[V84 regionalBootstrap]',e);
+      }
+      return null;
+    }finally{
+      state.rmBootstrapCount=Math.max(0,state.rmBootstrapCount-1);
+      if(state.rmBootstrapOwner===seq){state.rmBootstrapKey='';state.rmBootstrapPromise=null;state.rmBootstrapOwner=0;}
+      rmRouteGuardV84();
+      rmReleaseUnownedOverlayV84();
+    }
+  })();
+  state.rmBootstrapKey=key;state.rmBootstrapOwner=seq;
+  state.rmBootstrapPromise=run;
+  return run;
 }
 
 function renderAll(){renderSummary();renderAreaHeads();renderPlanningMode();renderCannotVisitNotices();renderWeek();renderDays();renderSmartInsight();renderDayStatusControl();renderRoute();renderStorePool();renderSaveState();}
@@ -1072,6 +1217,7 @@ function renderPlanningMode(){
   if(save)save.disabled=delegated;if(smart)smart.disabled=delegated;
 }
 async function setPlanningMode(mode){
+  if(!rmRequireRouteV84())return;
   const targetId=String(state.areaHeadId||'').trim();
   if(!targetId){toast('ابتدا رئیس ناحیه را انتخاب کنید.','error');return;}
 
@@ -1108,7 +1254,7 @@ async function setPlanningMode(mode){
     toast(r.message||`دسترسی ${targetName} تغییر کرد.`,'success');
 
     // Reload exactly the same selected head to verify persistence.
-    await loadBootstrap(targetId);
+    await loadBootstrap(targetId,true,true);
   }catch(e){
     toast(e.message||'خطا در تغییر حالت مسیر‌بندی','error');
   }finally{
@@ -1123,6 +1269,7 @@ function renderCannotVisitNotices(){
 }
 function faDateTimeRegional(v){try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(v));}catch(_){return v||''}}
 async function ackCannotVisit(exceptionId){
+  if(!rmRequireRouteV84())return;
   try{
     const r=await DMAuth.apiPost('regionalResolveCannotVisit',{exceptionId},35000);
     if(!r.success)throw new Error(r.message||'ثبت بررسی ناموفق بود.');
@@ -1191,6 +1338,7 @@ function renderDayStatusControl(){
   typeSel.disabled=past;btn.disabled=past;renderDayStatusFields();
 }
 async function saveSelectedDayStatus(){
+  if(!rmRequireRouteV84())return;
   const d=selectedDay();if(!d||!state.areaHeadId)return;
   if(isPastDay(d)){toast('وضعیت روز گذشته قابل تغییر نیست.','error');return;}
   const type=document.getElementById('dayStatusType').value;
@@ -1391,6 +1539,7 @@ function optimizeSelectedDay(){
 }
 
 async function suggestRoutes(){
+  if(!rmRequireRouteV84())return;
   if(!managerCanEditRoutes()){toast('مسیر‌بندی این رئیس ناحیه به خودش واگذار شده است.','error');return;}
   if(!state.areaHeadId)return;
   setLoading(true,'در حال تحلیل SLA، خوشه‌های جغرافیایی و زمان مسیر...');
@@ -1414,6 +1563,7 @@ async function suggestRoutes(){
 }
 
 async function saveWeek(){
+  if(!rmRequireRouteV84())return;
   if(!state.areaHeadId||state.routeSaving)return;
   if(!managerCanEditRoutes()){
     toast('برای ویرایش Route ابتدا مسیر‌بندی را به مدیر منطقه برگردانید.','error');
@@ -1528,6 +1678,7 @@ async function saveWeek(){
       sameContext &&
       routePlanSignature(routeCurrentPlan())===savedPlanJson;
 
+    try{sessionStorage.removeItem(rmReturnKeyV84());}catch(_){}
     if(samePlan){
       state.dirty=false;
       routeSnapshotPut(routeSnapshotFromCurrentState(),savedArea,savedWeek);
@@ -1576,7 +1727,7 @@ async function saveWeek(){
 async function changeAreaHead(id){
   if(state.dirty&&!confirm('تغییرات ذخیره نشده از بین برود؟')){renderAreaHeads();return;}
   const target=String(id||'').trim();if(!target)return;
-  state.areaHeadId=target;
+  state.dirty=false;state.areaHeadId=target;rmMarkContextPendingV84();
   const instant=routeSnapshotApply(target,state.weekStartIso);
   if(instant){refreshRouteSnapshotInBackground(target,state.weekStartIso);return;}
   renderAreaHeads();showRouteSwitchPlaceholder(target);
@@ -1584,7 +1735,7 @@ async function changeAreaHead(id){
 }
 async function shiftWeek(n){
   if(state.dirty&&!confirm('تغییرات ذخیره نشده از بین برود؟'))return;
-  state.weekStartIso=iso(addDays(parseIso(state.weekStartIso),n));state.selectedDayIso='';
+  state.dirty=false;state.weekStartIso=iso(addDays(parseIso(state.weekStartIso),n));state.selectedDayIso='';rmMarkContextPendingV84();
   const instant=routeSnapshotApply(state.areaHeadId,state.weekStartIso);
   scheduleRouteWarmup();
   if(instant){refreshRouteSnapshotInBackground(state.areaHeadId,state.weekStartIso);return;}
@@ -1592,7 +1743,7 @@ async function shiftWeek(n){
 }
 async function goCurrentWeek(){
   if(state.dirty&&!confirm('تغییرات ذخیره نشده از بین برود؟'))return;
-  state.weekStartIso=iso(saturdayStart(new Date()));state.selectedDayIso='';
+  state.dirty=false;state.weekStartIso=iso(saturdayStart(new Date()));state.selectedDayIso='';rmMarkContextPendingV84();
   const instant=routeSnapshotApply(state.areaHeadId,state.weekStartIso);
   scheduleRouteWarmup();
   if(instant){refreshRouteSnapshotInBackground(state.areaHeadId,state.weekStartIso);return;}
@@ -1600,14 +1751,14 @@ async function goCurrentWeek(){
 }
 async function reloadData(){
   if(state.dirty&&!confirm('تغییرات ذخیره نشده لغو شود؟'))return;
-  state.routeWarmGeneration++;
+  state.dirty=false;state.routeWarmGeneration++;rmMarkContextPendingV84();
   await loadBootstrap(state.areaHeadId,false,true);
 }
 
 
 async function openAreaHeadRoute(id){
   if(state.dirty&&!confirm('تغییرات Route ذخیره نشده است. ادامه می‌دهید؟'))return;
-  state.areaHeadId=id;state.routeLoaded=false;
+  state.dirty=false;state.areaHeadId=id;rmMarkContextPendingV84();
   await switchView('route');
 }
 
@@ -1992,6 +2143,7 @@ async function saveStoreValidation(storeCode,visitId,questionId,decision,btn){co
 
 
 async function switchView(view){
+  if(!state.rmAuthReady){toast('ابتدا نشست مدیر منطقه آماده شود.','error');return;}
   if(!['route','gps','performance','regionalChecklist','health'].includes(view))view='route';
 
   if(view==='performance')startPerformanceAutoRefresh();
@@ -2061,20 +2213,98 @@ async function reloadCurrentView(){
   else await reloadData();
 }
 
-async function loadApprovalBadge(){
-  if(state.routeSaving)return;
-  try{
-    const r=await DMAuth.apiPost('regionalGpsCenter',{summaryOnly:true,approvalStatus:'PENDING',correctionStatus:'PENDING'},18000);
-    if(r?.success){
-      state.approvalSummary=r.approvalSummary||state.approvalSummary;
-      state.correctionSummary=r.correctionSummary||state.correctionSummary;
-      updateGpsBadge();
-    }
-  }catch(_){}
+// V83 GPS inbox: one non-blocking poll, paused in hidden tabs / during Route saves and decisions.
+function gpsPollAllowedV83(){
+  return state.rmAuthReady&&!!state.user&&!document.hidden&&!state.rmBooting&&!state.rmBootstrapCount&&state.rmTruthTimer===null&&!state.rmModalDepth&&!state.routeSaving&&!state.gpsReadCount&&!state.gpsDecisionCount&&!state.gpsPollBusy&&!state.decisionApprovalId&&!state.correctionDecisionId;
 }
+function gpsUpdateSummaryV83(r){
+  state.approvalSummary=r.approvalSummary||state.approvalSummary;
+  state.correctionSummary=r.correctionSummary||state.correctionSummary;
+  if(r.pendingSignature!==undefined)state.gpsSignature=String(r.pendingSignature);
+  const n=Number(r.integrityUnresolved||0);
+  state.gpsReviewCount=n;
+  updateGpsBadge();
+  const issue=document.getElementById('gpsIntegrityNoticeV83');
+  if(issue){
+    issue.classList.toggle('hidden',!n);
+    const issues=Array.isArray(r.integrityIssues)?r.integrityIssues:[];
+    const labels={
+      MULTIPLE_OPEN_VISITS_FOR_AREA_HEAD:'بیش از یک بازدید واقعاً فعال',
+      ACTIVE_STATE_CONFLICT_REQUIRES_REVIEW:'تداخل بازدید فعال',
+      AMBIGUOUS_OR_CHANGED_STORE_OWNERSHIP:'تداخل یا تغییر تخصیص فروشگاه',
+      REQUEST_ID_LINKED_TO_DIFFERENT_VISIT:'شناسه درخواست به بازدید دیگری متصل است',
+      DUPLICATE_REQUEST_ID:'شناسه درخواست تکراری',
+      REQUEST_ID_COLLISION:'تداخل شناسه درخواست',
+      CONFLICTING_REQUEST_TYPES:'دو نوع درخواست همزمان',
+      EXISTING_DECISION_REQUIRES_REVIEW:'تصمیم قبلی ثبت شده؛ وضعیت بازدید نیاز به تطبیق دارد',
+      CONFLICTING_PENDING_RECORD:'تداخل اطلاعات درخواست',
+      MISSING_OR_INVALID_CORRECTION_GPS:'مختصات اصلاحی ناقص یا نامعتبر',
+      NO_PENDING_BUT_HISTORY_EXISTS:'درخواست قبلی نیاز به بررسی دارد'
+    };
+    issue.innerHTML=n?'<strong>'+esc(n)+' درخواست نیازمند بررسی</strong><div style="margin-top:5px">درخواست‌های قابل تصمیم در فهرست اصلی هستند. موارد زیر مخفی نشده‌اند؛ برای جلوگیری از تأیید اشتباه، مدیر سامانه باید تداخل را بررسی کند.</div>'+issues.slice(0,12).map(x=>'<div style="margin-top:5px">فروشگاه '+esc(x.storeCode||'—')+' · '+esc(x.areaHeadUserId||'—')+' · '+esc(x.type==='CORRECTION'?'اصلاح لوکیشن':'تأیید حضور')+' · '+esc(labels[x.action]||'نیازمند بررسی سامانه')+' · <span dir="ltr">'+esc(x.visitId||'—')+'</span></div>').join('')+(n>12?'<div style="margin-top:5px">و '+esc(n-12)+' مورد دیگر؛ گزارش سراسری برای بررسی کامل در دسترس مدیر سامانه است.</div>':''):'';
+  }
+}
+async function loadApprovalBadge(){
+  if(!gpsPollAllowedV83())return;
+  state.gpsPollBusy=true;
+  const savedSeq=state.routeSaveSeq;
+  let refresh=false;
+  try{
+    const r=await DMAuth.apiPost('regionalGpsCenter',{summaryOnly:true,approvalStatus:'PENDING',correctionStatus:'PENDING'},30000);
+    if(!r?.success||state.routeSaving||savedSeq!==state.routeSaveSeq||state.gpsDecisionCount||state.gpsReadCount)return;
+    const before=Number(state.approvalSummary?.pending||0)+Number(state.correctionSummary?.pending||0);
+    gpsUpdateSummaryV83(r);
+    const changed=r.pendingSignature!==undefined?state.gpsSignature!==state.gpsDisplayedSignature:Number(r.totalPending||0)!==before;
+    refresh=changed&&state.activeView==='gps'&&((state.gpsMode==='correction'?state.correctionFilter:state.approvalFilter)==='PENDING');
+  }catch(e){console.debug('[V83 GPS badge]',e?.message||e);}
+  finally{state.gpsPollBusy=false;}
+  if(refresh&&gpsPollAllowedV83())await refreshGpsSilentlyV83();
+}
+async function refreshGpsSilentlyV83(){
+  const mode=state.gpsMode,as=state.approvalFilter,cs=state.correctionFilter;
+  if(!gpsPollAllowedV83()||state.activeView!=='gps')return;
+  state.gpsPollBusy=true;
+  try{
+    const r=await DMAuth.apiPost('regionalGpsCenter',{approvalStatus:as,correctionStatus:cs},30000);
+    if(!r?.success||state.activeView!=='gps'||state.gpsMode!==mode||state.approvalFilter!==as||state.correctionFilter!==cs||state.routeSaving||state.gpsReadCount||state.gpsDecisionCount||state.decisionApprovalId||state.correctionDecisionId)return;
+    gpsUpdateSummaryV83(r);
+    state.gpsDisplayedSignature=state.gpsSignature;
+    state.approvals=r.approvals||[];state.corrections=r.corrections||[];
+    ['approval','correction'].forEach(kind=>{
+      const s=kind==='approval'?state.approvalSummary:state.correctionSummary;
+      ['Pending','Approved','Rejected'].forEach(k=>{const el=document.getElementById(kind+k+'Count');if(el)el.textContent=s[k.toLowerCase()]||0;});
+    });
+    if(mode==='correction')renderCorrections();else renderApprovals();
+  }catch(e){console.debug('[V83 GPS inbox refresh]',e?.message||e);}
+  finally{state.gpsPollBusy=false;}
+}
+function startGpsPollingV83(){
+  if(state.gpsPollTimer===null)state.gpsPollTimer=setInterval(()=>{if(gpsPollAllowedV83())void loadApprovalBadge();},12000);
+  if(state.rmGpsEventsInstalled)return;
+  state.rmGpsEventsInstalled=true;
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&state.rmAuthReady){
+      rmReleaseUnownedOverlayV84();
+      const notice=document.getElementById('rmBootNoticeV84');
+      if(state.activeView==='route'&&notice?.dataset.mode==='loading'&&state.rmTruthTimer===null&&!state.rmBooting&&!state.rmBootstrapCount&&!state.rmModalDepth&&!state.routeSaving&&!state.dirty){
+        scheduleRegionalTruthSync_();
+      }
+      if(gpsPollAllowedV83())void loadApprovalBadge();
+    }
+  });
+  window.addEventListener('pagehide',()=>{clearInterval(state.gpsPollTimer);state.gpsPollTimer=null;});
+  window.addEventListener('pageshow',event=>{
+    rmReleaseUnownedOverlayV84();
+    if(!event.persisted||!state.rmAuthReady)return;
+    startGpsPollingV83();
+    if(!state.rmModalDepth&&!state.rmBootstrapCount&&!state.routeSaving&&!state.dirty)scheduleRegionalTruthSync_();
+  });
+}
+
 function updateGpsBadge(){
-  const ap=Number(state.approvalSummary?.pending||0),cp=Number(state.correctionSummary?.pending||0),count=ap+cp;
+  const ap=Number(state.approvalSummary?.pending||0),cp=Number(state.correctionSummary?.pending||0),count=ap+cp+Number(state.gpsReviewCount||0);
   const el=document.getElementById('gpsNavCount');if(el){el.textContent=String(count);el.classList.toggle('zero',!count);}
+  const m=document.getElementById('gpsMobileCount');if(m){m.textContent=count?String(count):'';m.hidden=!count;}
   const a=document.getElementById('approvalModeCount');if(a)a.textContent=String(ap);
   const c=document.getElementById('correctionModeCount');if(c)c.textContent=String(cp);
 }
@@ -2092,6 +2322,7 @@ async function switchGpsMode(mode){
 }
 
 async function loadApprovals(status='PENDING'){
+  state.gpsReadCount++;
   setLoading(true,'در حال دریافت درخواست‌های GPS...');
   try{
     const res=await DMAuth.apiPost('regionalGpsCenter',{
@@ -2107,12 +2338,13 @@ async function loadApprovals(status='PENDING'){
     document.getElementById('approvalPendingCount').textContent=state.approvalSummary.pending||0;
     document.getElementById('approvalApprovedCount').textContent=state.approvalSummary.approved||0;
     document.getElementById('approvalRejectedCount').textContent=state.approvalSummary.rejected||0;
-    updateGpsBadge();
+    gpsUpdateSummaryV83(res);
+    state.gpsDisplayedSignature=state.gpsSignature;
     renderApprovals();
   }catch(e){
     console.error('[GPS Center approvals]',e);
     toast(e.message||'خطا در دریافت درخواست‌ها','error');
-  }finally{setLoading(false);}
+  }finally{state.gpsReadCount=Math.max(0,state.gpsReadCount-1);setLoading(false);}
 }
 
 async function setApprovalFilter(status){
@@ -2210,6 +2442,7 @@ function renderApprovals(){
 
 async function approveLocation(approvalId,areaHeadName,storeName){
   if(!confirm(`حضور ${areaHeadName} در ${storeName} را تأیید می‌کنید؟\nپس از تأیید، بازدید وارد وضعیت «در حال انجام» می‌شود.`))return;
+  state.gpsDecisionCount++;
   setLoading(true,'در حال ثبت تأیید مدیر منطقه...');
   try{
     const res=await DMAuth.apiPost('decideLocationApproval',{approvalId:approvalId,decision:'APPROVED',note:''},30000);
@@ -2218,7 +2451,7 @@ async function approveLocation(approvalId,areaHeadName,storeName){
     await loadApprovals(state.approvalFilter);
     await loadApprovalBadge();
   }catch(e){toast(e.message||'خطا در ثبت تأیید','error');}
-  finally{setLoading(false);}
+  finally{state.gpsDecisionCount=Math.max(0,state.gpsDecisionCount-1);setLoading(false);}
 }
 
 function openRejectModal(approvalId,areaHeadName,storeName){
@@ -2232,6 +2465,7 @@ function closeDecisionModal(){state.decisionApprovalId='';document.getElementByI
 async function confirmRejectApproval(){
   const approvalId=state.decisionApprovalId;if(!approvalId)return;
   const note=document.getElementById('decisionNote').value.trim();
+  state.gpsDecisionCount++;
   setLoading(true,'در حال ثبت رد درخواست...');
   try{
     const res=await DMAuth.apiPost('decideLocationApproval',{approvalId:approvalId,decision:'REJECTED',note:note},30000);
@@ -2239,11 +2473,12 @@ async function confirmRejectApproval(){
     closeDecisionModal();toast(res.message||'درخواست رد شد.','success');
     await loadApprovals(state.approvalFilter);await loadApprovalBadge();
   }catch(e){toast(e.message||'خطا در رد درخواست','error');}
-  finally{setLoading(false);}
+  finally{state.gpsDecisionCount=Math.max(0,state.gpsDecisionCount-1);setLoading(false);}
 }
 
 
 async function loadCorrections(status='PENDING'){
+  state.gpsReadCount++;
   setLoading(true,'در حال دریافت درخواست‌های اصلاح لوکیشن...');
   try{
     const res=await DMAuth.apiPost('regionalGpsCenter',{
@@ -2259,12 +2494,13 @@ async function loadCorrections(status='PENDING'){
     document.getElementById('correctionPendingCount').textContent=state.correctionSummary.pending||0;
     document.getElementById('correctionApprovedCount').textContent=state.correctionSummary.approved||0;
     document.getElementById('correctionRejectedCount').textContent=state.correctionSummary.rejected||0;
-    updateGpsBadge();
+    gpsUpdateSummaryV83(res);
+    state.gpsDisplayedSignature=state.gpsSignature;
     renderCorrections();
   }catch(e){
     console.error('[GPS Center corrections]',e);
     toast(e.message||'خطا در دریافت درخواست‌های اصلاح','error');
-  }finally{setLoading(false);}
+  }finally{state.gpsReadCount=Math.max(0,state.gpsReadCount-1);setLoading(false);}
 }
 async function setCorrectionFilter(status){
   state.correctionFilter=status;
@@ -2295,12 +2531,13 @@ function renderCorrections(){
 }
 async function approveCorrection(correctionId,storeName){
   if(!confirm(`لوکیشن ${storeName} اصلاح شود؟\nمختصات جدید فوراً در STORES ثبت می‌شود و چک‌لیست رئیس ناحیه باز خواهد شد.`))return;
+  state.gpsDecisionCount++;
   setLoading(true,'در حال اصلاح مختصات فروشگاه...');
   try{
     const res=await DMAuth.apiPost('decideLocationCorrection',{correctionId:correctionId,decision:'APPROVED',note:''},35000);
     if(!res.success)throw new Error(res.message||'اصلاح لوکیشن ناموفق بود.');
     toast(res.message||'لوکیشن فروشگاه اصلاح شد.','success');await loadCorrections(state.correctionFilter);await loadApprovalBadge();
-  }catch(e){toast(e.message||'خطا در اصلاح لوکیشن','error');}finally{setLoading(false);}
+  }catch(e){toast(e.message||'خطا در اصلاح لوکیشن','error');}finally{state.gpsDecisionCount=Math.max(0,state.gpsDecisionCount-1);setLoading(false);}
 }
 function openCorrectionReject(correctionId,storeName){
   state.correctionDecisionId=correctionId;document.getElementById('correctionDecisionLabel').textContent=storeName;
@@ -2309,42 +2546,45 @@ function openCorrectionReject(correctionId,storeName){
 function closeCorrectionDecisionModal(){state.correctionDecisionId='';document.getElementById('correctionDecisionModal').classList.add('hidden');}
 async function confirmRejectCorrection(){
   const correctionId=state.correctionDecisionId;if(!correctionId)return;const note=document.getElementById('correctionDecisionNote').value.trim();
+  state.gpsDecisionCount++;
   setLoading(true,'در حال رد درخواست اصلاح...');
   try{
     const res=await DMAuth.apiPost('decideLocationCorrection',{correctionId:correctionId,decision:'REJECTED',note:note},35000);
     if(!res.success)throw new Error(res.message||'ثبت تصمیم ناموفق بود.');closeCorrectionDecisionModal();toast(res.message||'درخواست اصلاح رد شد.','success');
     await loadCorrections(state.correctionFilter);await loadApprovalBadge();
-  }catch(e){toast(e.message||'خطا در رد درخواست','error');}finally{setLoading(false);}
+  }catch(e){toast(e.message||'خطا در رد درخواست','error');}finally{state.gpsDecisionCount=Math.max(0,state.gpsDecisionCount-1);setLoading(false);}
 }
 
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
 
-DMInstant.on('regionalBootstrap',(res,params)=>{
-  if(!res||!res.success)return;
-  const week=String(params.weekStartIso||res.week?.startIso||'');
-  const requested=String(params.areaHeadUserId||res.selectedAreaHead?.userId||'').trim();
-  if(requested)routeSnapshotPut(res,requested,week);
+// V84: the awaited regionalBootstrap pipeline is the sole writer to the visible
+// Route. DMInstant may still cache responses internally; its notification must
+// not reapply a late response over a newer selection or unsaved route.
 
-  // Prefetches for other Area Heads only warm the snapshot; they never hijack the visible Route.
-  if(week!==String(state.weekStartIso||''))return;
-  if(requested&&requested!==String(state.areaHeadId||'').trim())return;
-  if(state.dirty||state.routeSaving)return;
 
-  applyRegionalBootstrap(res,requested);
-  try{window.DMRegionalSnapshot?.write?.(res,state.user?.userId,state.weekStartIso);}catch(_){}
-});
-DMInstant.on('regionalPerformance',(res,params)=>{
+window.DMInstant?.on?.('regionalPerformance',(res,params)=>{
   if(!res||!res.success||Number(params.periodDays||7)!==Number(state.performancePeriodDays||7))return;
   state.performance=res;state.performanceLoaded=true;renderRegionalPerformance();
 });
 
-window.DMZeroCacheV2?.installSmartRefreshButton?.();
-(function scheduleRegionalHousekeeping(){
-  const run=()=>Promise.resolve(window.DMZeroCacheV2?.prepareForApp?.()).catch(()=>{});
-  if('requestIdleCallback' in window)setTimeout(()=>requestIdleCallback(run,{timeout:2500}),5000);
-  else setTimeout(run,6500);
-})();
-init().catch(e=>{setLoading(false);toast(e.message||'خطای غیرمنتظره','error');});
+try{window.DMZeroCacheV2?.installSmartRefreshButton?.();}catch(e){console.debug('[V84 smart refresh button]',e);}
+function scheduleRegionalHousekeepingV84(){
+  // Housekeeping may be heavy. Defer it until the main read finishes and never
+  // start it during a Route/GPS write, or without a rendered same-user Route.
+  let attempts=0;
+  const run=()=>{
+    if(++attempts>8)return;
+    if(document.hidden||state.rmBooting||state.rmBootstrapCount||state.rmModalDepth||state.routeSaving||!rmRouteReadyV84()){
+      setTimeout(run,5000);return;
+    }
+    Promise.resolve().then(()=>window.DMZeroCacheV2?.prepareForApp?.()).catch(e=>console.debug('[V84 housekeeping]',e));
+  };
+  setTimeout(run,15000);
+}
+init().then(()=>{if(state.rmAuthReady)startGpsPollingV83();scheduleRegionalHousekeepingV84();}).catch(e=>{
+  rmReleaseUnownedOverlayV84();rmNoticeV84('error',e?.message||'خطای غیرمنتظره در دریافت اطلاعات.');
+});
+
 </script>
 </body>
 </html>
