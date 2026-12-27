@@ -36,7 +36,7 @@
 .national-split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .queue{display:grid;gap:9px;padding:15px}.queue-item{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}.sev{width:9px;height:9px;border-radius:50%;margin-top:5px}.sev.CRITICAL{background:#bd1730}.sev.ATTENTION{background:#df6c16}.sev.WATCH{background:#c98b00}.sev.GOOD{background:#148557}.queue-item strong{display:block;font-size:.74rem}.queue-item span{display:block;color:var(--muted);font-size:.64rem;line-height:1.75;margin-top:3px}
 .lazy-empty{padding:42px 20px;text-align:center;color:var(--muted)}.lazy-empty strong{display:block;color:var(--ink);font-size:.9rem;margin-bottom:6px}
-.store-toolbar{display:grid;grid-template-columns:minmax(210px,2fr) minmax(190px,1.4fr) repeat(3,minmax(125px,1fr)) auto;gap:8px;align-items:center}.store-toolbar .search,.store-toolbar .filter{width:100%;min-width:0}.store-file-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.store-file-row input{min-width:0;max-width:100%;font-size:.75rem}.store-file-meta{overflow-wrap:anywhere;font-size:.72rem;color:var(--muted)}
+.store-toolbar{display:grid;grid-template-columns:minmax(200px,2fr) repeat(2,minmax(155px,1.25fr)) repeat(3,minmax(112px,1fr)) auto;gap:8px;align-items:center}.store-toolbar .search,.store-toolbar .filter{width:100%;min-width:0}.store-file-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.store-file-row input{min-width:0;max-width:100%;font-size:.75rem}.store-file-meta{overflow-wrap:anywhere;font-size:.72rem;color:var(--muted)}
 .store-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}.store-summary .stat{padding:14px}
 .pagination{display:flex;justify-content:center;align-items:center;gap:8px;padding:14px}.pagination span{font-size:.68rem;color:var(--muted)}
 .change-list{display:grid;gap:8px;padding:14px}.change-row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px}.change-row strong{font-size:.7rem}.change-row span{font-size:.62rem;color:var(--muted)}
@@ -44,7 +44,7 @@
 .form-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form-grid3 label{font-size:.68rem;font-weight:800}.form-grid3 input,.form-grid3 select,.form-grid3 textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:5px;background:#fff}.checkline{display:flex;align-items:center;gap:8px;margin-top:24px}.checkline input{width:auto;margin:0}
 .import-help{font-size:.66rem;color:var(--muted);line-height:1.9;background:#f8f9fb;border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:10px}.import-area{width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;padding:12px;font:12px/1.8 monospace;direction:ltr;text-align:left}
 .import-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}.import-summary .db-box{padding:10px}
-@media(min-width:1201px) and (max-width:1380px){.store-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.store-toolbar .search{grid-column:auto}}
+@media(min-width:1201px) and (max-width:1580px){.store-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.store-toolbar .search{grid-column:auto}}
 @media(max-width:1200px){.kpi6{grid-template-columns:repeat(3,1fr)}.entity-grid{grid-template-columns:repeat(2,1fr)}.store-toolbar{grid-template-columns:1fr 1fr}.store-toolbar .search{grid-column:1/-1}.store-summary{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.kpi6{grid-template-columns:1fr 1fr}.national-score{grid-template-columns:1fr}.national-split{grid-template-columns:1fr}.entity-grid{grid-template-columns:1fr}.store-toolbar{grid-template-columns:1fr}.store-summary{grid-template-columns:1fr 1fr}.form-grid3{grid-template-columns:1fr}.import-summary{grid-template-columns:1fr 1fr}.mobile-nav{grid-template-columns:repeat(8,1fr)}.mobile-nav button{font-size:.52rem}}
 
@@ -64,6 +64,10 @@
 @media(max-width:1100px){.people-toolbar{grid-template-columns:1fr 1fr}.people-toolbar .search{grid-column:1/-1}.people-summary{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.people-toolbar{grid-template-columns:1fr}.people-summary{grid-template-columns:1fr 1fr}.deps-grid{grid-template-columns:1fr 1fr}.mobile-nav{grid-template-columns:repeat(9,1fr)}}
 
+.last-visit-toolbar-v90{display:grid;grid-template-columns:minmax(200px,1.55fr) repeat(5,minmax(132px,1fr));gap:8px;align-items:center}.last-visit-toolbar-v90 .search,.last-visit-toolbar-v90 .filter{width:100%;min-width:0}
+@media(max-width:1580px){.last-visit-toolbar-v90{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.last-visit-toolbar-v90{grid-template-columns:repeat(2,minmax(0,1fr))}.last-visit-toolbar-v90 .search{grid-column:1/-1}}
+@media(max-width:500px){.last-visit-toolbar-v90{grid-template-columns:1fr}}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -139,6 +143,24 @@
           <div class="stat bad"><div class="num" id="nGps">—</div><div class="lab">GPS Pending</div></div>
         </div>
 
+        <div class="card" id="nationalLastVisitCardV90">
+          <div class="card-head"><div><h3>آخرین بازدید فروشگاه‌ها</h3><p id="lastVisitMetaV90">آخرین بازدید تکمیل‌شده در کل سوابق، مستقل از بازه عملکرد بالا.</p></div><div class="actions"><button class="btn green" id="lastVisitExportV90" onclick="exportLastVisitsV90()" disabled>↓ خروجی Excel</button><button class="btn ghost" onclick="loadNationalPerformance(true)">بروزرسانی</button></div></div>
+          <div id="lastVisitReportUnavailableV90" class="lazy-empty">در حال دریافت گزارش آخرین بازدید…</div>
+          <div id="lastVisitReportContentV90" class="hidden">
+            <div class="last-visit-toolbar-v90" style="padding:14px 18px">
+              <input class="search" id="lastVisitSearchV90" placeholder="کد یا نام فروشگاه، رئیس ناحیه..." oninput="lastVisitPageV90=1;renderLastVisitsV90()">
+              <select class="filter" id="lastVisitRegionV90" aria-label="مدیر منطقه" onchange="lastVisitPageV90=1;refreshLastVisitHeadsV90();renderLastVisitsV90()"><option value="ALL">همه مدیران منطقه</option></select>
+              <select class="filter" id="lastVisitHeadV90" aria-label="رئیس ناحیه فعلی" onchange="lastVisitPageV90=1;renderLastVisitsV90()"><option value="ALL">همه رؤسای ناحیه</option></select>
+              <select class="filter" id="lastVisitActiveV90" aria-label="وضعیت فروشگاه" onchange="lastVisitPageV90=1;renderLastVisitsV90()"><option value="ALL">همه فروشگاه‌ها</option><option value="ACTIVE">فعال</option><option value="INACTIVE">غیرفعال</option></select>
+              <select class="filter" id="lastVisitAgeV90" aria-label="وضعیت بازدید" onchange="lastVisitPageV90=1;renderLastVisitsV90()"><option value="ALL">همه وضعیت‌های بازدید</option><option value="NONE">بدون سابقه تکمیل‌شده</option><option value="TODAY">بازدید امروز</option><option value="WITHIN14">تا ۱۴ روز</option><option value="OVER14">بیش از ۱۴ روز</option></select>
+              <select class="filter" id="lastVisitSortV90" aria-label="ترتیب" onchange="lastVisitPageV90=1;renderLastVisitsV90()"><option value="OLDEST">قدیمی‌ترین / بدون سابقه</option><option value="NEWEST">جدیدترین بازدید</option><option value="CODE">کد فروشگاه</option></select>
+            </div>
+            <div id="lastVisitCountV90" style="padding:0 18px 12px;color:var(--muted);font-size:.77rem"></div>
+            <div class="table-wrap"><table class="table" style="min-width:1000px"><thead><tr><th>کد و نام فروشگاه</th><th>مدیر منطقه</th><th>رئیس ناحیه فعلی</th><th>آخرین بازدیدکننده</th><th>تاریخ آخرین بازدید (شمسی)</th><th>روز گذشته</th><th>وضعیت فروشگاه</th></tr></thead><tbody id="lastVisitTableV90"></tbody></table></div>
+            <div class="pagination"><button class="btn ghost" onclick="changeLastVisitPageV90(-1)">قبلی</button><span id="lastVisitPageInfoV90">—</span><button class="btn ghost" onclick="changeLastVisitPageV90(1)">بعدی</button></div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-head"><div><h3>امتیاز و وضعیت ملی</h3><p id="nationalRange">—</p></div></div>
           <div style="padding:18px" class="national-score">
@@ -198,6 +220,7 @@
           <div class="card-head"><div><h3>Store Master</h3><p id="storeMasterCount">—</p></div></div>
           <div style="padding:14px 18px" class="store-toolbar">
             <input class="search" id="storeMasterSearch" placeholder="کد، نام، مدیر منطقه یا رئیس ناحیه..." oninput="storeMasterPage=1;renderStoreMaster()">
+            <select class="filter" id="storeRegionalFilterV90" aria-label="فیلتر مدیر منطقه" onchange="changeStoreRegionalFilterV90()"><option value="ALL">همه مدیران منطقه</option></select>
             <select class="filter" id="storeAreaHeadFilter" aria-label="فیلتر رئیس ناحیه" onchange="storeMasterPage=1;renderStoreMaster()"><option value="ALL">همه رؤسای ناحیه</option></select>
             <select class="filter" id="storeActiveFilter" onchange="storeMasterPage=1;renderStoreMaster()"><option value="ALL">همه وضعیت‌ها</option><option value="ACTIVE">فعال</option><option value="INACTIVE">غیرفعال</option></select>
             <select class="filter" id="storeGpsFilter" onchange="storeMasterPage=1;renderStoreMaster()"><option value="ALL">همه GPS</option><option value="OK">OK</option><option value="ISSUE">نیازمند بررسی</option></select>
@@ -886,6 +909,8 @@ function renderNationalPerformance(){
   renderNationalWatchlist();
   renderNationalManagers();
   renderNationalHeads();
+  refreshLastVisitFiltersV90();
+  renderLastVisitsV90();
 }
 function renderNationalExecutives(){
   const arr=state.national?.executives||[];
@@ -935,6 +960,121 @@ function renderNationalHeads(){
   </tr>`).join('')||'<tr><td colspan="10">رئیس ناحیه‌ای پیدا نشد.</td></tr>';
 }
 
+/* V90 — last visits report, all-time, exact completed VISITS and current master */
+let lastVisitPageV90=1;
+const LAST_VISIT_PAGE_SIZE_V90=100;
+const LAST_VISIT_TZ_V90='Asia/Tehran';
+const lastVisitDateFmtV90=new Intl.DateTimeFormat('en-CA',{timeZone:LAST_VISIT_TZ_V90,year:'numeric',month:'2-digit',day:'2-digit',calendar:'gregory',numberingSystem:'latn'});
+const lastVisitFaFmtV90=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:LAST_VISIT_TZ_V90,year:'numeric',month:'2-digit',day:'2-digit',numberingSystem:'latn'});
+function lastVisitLocalDateV90(value){
+  if(!value)return '';
+  const d=new Date(value);if(!Number.isFinite(d.getTime()))return '';
+  const parts=Object.fromEntries(lastVisitDateFmtV90.formatToParts(d).map(x=>[x.type,x.value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+}
+function lastVisitFaDateV90(value){
+  if(!value)return '';
+  const d=new Date(value);if(!Number.isFinite(d.getTime()))return '';
+  const p=Object.fromEntries(lastVisitFaFmtV90.formatToParts(d).map(x=>[x.type,x.value]));
+  return p.year+'/'+p.month+'/'+p.day;
+}
+function lastVisitAgeV90(value,asOf){
+  const day=lastVisitLocalDateV90(value),ref=lastVisitLocalDateV90(asOf);
+  if(!day||!ref)return null;
+  return Math.max(0,Math.round((Date.parse(ref+'T00:00:00Z')-Date.parse(day+'T00:00:00Z'))/86400000));
+}
+function getLastVisitReportV90(){
+  const r=state.national?.lastVisitReport;
+  return r&&!r.error&&Array.isArray(r.rows)&&r.version==='V90'&&lastVisitLocalDateV90(r.asOf)?r:null;
+}
+function lastVisitOptionMatchesV90(value,id){
+  const k=String(id||'').trim();
+  return value==='ALL'||(value==='__UNASSIGNED__'?!k:k===value);
+}
+function lastVisitPopulateV90(id,rows,key,name,allLabel,emptyLabel){
+  const sel=document.getElementById(id);if(!sel)return;
+  const previous=sel.value||'ALL',map=new Map();
+  rows.forEach(s=>{const code=String(s[key]||'').trim();if(code&&!map.has(code))map.set(code,String(s[name]||code));});
+  const options=[...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],'fa')||a[0].localeCompare(b[0]));
+  sel.innerHTML='<option value="ALL">'+esc(allLabel)+'</option><option value="__UNASSIGNED__">'+esc(emptyLabel)+'</option>'+options.map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v+' · '+k)+'</option>').join('');
+  sel.value=[...sel.options].some(o=>o.value===previous)?previous:'ALL';
+}
+function refreshLastVisitHeadsV90(){
+  const r=getLastVisitReportV90();if(!r)return;
+  const region=document.getElementById('lastVisitRegionV90')?.value||'ALL';
+  lastVisitPopulateV90('lastVisitHeadV90',r.rows.filter(s=>lastVisitOptionMatchesV90(region,s.regionalUserId)),'areaHeadUserId','areaHeadName','همه رؤسای ناحیه','بدون رئیس ناحیه');
+}
+function refreshLastVisitFiltersV90(){
+  const r=getLastVisitReportV90();if(!r)return;
+  lastVisitPopulateV90('lastVisitRegionV90',r.rows,'regionalUserId','regionalManagerName','همه مدیران منطقه','بدون مدیر منطقه');
+  refreshLastVisitHeadsV90();lastVisitPageV90=1;
+}
+function lastVisitSearchNormV90(v){return String(v??'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).toLowerCase().trim();}
+function lastVisitRowsV90(){
+  const r=getLastVisitReportV90();if(!r)return [];
+  const value=id=>document.getElementById(id)?.value||'ALL';
+  const q=lastVisitSearchNormV90(document.getElementById('lastVisitSearchV90')?.value||''),region=value('lastVisitRegionV90'),head=value('lastVisitHeadV90'),active=value('lastVisitActiveV90'),age=value('lastVisitAgeV90'),sort=value('lastVisitSortV90');
+  const rows=r.rows.map(s=>({...s,days:lastVisitAgeV90(s.lastVisitAt,r.asOf)})).filter(s=>{
+    if(!lastVisitOptionMatchesV90(region,s.regionalUserId)||!lastVisitOptionMatchesV90(head,s.areaHeadUserId))return false;
+    if(active==='ACTIVE'&&!s.active||active==='INACTIVE'&&s.active)return false;
+    if(q&&!lastVisitSearchNormV90([s.storeCode,s.storeName,s.regionalManagerName,s.areaHeadName,s.lastVisitorName,s.lastVisitorId].join(' ')).includes(q))return false;
+    if(age==='NONE'&&s.days!==null)return false;
+    if(age==='TODAY'&&s.days!==0)return false;
+    if(age==='WITHIN14'&&(s.days===null||s.days>14))return false;
+    if(age==='OVER14'&&(s.days===null||s.days<=14))return false;
+    return true;
+  });
+  const byCode=(a,b)=>String(a.storeCode).localeCompare(String(b.storeCode),'en',{numeric:true});
+  rows.sort((a,b)=>{
+    if(sort==='CODE')return byCode(a,b);
+    if(sort==='NEWEST')return String(b.lastVisitAt||'').localeCompare(String(a.lastVisitAt||''))||byCode(a,b);
+    return String(a.lastVisitAt||'').localeCompare(String(b.lastVisitAt||''))||byCode(a,b);
+  });
+  return rows;
+}
+function renderLastVisitsV90(){
+  const r=getLastVisitReportV90(),box=document.getElementById('lastVisitReportUnavailableV90'),content=document.getElementById('lastVisitReportContentV90'),button=document.getElementById('lastVisitExportV90');
+  if(!box||!content||!button)return;
+  box.classList.toggle('hidden',!!r);content.classList.toggle('hidden',!r);
+  if(!r){
+    button.disabled=true;
+    box.textContent=state.national?.lastVisitReport?.error?(state.national.lastVisitReport.message||'خطا در دریافت گزارش'):'اطلاعات گزارش جدید دریافت نشده است. پس از نصب Backend V90، بروزرسانی را بزنید.';
+    return;
+  }
+  const arr=lastVisitRowsV90(),pages=Math.max(1,Math.ceil(arr.length/LAST_VISIT_PAGE_SIZE_V90));
+  lastVisitPageV90=Math.min(pages,Math.max(1,lastVisitPageV90));
+  button.disabled=!arr.length;
+  const fa=lastVisitFaDateV90(r.asOf),iso=lastVisitLocalDateV90(r.asOf);
+  document.getElementById('lastVisitMetaV90').textContent='آخرین بازدید تکمیل‌شده در کل سوابق · تاریخ گزارش '+fa+' (ایران)'+(r.duplicateStores?' · '+r.duplicateStores+' کد تکراری در Store Master':'')+(r.invalidCompleted?' · '+r.invalidCompleted+' رکورد تکمیل‌شده با تاریخ نامعتبر':'');
+  document.getElementById('lastVisitCountV90').textContent=arr.length+' از '+r.rows.length+' فروشگاه · '+arr.filter(s=>s.days===0).length+' بازدید امروز · '+arr.filter(s=>s.days===null).length+' بدون سابقه · '+arr.filter(s=>s.days!==null&&s.days>14).length+' بیش از ۱۴ روز';
+  document.getElementById('lastVisitPageInfoV90').textContent='صفحه '+lastVisitPageV90+' از '+pages;
+  document.getElementById('lastVisitTableV90').innerHTML=arr.slice((lastVisitPageV90-1)*LAST_VISIT_PAGE_SIZE_V90,lastVisitPageV90*LAST_VISIT_PAGE_SIZE_V90).map(s=>{
+    const same=s.lastVisitorId&&s.lastVisitorId===s.areaHeadUserId;
+    const visitor=s.lastVisitAt?(s.lastVisitorName||s.lastVisitorId||'ثبت نشده'):'—';
+    const date=lastVisitFaDateV90(s.lastVisitAt);
+    const age=s.days===null?'<span class="badge amber">بدون سابقه</span>':'<span class="badge '+(s.days>14?'red':s.days===0?'green':'blue')+'">'+esc(s.days)+'</span>';
+    return '<tr><td><strong>'+esc(s.storeCode)+'</strong><br><span style="color:var(--muted)">'+esc(s.storeName||'—')+'</span></td><td>'+esc(s.regionalManagerName||'—')+'</td><td>'+esc(s.areaHeadName||'—')+'</td><td>'+esc(visitor)+(s.lastVisitorId&&s.areaHeadUserId&&!same?'<br><small style="color:var(--muted)">متفاوت با مسئول فعلی</small>':'')+'</td><td dir="ltr">'+esc(date||'—')+(s.dateSource==='CHECKIN_FALLBACK'?'<br><small dir="rtl" style="color:var(--muted)">تاریخ شروع (قدیمی)</small>':'')+'</td><td>'+age+'</td><td><span class="badge '+(s.active?'green':'gray')+'">'+(s.active?'فعال':'غیرفعال')+'</span></td></tr>';
+  }).join('')||'<tr><td colspan="7">فروشگاهی مطابق فیلتر پیدا نشد.</td></tr>';
+}
+function changeLastVisitPageV90(n){lastVisitPageV90+=n;renderLastVisitsV90();}
+function lastVisitExcelRowsV90(arr,r){
+  const headers=['کد فروشگاه','نام فروشگاه','وضعیت فروشگاه','مدیر اجرایی','شناسه مدیر منطقه','مدیر منطقه','شناسه رئیس ناحیه فعلی','رئیس ناحیه فعلی','شناسه آخرین بازدیدکننده','آخرین بازدیدکننده','آخرین بازدید (شمسی)','آخرین بازدید (میلادی - ایران)','تعداد روز گذشته','وضعیت بازدید','شناسه بازدید','مبنای تاریخ','تاریخ گزارش (شمسی)','تاریخ گزارش (میلادی - ایران)'];
+  const dateFa=lastVisitFaDateV90(r.asOf),dateIso=lastVisitLocalDateV90(r.asOf);
+  return [headers,...arr.map(s=>[String(s.storeCode||''),String(s.storeName||''),s.active?'فعال':'غیرفعال',String(s.executiveName||''),String(s.regionalUserId||''),String(s.regionalManagerName||''),String(s.areaHeadUserId||''),String(s.areaHeadName||''),String(s.lastVisitorId||''),String(s.lastVisitorName||''),lastVisitFaDateV90(s.lastVisitAt),lastVisitLocalDateV90(s.lastVisitAt),s.days===null?'':s.days,s.days===null?'بدون سابقه':s.days===0?'امروز':s.days>14?'بیش از ۱۴ روز':'تا ۱۴ روز',String(s.lastVisitId||''),s.dateSource==='CHECKIN_FALLBACK'?'تاریخ شروع (رکورد قدیمی)':s.dateSource==='CHECKOUT'?'تاریخ تکمیل':'',dateFa,dateIso])];
+}
+function exportLastVisitsV90(){
+  const r=getLastVisitReportV90(),arr=lastVisitRowsV90();
+  if(!r||!arr.length){toast('گزارش قابل خروجی وجود ندارد.','error');return;}
+  try{
+    const rows=lastVisitExcelRowsV90(arr,r);
+    const blob=StoreExcelV88.write([{name:'آخرین بازدیدها',rows:rows,widths:[16,35,17,28,18,28,20,28,21,28,23,25,18,24,24,30,22,25],freeze:true,filter:true},{name:'راهنما',rows:[['موضوع','توضیح'],['تاریخ گزارش',lastVisitFaDateV90(r.asOf)+' · '+lastVisitLocalDateV90(r.asOf)+' · ایران'],['دامنه','کل تاریخچه؛ فقط بازدیدهای COMPLETED یا DONE. فیلترهای فعال در خروجی رعایت شده‌اند.'],['بدون سابقه','بازدید تکمیل‌شده با تاریخ معتبر در VISITS ثبت نشده است.'],['آخرین بازدیدکننده','شناسه ثبت‌شده روی خود بازدید؛ ممکن است با رئیس ناحیه فعلی فرق کند.'],['تاریخ شروع قدیمی','در صورت نبود تاریخ تکمیل برای رکورد تکمیل‌شده تاریخی، تاریخ شروع استفاده شده است.'],['کدهای تکراری Store Master',Number(r.duplicateStores||0)],['رکوردهای تکمیل‌شده تاریخ نامعتبر',Number(r.invalidCompleted||0)],['تعداد فروشگاه‌های خروجی',arr.length]],widths:[40,100]}]);
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='DailyMarket_Last_Store_Visits_'+lastVisitLocalDateV90(r.asOf)+'.xlsx';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    toast('خروجی Excel شامل '+arr.length+' فروشگاه آماده شد.','success');
+  }catch(e){toast(e.message||'خطا در خروجی Excel','error');}
+}
+
 /* ============================
    STORE MASTER — LAZY
    ============================ */
@@ -968,6 +1108,7 @@ function renderStoreMasterAll(){
   const gps=arr.filter(x=>String(x.locationStatus||'OK')!=='OK').length;
   const unassigned=arr.filter(x=>!x.executiveUserId||!x.regionalUserId||!x.areaHeadUserId).length;
   smTotal.textContent=arr.length;document.getElementById("smActiveCountV88").textContent=active;smInactive.textContent=arr.length-active;smGpsIssues.textContent=gps;smUnassigned.textContent=unassigned;
+  refreshStoreRegionalFilterV90();
   refreshStoreAreaHeadFilterV88();
   renderStoreMaster();
   storeChanges.innerHTML=(d.recentChanges||[]).slice(0,30).map(x=>`<div class="change-row"><div><strong>${esc(x.action||'CHANGE')} · ${esc(x.storeCode||'')}</strong><span>${esc(x.changedFields||'')}</span></div><span>${fmtDate(x.changedAt)}</span></div>`).join('')||'<div class="lazy-empty">تغییر ثبت‌شده‌ای وجود ندارد.</div>';
@@ -979,7 +1120,11 @@ function filteredStores(){
   const gf=document.getElementById('storeGpsFilter')?.value||'ALL';
   const hf=document.getElementById('storeAssignmentFilter')?.value||'ALL';
   const head=document.getElementById('storeAreaHeadFilter')?.value||'ALL';
+  const region=document.getElementById('storeRegionalFilterV90')?.value||'ALL';
   return (d.stores||[]).filter(s=>{
+    const regionId=String(s.regionalUserId||'').trim();
+    if(region==='__UNASSIGNED__'&&regionId)return false;
+    if(region!=='ALL'&&region!=='__UNASSIGNED__'&&regionId!==region)return false;
     const headId=String(s.areaHeadUserId||'').trim();
     if(head==='__UNASSIGNED__'&&headId)return false;
     if(head!=='ALL'&&head!=='__UNASSIGNED__'&&headId!==head)return false;
@@ -1194,13 +1339,28 @@ const StoreExcelV88 = (() => {
 const STORE_EXCEL_FIELDS=['storeCode','storeName','executiveRef','regionalRef','areaHeadRef','openingDate','lat','lng','locationStatus','active'];
 const STORE_REFERENCE_FIELDS=['executiveName','regionalManagerName','areaHeadName','nearestStoreCode','nearestStoreDistanceM','locationNote'];
 let storeImportBaselineV88=null,storeImportRevisionV88=0,storeImportValidatedV88=null,storeImportFileBusyV88=false,storeImportApplyBusyV88=false,storeImportPreviewBusyV88=false;
+function refreshStoreRegionalFilterV90(){
+  const sel=document.getElementById('storeRegionalFilterV90');if(!sel)return;
+  const previous=sel.value||'ALL',d=state.storeMaster||{},regions=new Map();
+  (d.users?.regionals||[]).forEach(u=>{const id=String(u.userId||'').trim();if(id)regions.set(id,{id,name:String(u.fullName||u.username||id),inactive:u.active===false});});
+  (d.stores||[]).forEach(s=>{const id=String(s.regionalUserId||'').trim();if(id&&!regions.has(id))regions.set(id,{id,name:String(s.regionalManagerName||id),inactive:false});});
+  const options=[...regions.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa')||a.id.localeCompare(b.id));
+  sel.innerHTML='<option value="ALL">همه مدیران منطقه</option><option value="__UNASSIGNED__">بدون مدیر منطقه</option>'+options.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name+' · '+r.id+(r.inactive?' · غیرفعال':''))+'</option>').join('');
+  sel.value=[...sel.options].some(o=>o.value===previous)?previous:'ALL';
+}
+function changeStoreRegionalFilterV90(){
+  storeMasterPage=1;refreshStoreAreaHeadFilterV88();renderStoreMaster();
+}
 function refreshStoreAreaHeadFilterV88(){
   const sel=document.getElementById('storeAreaHeadFilter');if(!sel)return;
   const previous=sel.value||'ALL',d=state.storeMaster||{},heads=new Map();
-  (d.users?.areaHeads||[]).forEach(u=>{
+  const region=document.getElementById('storeRegionalFilterV90')?.value||'ALL';
+  const scopedStores=(d.stores||[]).filter(s=>region==='ALL'||(region==='__UNASSIGNED__'?!String(s.regionalUserId||'').trim():String(s.regionalUserId||'').trim()===region));
+  const allowed=new Set(scopedStores.map(s=>String(s.areaHeadUserId||'').trim()).filter(Boolean));
+  (d.users?.areaHeads||[]).filter(u=>region==='ALL'||allowed.has(String(u.userId||'').trim())).forEach(u=>{
     const id=String(u.userId||'').trim();if(id)heads.set(id,{id,name:String(u.fullName||u.username||id),inactive:u.active===false});
   });
-  (d.stores||[]).forEach(s=>{const id=String(s.areaHeadUserId||'').trim();if(id&&!heads.has(id))heads.set(id,{id,name:String(s.areaHeadName||id),inactive:false});});
+  scopedStores.forEach(s=>{const id=String(s.areaHeadUserId||'').trim();if(id&&!heads.has(id))heads.set(id,{id,name:String(s.areaHeadName||id),inactive:false});});
   const options=[...heads.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa')||a.id.localeCompare(b.id));
   sel.innerHTML='<option value="ALL">همه رؤسای ناحیه</option><option value="__UNASSIGNED__">بدون رئیس ناحیه</option>'+options.map(h=>'<option value="'+esc(h.id)+'">'+esc(h.name+' · '+h.id+(h.inactive?' · غیرفعال':''))+'</option>').join('');
   sel.value=[...sel.options].some(o=>o.value===previous)?previous:'ALL';
@@ -1227,8 +1387,9 @@ function exportStoreMasterExcel(){
       {name:'_DM_ORIGINAL',hidden:true,rows:[STORE_EXCEL_FIELDS,...rows.map(r=>r.slice(0,STORE_EXCEL_FIELDS.length))]}
     ]);
     const link=document.createElement('a'),url=URL.createObjectURL(blob);
-    const stamp=new Date().toISOString().slice(0,10),head=document.getElementById('storeAreaHeadFilter')?.value||'ALL';
-    link.href=url;link.download='DailyMarket_Stores_'+(head==='ALL'?'Filtered':head.replace(/[^a-zA-Z0-9_-]/g,''))+'_'+stamp+'.xlsx';
+    const stamp=new Date().toISOString().slice(0,10),head=document.getElementById('storeAreaHeadFilter')?.value||'ALL',region=document.getElementById('storeRegionalFilterV90')?.value||'ALL';
+    const selection=[region,head].filter(v=>v!=='ALL').map(v=>v.replace(/[^a-zA-Z0-9_-]/g,'')).join('_')||'Filtered';
+    link.href=url;link.download='DailyMarket_Stores_'+selection+'_'+stamp+'.xlsx';
     document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
     toast('خروجی Excel شامل '+stores.length+' فروشگاه آماده شد.','success');
   }catch(e){toast(e.message||'خطا در ساخت فایل Excel','error');}
